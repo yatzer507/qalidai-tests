@@ -66,8 +66,7 @@ Then('no se muestra el contador del carrito', async ({ inventoryPage }) => {
 Then(
   'el botón del producto {string} cambia a {string}',
   async ({ inventoryPage }, alias: string, label: string) => {
-    const card = inventoryPage.items.filter({ hasText: data.product(alias) });
-    await expect(card.getByRole('button')).toHaveText(label);
+    await expect(inventoryPage.cartButton(data.product(alias))).toHaveText(label);
   },
 );
 

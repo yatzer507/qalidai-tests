@@ -35,6 +35,11 @@ export class InventoryPage extends BasePage {
     return this.items.filter({ hasText: productName });
   }
 
+  /** Botón "Add to cart" / "Remove" de la tarjeta del producto. */
+  cartButton(productName: string): Locator {
+    return this.item(productName).getByRole('button', { name: /add to cart|remove/i });
+  }
+
   async addToCart(productName: string): Promise<void> {
     await this.item(productName)
       .getByRole('button', { name: /add to cart/i })
