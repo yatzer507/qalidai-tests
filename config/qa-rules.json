@@ -1,0 +1,45 @@
+{
+  "$comment": "Reglas del flujo Jira -> Gherkin -> pruebas. Las leen tools/ (cobertura, riesgo, Jira) y los agentes (CLAUDE.md).",
+  "jira": {
+    "project": "SCRUM",
+    "defaultJql": "project = SCRUM AND issuetype in (Historia, Story) AND labels = qa-demo ORDER BY key ASC",
+    "testTypeLabelPrefix": "qa-",
+    "technicalLabel": "historia-tecnica",
+    "commentMarker": "[qalidai-cobertura]"
+  },
+  "tags": {
+    "story": "^@[A-Z][A-Z0-9]+-\\d+$",
+    "acceptanceCriterion": "^@AC\\d+$",
+    "exactlyOne": {
+      "camino": ["@happy", "@unhappy"],
+      "criticidad": ["@critical-path", "@non-critical"],
+      "ejecucion": ["@automated", "@manual"],
+      "riesgo": ["@risk-high", "@risk-medium", "@risk-low"]
+    },
+    "atLeastOne": {
+      "suite": ["@smoke", "@regression"],
+      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"]
+    },
+    "extra": ["@exploratory", "@usability", "@k6", "@flaky", "@wip"],
+    "forbiddenInMain": ["@only", "@debug", "@wip"]
+  },
+  "risk": {
+    "$comment": "riesgo = impacto x probabilidad (1-5). @critical-path sube el impacto 1 punto y @non-critical lo baja 1 (entre 1 y 5).",
+    "criticalPathImpactBump": 1,
+    "nonCriticalImpactDrop": 1,
+    "levels": { "high": 15, "medium": 8 },
+    "defaultFromPriority": {
+      "Highest": { "impact": 5, "probability": 3 },
+      "High": { "impact": 4, "probability": 3 },
+      "Medium": { "impact": 3, "probability": 3 },
+      "Low": { "impact": 2, "probability": 2 },
+      "Lowest": { "impact": 1, "probability": 2 }
+    }
+  },
+  "automation": {
+    "$comment": "Criterios para decidir manual o automatizado.",
+    "manualOnlyTags": ["@exploratory", "@usability"],
+    "acNeedsAutomationFrom": "high",
+    "warnManualFrom": "medium"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "*.ts": ["eslint --fix --max-warnings=0", "prettier --write"],
+  "perf/**/*.js": ["eslint --fix", "prettier --write", "tsx tools/quality/lint-k6.ts"],
+  "features/**/*.feature": ["gherkin-lint", "tsx tools/quality/coverage.ts"],
+  "requirements/*.json": ["tsx tools/quality/coverage.ts"],
+  "*.{json,md,yml,yaml}": ["prettier --write"],
+  "*": ["secretlint"]
+}

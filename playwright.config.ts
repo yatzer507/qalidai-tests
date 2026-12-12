@@ -1,0 +1,72 @@
+import { defineConfig, devices } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
+import { env } from './src/config/env';
+
+/**
+ * Los .feature son la fuente de verdad de los casos de prueba.
+ * bddgen los convierte en pruebas de Playwright en .features-gen/ (no se versiona).
+ *
+ * - Escenarios @manual: no se generan; se listan en reports/coverage/manual-cases.md para ejecución manual.
+ * - Escenarios @perf: los ejecuta k6 (carpeta perf/), no Playwright.
+ * Cada proyecto filtra por tag de tipo de prueba, así un mismo .feature puede mezclar UI, a11y y visual.
+ */
+const testDir = defineBddConfig({
+  features: 'features/**/*.feature',
+  steps: 'src/steps/**/*.ts',
+  language: 'es',
+  tags: 'not @manual and not @perf',
+  missingSteps: 'fail-on-gen',
+  // Adjunta en el reporte un prompt listo para que un agente de IA proponga el arreglo
+  aiFix: { promptAttachment: true },
+});
+
+const desktop = { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } };
+
+export default defineConfig({
+  testDir,
+  timeout: env.timeouts.test,
+  expect: {
+    timeout: env.timeouts.expect,
+    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' },
+  },
+  snapshotPathTemplate: 'snapshots/{platform}/{projectName}/{arg}{ext}',
+  fullyParallel: true,
+  forbidOnly: env.isCI,
+  retries: env.isCI ? env.retries.ci : env.retries.local,
+  workers: env.isCI ? 2 : undefined,
+  outputDir: 'test-results',
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'reports/html', open: 'never' }],
+    ['junit', { outputFile: 'reports/junit/results.xml' }],
+    // Lo usan tools/quality/results.ts y el dashboard para la trazabilidad historia -> criterio -> resultado
+    ['json', { outputFile: 'reports/json/results.json' }],
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+        environmentInfo: { ambiente: env.name, base_url: env.baseUrl, api_url: env.apiBaseUrl },
+      },
+    ],
+  ],
+  use: {
+    baseURL: env.baseUrl,
+    testIdAttribute: 'data-test',
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    actionTimeout: env.timeouts.action,
+    navigationTimeout: env.timeouts.navigation,
+  },
+  projects: [
+    { name: 'ui-chromium', grep: /@ui\b/, use: desktop },
+    { name: 'ui-firefox', grep: /@ui\b/, use: { ...devices['Desktop Firefox'] } },
+    { name: 'ui-webkit', grep: /@ui\b/, use: { ...devices['Desktop Safari'] } },
+    { name: 'mobile', grep: /@mobile\b/, use: { ...devices['Pixel 7'] } },
+    { name: 'a11y', grep: /@a11y\b/, use: desktop },
+    { name: 'visual', grep: /@visual\b/, use: desktop },
+    { name: 'api', grep: /@api\b/ },
+    // Prueba semilla de los agentes de Playwright (planner/generator/healer): ver tests/seed.spec.ts
+    { name: 'seed', testDir: './tests', testMatch: /seed\.spec\.ts/, use: desktop },
+  ],
+});

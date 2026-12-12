@@ -1,0 +1,104 @@
+import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
+import playwright from 'eslint-plugin-playwright';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+/**
+ * Reglas por capa (ver docs/REGLAS.md):
+ *  - Todo TS: typescript-eslint estricto con tipos (promesas sin await, any, etc.).
+ *  - Pasos, page objects y semilla: reglas de Playwright (esperas web-first, sin waitForTimeout, sin force...).
+ *  - Sin URLs escritas: salen de config/environments o de variables de entorno.
+ *  - perf/ (k6): JS con los globales de k6; el resto de reglas de k6 está en tools/quality/lint-k6.ts.
+ */
+const noHardcodedUrls = {
+  selector: 'Literal[value=/^https?:\\/\\//]',
+  message:
+    'No escribas URLs en el código: usa config/environments/<ambiente>.json o BASE_URL / API_BASE_URL.',
+};
+const noHardcodedUrlsInTemplates = {
+  selector: 'TemplateElement[value.raw=/^https?:\\/\\//]',
+  message: noHardcodedUrls.message,
+};
+
+export default tseslint.config(
+  {
+    ignores: [
+      'node_modules',
+      '.features-gen',
+      'reports',
+      'test-results',
+      'allure-results',
+      'playwright-report',
+      'snapshots',
+    ],
+  },
+  js.configs.recommended,
+  {
+    files: ['**/*.ts'],
+    extends: [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked],
+    languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+      '@typescript-eslint/await-thenable': 'error',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      'no-console': 'off',
+    },
+  },
+  {
+    files: ['src/**/*.ts', 'tests/**/*.ts'],
+    ...playwright.configs['flat/recommended'],
+    rules: {
+      ...playwright.configs['flat/recommended'].rules,
+      'playwright/no-wait-for-timeout': 'error',
+      'playwright/no-wait-for-selector': 'error',
+      'playwright/no-networkidle': 'error',
+      'playwright/no-force-option': 'error',
+      'playwright/no-page-pause': 'error',
+      'playwright/no-element-handle': 'error',
+      'playwright/no-eval': 'error',
+      'playwright/no-focused-test': 'error',
+      'playwright/missing-playwright-await': 'error',
+      'playwright/prefer-web-first-assertions': 'error',
+      'playwright/prefer-to-have-length': 'error',
+      'playwright/prefer-to-have-count': 'error',
+      'playwright/no-useless-await': 'error',
+      'playwright/no-useless-not': 'error',
+      // Los pasos no son tests: las aserciones viven en pasos "Entonces" y en métodos expect* de los page objects
+      'playwright/expect-expect': 'off',
+      'playwright/no-standalone-expect': 'off',
+      'no-restricted-syntax': ['error', noHardcodedUrls, noHardcodedUrlsInTemplates],
+    },
+  },
+  {
+    // Los selectores viven en los page objects; los pasos usan page objects o roles accesibles
+    files: ['src/steps/**/*.ts'],
+    rules: { 'playwright/no-raw-locators': 'error' },
+  },
+  {
+    files: ['tools/**/*.ts'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    files: ['perf/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        __ENV: 'readonly',
+        __VU: 'readonly',
+        __ITER: 'readonly',
+        open: 'readonly',
+        console: 'readonly',
+      },
+    },
+    rules: { 'no-restricted-syntax': ['error', noHardcodedUrlsInTemplates] },
+  },
+  {
+    files: ['*.config.js', 'eslint.config.js'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  prettier,
+);

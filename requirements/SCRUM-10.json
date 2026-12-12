@@ -1,0 +1,47 @@
+{
+  "key": "SCRUM-10",
+  "summary": "[Técnica] API de catálogo de productos",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "High",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-api", "qa-demo", "qa-perf"],
+  "testTypes": ["api", "perf"],
+  "narrative": "Como equipo de integración necesitamos que la API de productos responda con el contrato acordado para que la tienda y las apps móviles muestren el catálogo.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "GET /products devuelve 200 con `products`, `total`, `skip` y `limit`, y cada producto cumple el esquema (id, title, price > 0, category)."
+    },
+    {
+      "id": "AC2",
+      "text": "GET /products?limit=N&skip=M respeta la paginación indicada."
+    },
+    {
+      "id": "AC3",
+      "text": "GET /products/search?q=texto devuelve solo productos cuyo título o descripción contienen el texto."
+    },
+    {
+      "id": "AC4",
+      "text": "GET /products/{id} con un id inexistente devuelve 404 con un mensaje de error."
+    },
+    {
+      "id": "AC5",
+      "text": "POST /auth/login con credenciales válidas devuelve un accessToken; con credenciales inválidas devuelve 400."
+    },
+    {
+      "id": "AC6",
+      "text": "Con 20 usuarios virtuales durante 1 minuto, el p95 de GET /products es menor a 800 ms y la tasa de error menor a 1 %."
+    }
+  ],
+  "risk": {
+    "impact": 4,
+    "probability": 3,
+    "score": 12,
+    "level": "medium",
+    "source": "historia"
+  },
+  "notes": "Historia técnica: sin interfaz. AC6 se cubre con k6; el resto con pruebas de API de Playwright.",
+  "fetchedAt": "2026-12-12T23:34:37.599Z"
+}

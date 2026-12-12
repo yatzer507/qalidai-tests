@@ -1,0 +1,13 @@
+name: Preparar Node y dependencias
+description: Node (versión de .nvmrc), npm ci con caché y generación de pruebas desde los .feature
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - run: npx bddgen
+      shell: bash

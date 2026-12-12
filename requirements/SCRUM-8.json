@@ -1,0 +1,47 @@
+{
+  "key": "SCRUM-8",
+  "summary": "Checkout y confirmación de la orden",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Highest",
+  "technical": false,
+  "epic": "SCRUM-5",
+  "labels": ["qa-a11y", "qa-demo", "qa-ui"],
+  "testTypes": ["a11y", "ui"],
+  "narrative": "Como cliente quiero completar mis datos y confirmar la compra para recibir mi pedido.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Con nombre, apellido y código postal válidos, el cliente pasa al resumen de la orden."
+    },
+    {
+      "id": "AC2",
+      "text": "Si falta nombre, apellido o código postal, se muestra el error del campo faltante y no se avanza."
+    },
+    {
+      "id": "AC3",
+      "text": "El resumen muestra el subtotal igual a la suma de los productos, el impuesto y el total = subtotal + impuesto."
+    },
+    {
+      "id": "AC4",
+      "text": "Al finalizar, se muestra \"Thank you for your order!\" y el carrito queda vacío."
+    },
+    {
+      "id": "AC5",
+      "text": "Cancelar en el resumen regresa al catálogo sin perder el carrito."
+    },
+    {
+      "id": "AC6",
+      "text": "El formulario de checkout cumple WCAG 2.1 AA."
+    }
+  ],
+  "risk": {
+    "impact": 5,
+    "probability": 4,
+    "score": 20,
+    "level": "high",
+    "source": "historia"
+  },
+  "notes": "Es el paso que genera ingresos: camino crítico, debe estar en smoke. El cálculo de impuestos es la parte con más probabilidad de fallar.",
+  "fetchedAt": "2026-12-12T23:34:37.599Z"
+}

@@ -1,0 +1,15 @@
+{
+  "login": {
+    "credencialesInvalidas": "Username and password do not match any user in this service",
+    "usuarioBloqueado": "Sorry, this user has been locked out.",
+    "usuarioRequerido": "Username is required",
+    "claveRequerida": "Password is required"
+  },
+  "checkout": {
+    "nombreRequerido": "First Name is required",
+    "apellidoRequerido": "Last Name is required",
+    "codigoPostalRequerido": "Postal Code is required",
+    "ordenCompleta": "Thank you for your order!"
+  },
+  "catalogo": { "titulo": "Products" }
+}
