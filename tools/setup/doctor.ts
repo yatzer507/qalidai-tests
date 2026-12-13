@@ -121,16 +121,14 @@ if (!cfg.ok) {
   }
 }
 
-const provider = (process.env.QA_AI_PROVIDER ?? 'claude').toLowerCase();
-const aiKey = provider === 'kiro' ? 'KIRO_API_KEY' : 'ANTHROPIC_API_KEY';
 add(
-  process.env[aiKey]
-    ? { name: `Agente de IA (${provider})`, status: 'ok', detail: `${aiKey} presente` }
+  process.env.ANTHROPIC_API_KEY
+    ? { name: 'Agente de IA (Claude)', status: 'ok', detail: 'ANTHROPIC_API_KEY presente' }
     : {
-        name: `Agente de IA (${provider})`,
+        name: 'Agente de IA (Claude)',
         status: 'warn',
-        detail: `${aiKey} no está en este entorno (en CI va como secret)`,
-        fix: 'solo hace falta para el agente autónomo en CI; en local usa tu sesión de Claude Code o Kiro',
+        detail: 'ANTHROPIC_API_KEY no está en este entorno (en CI va como secret)',
+        fix: 'solo hace falta para el agente autónomo en CI; en local usa tu sesión de Claude Code',
       },
 );
 

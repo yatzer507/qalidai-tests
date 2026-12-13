@@ -1,7 +1,7 @@
 # Onboarding: de cero a pruebas en tu tablero de Jira
 
 Guía para cualquier QA o equipo. Al terminar, tu tablero de Jira genera casos de prueba como subtareas, el agente
-(Claude o Kiro) los automatiza y cada ejecución deja evidencia y bugs en Jira. Tiempo estimado: 30 a 45 minutos la primera vez.
+(Claude Code) los automatiza y cada ejecución deja evidencia y bugs en Jira. Tiempo estimado: 30 a 45 minutos la primera vez.
 
 ## Qué necesitas
 
@@ -11,8 +11,8 @@ Guía para cualquier QA o equipo. Al terminar, tu tablero de Jira genera casos d
 | API token de Atlassian                                          | que el framework hable con Jira      | <https://id.atlassian.com/manage-profile/security/api-tokens> |
 | Cuenta de GitHub con acceso al repo del equipo                  | código de pruebas y CI               | tu organización                                               |
 | Node 22 (ver `.nvmrc`)                                          | correr el framework                  | <https://nodejs.org>                                          |
-| Claude Code o Kiro                                              | el agente que diseña y automatiza    | tu licencia de equipo                                         |
-| (CI) `ANTHROPIC_API_KEY` o `KIRO_API_KEY`                       | el agente autónomo en GitHub Actions | consola de Anthropic o de Kiro                                |
+| Claude Code                                                     | el agente que diseña y automatiza    | tu licencia de equipo                                         |
+| (CI) `ANTHROPIC_API_KEY`                                        | el agente autónomo en GitHub Actions | consola de Anthropic                                          |
 
 ## Paso a paso
 
@@ -63,9 +63,7 @@ que el JQL funcione y la clave del agente. Cada problema trae el comando que lo 
 gh secret set JIRA_EMAIL
 gh secret set API_TOKEN_JIRA
 gh variable set JIRA_BASE_URL --body "https://<sitio>.atlassian.net"
-gh secret set ANTHROPIC_API_KEY                       # agente Claude (por defecto)
-gh secret set KIRO_API_KEY                            # o agente Kiro
-gh variable set QA_AI_PROVIDER --body kiro            # solo si el equipo usa Kiro
+gh secret set ANTHROPIC_API_KEY                       # agente autónomo (Claude Code)
 ```
 
 En Jira, crea las 2 reglas de Automation de [AGENTE-QA.md](AGENTE-QA.md): una para la fase de diseño (historia en el sprint y en
@@ -80,15 +78,15 @@ El formato completo está en el README.
 
 ### 7. Úsalo
 
-| Quiero                            | En local                                                                                      | Automático                                             |
-| --------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Diseñar los casos de una historia | Claude: `/jira-a-pruebas PAY-12 --fase diseno` · Kiro: `#jira-a-pruebas PAY-12 --fase diseno` | la historia entra al sprint                            |
-| Automatizar y ejecutar            | `/jira-a-pruebas PAY-12 --fase automatizacion`                                                | la historia pasa a QA                                  |
-| Regresión completa                | `npm test`                                                                                    | cada push a main, o "Run workflow" en Actions          |
-| Smoke                             | `npm run test:smoke`                                                                          | dashboard → filtro Smoke                               |
-| Una historia                      | `npm run test:story -- @PAY-12`                                                               | dashboard → botón Ejecutar                             |
-| Rendimiento (k6)                  | `npm run perf -- perf/PAY-12-*.k6.js`                                                         | Actions con `perf_profile=completo` contra tu ambiente |
-| Ver calidad                       | `npm run coverage && npm run results`                                                         | dashboard, pestaña Historias de Jira                   |
+| Quiero                            | En local                                       | Automático                                             |
+| --------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| Diseñar los casos de una historia | `/jira-a-pruebas PAY-12 --fase diseno`         | la historia entra al sprint                            |
+| Automatizar y ejecutar            | `/jira-a-pruebas PAY-12 --fase automatizacion` | la historia pasa a QA                                  |
+| Regresión completa                | `npm test`                                     | cada push a main, o "Run workflow" en Actions          |
+| Smoke                             | `npm run test:smoke`                           | dashboard → filtro Smoke                               |
+| Una historia                      | `npm run test:story -- @PAY-12`                | dashboard → botón Ejecutar                             |
+| Rendimiento (k6)                  | `npm run perf -- perf/PAY-12-*.k6.js`          | Actions con `perf_profile=completo` contra tu ambiente |
+| Ver calidad                       | `npm run coverage && npm run results`          | dashboard, pestaña Historias de Jira                   |
 
 ### 8. Antes de abrir un PR
 
@@ -103,4 +101,7 @@ Los hooks de git lo hacen por partes en cada commit y push, y el CI lo repite co
 | "Estado de QA no existe"   | tu flujo no tiene un estado de QA              | créalo en el flujo de Jira o edita `workflow.qaStatus` |
 | JQL rechazada              | tablero Kanban sin sprints                     | `npm run qa:init -- --kanban`                          |
 | No se crean subtareas      | el proyecto no tiene tipo subtarea             | actívalo en la configuración del proyecto              |
-| El agente no arranca en CI | falta `ANTHROPIC_API_KEY` / `KIRO_API_KEY`     | `gh secret set ...`                                    |
+| El agente no arranca en CI | falta `ANTHROPIC_API_KEY`                      | `gh secret set ...`                                    |
+
+Kiro: la carpeta `.kiro/` es solo de referencia para quien quiera probarlo en local; el agente soportado es Claude Code
+(ver `.kiro/README.md`).

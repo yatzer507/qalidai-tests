@@ -10,7 +10,7 @@ El análisis completo con el modelo de chapter está en el documento compartido 
 2. **Credenciales del usuario, nunca en el repo.** En local van en `.env` (no se versiona); en CI van como secrets del repo.
    secretlint bloquea commits con secretos.
 3. **Reglas deterministas, agente intercambiable.** La calidad la garantizan `npm run check`, la cobertura y el CI, no el
-   modelo. El agente (Claude Code, Kiro u otro que lea `AGENTS.md`) solo propone `.feature`, pasos y page objects, y todo pasa
+   modelo. El agente (hoy Claude Code; cualquier otro que lea `AGENTS.md` en el futuro) solo propone `.feature`, pasos y page objects, y todo pasa
    por las mismas puertas.
 4. **Un repo por equipo, una plantilla común.** Cada equipo crea su repo desde la plantilla del chapter. Las mejoras de la
    plantilla llegan por PR (o con un repo de "upstream" que los equipos sincronizan).
@@ -22,7 +22,7 @@ El análisis completo con el modelo de chapter está en el documento compartido 
 | Nivel             | Alcance                    | Qué hay                                                                   | Estado          |
 | ----------------- | -------------------------- | ------------------------------------------------------------------------- | --------------- |
 | 1. Equipo         | 1 repo, 1 tablero          | qa:init, agente por estados, evidencia, bugs, dashboard                   | Listo           |
-| 2. Varios equipos | N repos desde la plantilla | AGENTS.md, Kiro y Claude, linters comunes, CODEOWNERS, Dependabot         | Listo (este PR) |
+| 2. Varios equipos | N repos desde la plantilla | AGENTS.md, Claude Code, linters comunes, CODEOWNERS, Dependabot           | Listo (este PR) |
 | 3. Organización   | chapter con gobierno       | paquete npm compartido de pasos y herramientas, dashboard multi-repo, SSO | Siguiente       |
 | 4. Plataforma     | autoservicio               | portal de alta de equipos, runners propios, métricas DORA de calidad      | Futuro          |
 
@@ -56,10 +56,10 @@ El análisis completo con el modelo de chapter está en el documento compartido 
 
 ## Agnóstico de IA
 
-| Agente                 | Reglas                          | Playbooks                                               | Herramientas (MCP)        | Automatización             | En CI                            |
-| ---------------------- | ------------------------------- | ------------------------------------------------------- | ------------------------- | -------------------------- | -------------------------------- |
-| Claude Code            | `CLAUDE.md` → `AGENTS.md`       | subagentes `.claude/agents/`, comando `/jira-a-pruebas` | `.mcp.json`               | hooks de git               | `anthropics/claude-code-action`  |
-| Kiro                   | `AGENTS.md` + `.kiro/steering/` | steering manual `#qa-orquestador`, `#jira-a-pruebas`... | `.kiro/settings/mcp.json` | `.kiro/hooks/calidad.json` | `kiro-cli chat --no-interactive` |
-| Copilot, Codex, Cursor | `AGENTS.md`                     | los mismos Markdown de `.claude/agents/`                | según la herramienta      | hooks de git               | a definir                        |
+| Agente                 | Reglas                          | Playbooks                                               | Herramientas (MCP)        | Automatización             | En CI                                   |
+| ---------------------- | ------------------------------- | ------------------------------------------------------- | ------------------------- | -------------------------- | --------------------------------------- |
+| Claude Code            | `CLAUDE.md` → `AGENTS.md`       | subagentes `.claude/agents/`, comando `/jira-a-pruebas` | `.mcp.json`               | hooks de git               | `anthropics/claude-code-action`         |
+| Kiro                   | `AGENTS.md` + `.kiro/steering/` | steering manual `#qa-orquestador`, `#jira-a-pruebas`... | `.kiro/settings/mcp.json` | `.kiro/hooks/calidad.json` | No (informativo, ver `.kiro/README.md`) |
+| Copilot, Codex, Cursor | `AGENTS.md`                     | los mismos Markdown de `.claude/agents/`                | según la herramienta      | hooks de git               | a definir                               |
 
-Se elige en CI con la variable del repo `QA_AI_PROVIDER` (`claude` o `kiro`) o el input `ai_provider` del workflow.
+El agente del CI es Claude Code. Kiro queda como referencia hasta que el chapter decida adoptarlo.

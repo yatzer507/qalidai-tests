@@ -114,12 +114,11 @@ Siguientes pasos
        gh secret set JIRA_EMAIL
        gh secret set API_TOKEN_JIRA
        gh variable set JIRA_BASE_URL --body "${url}"
-       gh secret set ANTHROPIC_API_KEY      # si el agente es Claude
-       gh secret set KIRO_API_KEY           # si el agente es Kiro (y: gh variable set QA_AI_PROVIDER --body kiro)
+       gh secret set ANTHROPIC_API_KEY      # agente autónomo (Claude Code)
   3. Reglas de Jira Automation (docs/AGENTE-QA.md):
        HU en el sprint y en "${next.workflow.designStatus}"  -> repository_dispatch jira-qa (phase: diseno)
        HU pasa a "${next.workflow.qaStatus}"               -> repository_dispatch jira-qa (phase: automatizacion)
-  4. Trae tus historias: npm run jira:pull  y diseña: /jira-a-pruebas <CLAVE> (Claude) o #qa-orquestador (Kiro)
+  4. Trae tus historias: npm run jira:pull  y diseña: /jira-a-pruebas <CLAVE> en Claude Code
 `);
 } catch (err) {
   console.error(`✕ ${err instanceof Error ? err.message : String(err)}`);

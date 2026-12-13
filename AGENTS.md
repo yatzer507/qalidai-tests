@@ -1,14 +1,15 @@
 # qalidai-tests: reglas para agentes de IA
 
-Este archivo es la fuente única de reglas para cualquier agente: Claude Code (lo importa `CLAUDE.md`), Kiro (lee `AGENTS.md` y
-`.kiro/steering/`), GitHub Copilot, Codex, Cursor y otros que siguen la convención [AGENTS.md](https://agents.md).
+Este archivo es la fuente única de reglas para cualquier agente. El agente soportado (local y en CI) es Claude Code, que lo
+importa desde `CLAUDE.md`. Otros que siguen la convención [AGENTS.md](https://agents.md) lo leen igual; la configuración de
+Kiro en `.kiro/` es solo informativa por ahora (ver `.kiro/README.md`).
 Las reglas no dependen del agente: lo que valida la calidad son `npm run check`, la cobertura y el CI.
 
 Repositorio de pruebas generadas desde historias de Jira. El proyecto y el flujo del tablero están en `config/qa-rules.json` (aquí, SCRUM).
 Flujo: **Jira → requirements/_.json → features/_.feature (Gherkin) → pasos/page objects → ejecución → cobertura → Jira**.
 En Jira cada escenario es una subtarea `[Caso]` de la historia (se reconoce por clave + nombre del escenario: no renombres escenarios a la ligera) y cada ejecución en QA una subtarea `[Ejecución]` con la evidencia; los fallos abren bugs (`npm run jira:sync`).
 Fase de diseño (HU en "Por hacer"): el `.feature` lleva `@pendiente` en la Característica hasta que la fase de QA implementa sus pasos y lo quita.
-El flujo completo está en `.claude/commands/jira-a-pruebas.md` (en Claude: `/jira-a-pruebas <CLAVES> [tipos]`; en Kiro: `#jira-a-pruebas`).
+El flujo completo está en `.claude/commands/jira-a-pruebas.md` (en Claude Code: `/jira-a-pruebas <CLAVES> [tipos]`).
 Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `npm run qa:doctor` (diagnóstico).
 
 ## Fuente de verdad
@@ -57,12 +58,11 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 
 ## Agentes (playbooks)
 
-Los playbooks son Markdown en `.claude/agents/` y sirven para cualquier agente. En Claude Code son subagentes; en Kiro se cargan
-con `#qa-orquestador`, `#qa-disenador`, `#qa-implementador` (steering manual en `.kiro/steering/`).
+Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 
 - `qa-orchestrator`: lleva una historia de punta a punta (decide tipos, delega, ejecuta, repara, informa en `reports/agent/`).
 - `qa-test-designer`: historia → `.feature` con tags, técnica ISTQB, riesgo y decisión manual/automatizado.
 - `playwright-test-planner` / `playwright-test-generator` / `playwright-test-healer`: exploran la app con el navegador (MCP `playwright-test`), verifican selectores y reparan pruebas.
 - `qa-step-implementer`: convierte lo verificado por el generator en pasos y page objects reutilizables.
 - k6: servidor MCP `k6` (`k6 x mcp`) para validar y correr scripts de carga; skills con `k6 x agent init <agente>`.
-- Servidores MCP: `.mcp.json` (Claude) y `.kiro/settings/mcp.json` (Kiro) declaran los mismos.
+- Servidores MCP: `.mcp.json`.
