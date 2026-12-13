@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:04:12.628Z",
+  "generatedAt": "2026-12-13T14:08:04.804Z",
   "environment": "qa",
   "overall": "amarillo",
   "stories": [
@@ -58,6 +58,14 @@
       "light": "amarillo",
       "reasons": [
         "1 escenario(s) sin ejecutar, omitidos o inestables"
+      ]
+    },
+    {
+      "key": "SCRUM-58",
+      "summary": "[Técnica] Seguridad básica de autenticación",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
       ]
     }
   ]

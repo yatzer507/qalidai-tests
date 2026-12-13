@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:03:22.277Z",
+  "generatedAt": "2026-12-13T14:06:51.025Z",
   "stories": [
     {
       "key": "SCRUM-6",
@@ -3056,42 +3056,393 @@
         "manualScenarios": 0,
         "automatedCases": 9
       }
+    },
+    {
+      "key": "SCRUM-58",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-58",
+      "summary": "[Técnica] Seguridad básica de autenticación",
+      "technical": true,
+      "epic": "SCRUM-5",
+      "priority": "Medium",
+      "testTypes": [
+        "security"
+      ],
+      "typesCovered": [
+        "security"
+      ],
+      "risk": {
+        "impact": 5,
+        "probability": 3,
+        "score": 15,
+        "level": "high",
+        "source": "historia"
+      },
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Consultar el usuario actual de la API (GET /auth/me) sin token responde 401 con el mensaje \"Access Token is required\" y sin datos de usuario.",
+          "scenarios": [
+            "features/SCRUM-58-seguridad-autenticacion.feature:9"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC2",
+          "text": "Consultar el usuario actual con un token mal formado responde 401 y no devuelve datos de usuario.",
+          "scenarios": [
+            "features/SCRUM-58-seguridad-autenticacion.feature:16"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC3",
+          "text": "Iniciar sesión en la API con una contraseña incorrecta o con un usuario inexistente responde 400 con el mismo mensaje \"Invalid credentials\" (no revela si el usuario existe).",
+          "scenarios": [
+            "features/SCRUM-58-seguridad-autenticacion.feature:22"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC4",
+          "text": "Con un token válido, el usuario actual que devuelve la API es el mismo que inició sesión.",
+          "scenarios": [
+            "features/SCRUM-58-seguridad-autenticacion.feature:33"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC5",
+          "text": "En la tienda web, abrir el catálogo directamente sin haber iniciado sesión lleva a la pantalla de inicio de sesión con un mensaje que pide iniciar sesión.",
+          "scenarios": [
+            "features/SCRUM-58-seguridad-autenticacion.feature:40"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-58-seguridad-autenticacion.feature:9",
+          "story": "SCRUM-58",
+          "name": "Consultar el usuario actual sin token se rechaza",
+          "file": "features/SCRUM-58-seguridad-autenticacion.feature",
+          "line": 9,
+          "acs": [
+            "AC1"
+          ],
+          "tags": [
+            "@SCRUM-58",
+            "@AC1",
+            "@unhappy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@security",
+            "@error-guessing",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "security"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando consulto el usuario actual de la API sin token",
+            "Entonces la respuesta tiene estado 401",
+            "Y el error de autenticación dice \"sinToken\"",
+            "Y la respuesta no trae datos de usuario"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "sharedWith": []
+        },
+        {
+          "id": "features/SCRUM-58-seguridad-autenticacion.feature:16",
+          "story": "SCRUM-58",
+          "name": "Un token mal formado se rechaza",
+          "file": "features/SCRUM-58-seguridad-autenticacion.feature",
+          "line": 16,
+          "acs": [
+            "AC2"
+          ],
+          "tags": [
+            "@SCRUM-58",
+            "@AC2",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@security",
+            "@equivalence",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "security"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando consulto el usuario actual de la API con el token \"mal_formado\"",
+            "Entonces la respuesta tiene estado 401",
+            "Y la respuesta no trae datos de usuario"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "sharedWith": []
+        },
+        {
+          "id": "features/SCRUM-58-seguridad-autenticacion.feature:22",
+          "story": "SCRUM-58",
+          "name": "El inicio de sesión fallido no revela si el usuario existe (<caso>)",
+          "file": "features/SCRUM-58-seguridad-autenticacion.feature",
+          "line": 22,
+          "acs": [
+            "AC3"
+          ],
+          "tags": [
+            "@SCRUM-58",
+            "@AC3",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@security",
+            "@equivalence",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "security"
+          ],
+          "cases": 2,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicio sesión en la API como \"<credenciales>\"",
+            "Entonces la respuesta tiene estado 400",
+            "Y el error de autenticación dice \"credencialesInvalidas\""
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "sharedWith": []
+        },
+        {
+          "id": "features/SCRUM-58-seguridad-autenticacion.feature:33",
+          "story": "SCRUM-58",
+          "name": "Con un token válido la API devuelve al mismo usuario",
+          "file": "features/SCRUM-58-seguridad-autenticacion.feature",
+          "line": 33,
+          "acs": [
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-58",
+            "@AC4",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@security",
+            "@use-case",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "security"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que inicié sesión en la API como \"valido\"",
+            "Cuando consulto el usuario actual de la API con mi token",
+            "Entonces la respuesta tiene estado 200",
+            "Y el usuario actual es el que inició sesión"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "sharedWith": []
+        },
+        {
+          "id": "features/SCRUM-58-seguridad-autenticacion.feature:40",
+          "story": "SCRUM-58",
+          "name": "Abrir el catálogo sin sesión lleva al inicio de sesión",
+          "file": "features/SCRUM-58-seguridad-autenticacion.feature",
+          "line": 40,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-58",
+            "@AC5",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@security",
+            "@state-transition",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "security"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando abre el catálogo directamente sin iniciar sesión",
+            "Entonces permanece en la página de inicio de sesión",
+            "Y ve el texto \"login.sesionRequerida\""
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "sharedWith": []
+        }
+      ],
+      "metrics": {
+        "acTotal": 5,
+        "acCovered": 5,
+        "acAutomated": 5,
+        "coveragePct": 100,
+        "automationPct": 100,
+        "riskCoveredPct": 100,
+        "riskAutomatedPct": 100,
+        "happy": 1,
+        "unhappy": 4,
+        "boundary": 0,
+        "techniques": {
+          "equivalence": 2,
+          "boundary": 0,
+          "decision-table": 0,
+          "state-transition": 1,
+          "use-case": 1,
+          "error-guessing": 1,
+          "checklist": 0,
+          "exploratory": 0
+        },
+        "automatedScenarios": 5,
+        "manualScenarios": 0,
+        "automatedCases": 6
+      }
     }
   ],
   "findings": [],
   "totals": {
-    "stories": 7,
+    "stories": 8,
     "errors": 0,
     "warnings": 0,
-    "acTotal": 39,
-    "acCovered": 39,
-    "acAutomated": 38,
+    "acTotal": 44,
+    "acCovered": 44,
+    "acAutomated": 43,
     "coveragePct": 100,
-    "automationPct": 97.4,
+    "automationPct": 97.7,
     "riskCoveredPct": 100,
-    "riskAutomatedPct": 99.2,
-    "happy": 31,
-    "unhappy": 15,
+    "riskAutomatedPct": 99.3,
+    "happy": 32,
+    "unhappy": 19,
     "boundary": 10,
     "techniques": {
-      "equivalence": 16,
+      "equivalence": 18,
       "boundary": 10,
       "decision-table": 2,
-      "state-transition": 5,
-      "use-case": 3,
-      "error-guessing": 3,
+      "state-transition": 6,
+      "use-case": 4,
+      "error-guessing": 4,
       "checklist": 6,
       "exploratory": 1
     },
-    "automatedScenarios": 45,
+    "automatedScenarios": 50,
     "manualScenarios": 1,
-    "automatedCases": 57
+    "automatedCases": 63
   },
   "riskMatrix": [
     {
       "impact": 5,
       "probability": 3,
-      "scenarios": 17
+      "scenarios": 22
     },
     {
       "impact": 4,

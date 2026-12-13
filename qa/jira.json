@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:04:10.942Z",
+  "generatedAt": "2026-12-13T14:08:02.685Z",
   "stories": [
     {
       "story": "SCRUM-6",
@@ -31,7 +31,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -60,7 +59,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -89,7 +87,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -118,7 +115,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -150,9 +146,7 @@
             "ui-webkit-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
@@ -674,9 +668,7 @@
             "ui-webkit-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
             "ui-chromium-consola.log",
@@ -767,7 +759,6 @@
             "ui-webkit-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
             "ui-firefox-red.log",
@@ -1331,6 +1322,128 @@
           "sharedWith": [],
           "status": "passed",
           "evidences": []
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-58",
+      "summary": "[Técnica] Seguridad básica de autenticación",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-58",
+      "cases": [
+        {
+          "key": "SCRUM-63",
+          "name": "Consultar el usuario actual sin token se rechaza",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-64",
+          "name": "Un token mal formado se rechaza",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-65",
+          "name": "El inicio de sesión fallido no revela si el usuario existe (<caso>)",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-api.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-66",
+          "name": "Con un token válido la API devuelve al mismo usuario",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-67",
+          "name": "Abrir el catálogo sin sesión lleva al inicio de sesión",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-screenshot.png",
+            "security-consola.log",
+            "security-red.log"
+          ]
         }
       ]
     }
