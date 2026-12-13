@@ -27,5 +27,15 @@ export const CartListSchema = z.object({
   limit: z.number().int().nonnegative(),
 });
 
+/**
+ * Respuesta de POST /carts/add. Hallazgo de contrato: cada producto trae `discountedPrice` en lugar del `discountedTotal`
+ * de GET /carts/{id} (mismo dato, otro nombre). Se valida tal como responde la API y queda anotado para el equipo.
+ */
+export const CreatedCartSchema = CartSchema.extend({
+  products: z.array(
+    CartProductSchema.omit({ discountedTotal: true }).extend({ discountedPrice: z.number().nonnegative() }),
+  ),
+});
+
 export type Cart = z.infer<typeof CartSchema>;
 export type CartList = z.infer<typeof CartListSchema>;

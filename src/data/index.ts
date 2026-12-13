@@ -31,6 +31,7 @@ const ApiSchema = z.object({
       }),
     ),
     toleranciaTotales: z.number().positive(),
+    limiteListado: z.number().int().positive(),
   }),
 });
 

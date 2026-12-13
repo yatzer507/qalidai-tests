@@ -1,5 +1,5 @@
 import { expect, type APIResponse } from '@playwright/test';
-import { CartListSchema, CartSchema } from '../api/schemas';
+import { CartListSchema, CartSchema, CreatedCartSchema } from '../api/schemas';
 import { data } from '../data';
 import { pick } from '../data/loader';
 import { cartInconsistencies, firstUserWithoutCarts } from '../support/carts';
@@ -21,13 +21,14 @@ Given('que elijo un usuario con carritos', async ({ cartsApi, ctx }) => {
 });
 
 Given('que elijo un usuario sin carritos', async ({ cartsApi, ctx }) => {
-  const all = CartListSchema.parse(await (await cartsApi.list({ limit: 0 })).json());
+  const all = CartListSchema.parse(await (await cartsApi.list({ limit: carts().limiteListado })).json());
   const userId = firstUserWithoutCarts(
     all.carts.map((c) => c.userId),
-    await cartsApi.userCount(),
+    all.total + 1,
   );
-  if (userId === undefined)
-    throw new Error('Todos los usuarios tienen carritos: no hay caso de borde que probar');
+  // Con N carritos, entre los ids 1..N+1 siempre hay uno sin carrito; se confirma que ese usuario existe.
+  if (userId === undefined || !(await cartsApi.userExists(userId)))
+    throw new Error(`No se encontró un usuario existente sin carritos (candidato: ${String(userId)})`);
   ctx.request = { userId };
 });
 
@@ -66,7 +67,9 @@ Then('la lista cumple el contrato de carritos', async ({ ctx }) => {
 });
 
 Then('los totales del carrito son consistentes', async ({ ctx }) => {
-  const cart = CartSchema.parse(await response(ctx).json());
+  const body: unknown = await response(ctx).json();
+  // GET y POST nombran distinto el descuento por producto (ver CreatedCartSchema); los totales se validan igual.
+  const cart = response(ctx).status() === 201 ? CreatedCartSchema.parse(body) : CartSchema.parse(body);
   expect(cartInconsistencies(cart, carts().toleranciaTotales)).toEqual([]);
 });
 
@@ -83,7 +86,7 @@ Then('la lista de carritos está vacía', async ({ ctx }) => {
 });
 
 Then('el carrito creado conserva los productos pedidos', async ({ ctx }) => {
-  const cart = CartSchema.parse(await response(ctx).json());
+  const cart = CreatedCartSchema.parse(await response(ctx).json());
   const asked = ctx.request?.products ?? [];
   expect(cart.userId).toBe(ctx.request?.userId);
   expect(cart.products.map((p) => ({ id: p.id, quantity: p.quantity }))).toEqual(asked);

@@ -40,9 +40,8 @@ export class CartsApi extends ApiClient {
     return this.post('/carts/add', cart);
   }
 
-  /** Total de usuarios de la API (para elegir uno sin carritos sin escribir ids en el código). */
-  async userCount(): Promise<number> {
-    const res = await this.get('/users', { limit: 1, select: 'id' });
-    return ((await res.json()) as { total: number }).total;
+  /** true si el usuario existe en la API (para elegir uno sin carritos sin escribir ids en el código). */
+  async userExists(userId: number): Promise<boolean> {
+    return (await this.get(`/users/${String(userId)}`)).ok();
   }
 }
