@@ -20,15 +20,16 @@ Given('que elijo un usuario con carritos', async ({ cartsApi, ctx }) => {
   ctx.request = { userId: first.userId };
 });
 
-Given('que elijo un usuario sin carritos', async ({ cartsApi, ctx }) => {
-  const all = CartListSchema.parse(await (await cartsApi.list({ limit: carts().limiteListado })).json());
+Given('que elijo un usuario sin carritos', async ({ cartsApi, ctx, $test }) => {
+  const total = CartListSchema.parse(await (await cartsApi.list({ limit: 1 })).json()).total;
+  const all = CartListSchema.parse(await (await cartsApi.list({ limit: total })).json());
   const userId = firstUserWithoutCarts(
     all.carts.map((c) => c.userId),
-    all.total + 1,
+    await cartsApi.userTotal(),
   );
-  // Con N carritos, entre los ids 1..N+1 siempre hay uno sin carrito; se confirma que ese usuario existe.
-  if (userId === undefined || !(await cartsApi.userExists(userId)))
-    throw new Error(`No se encontró un usuario existente sin carritos (candidato: ${String(userId)})`);
+  // Caso de borde que depende de los datos del ambiente: si todos los usuarios tienen carrito
+  // (DummyJSON: 208 usuarios, 208 carritos) se omite con el motivo, no se da por fallido.
+  $test.skip(userId === undefined, 'Sin datos en este ambiente: todos los usuarios tienen carritos');
   ctx.request = { userId };
 });
 

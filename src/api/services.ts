@@ -41,7 +41,9 @@ export class CartsApi extends ApiClient {
   }
 
   /** true si el usuario existe en la API (para elegir uno sin carritos sin escribir ids en el código). */
-  async userExists(userId: number): Promise<boolean> {
-    return (await this.get(`/users/${String(userId)}`)).ok();
+  /** Total de usuarios del ambiente (para buscar casos de borde como un usuario sin carritos). */
+  async userTotal(): Promise<number> {
+    const body = (await (await this.get('/users', { limit: 1 })).json()) as { total: number };
+    return body.total;
   }
 }
