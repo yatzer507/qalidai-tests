@@ -1,1 +1,1 @@
-npm run typecheck && npx bddgen && npm run coverage
+npm run typecheck && npm run test:unit && npx bddgen && npm run coverage

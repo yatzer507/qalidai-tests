@@ -100,6 +100,8 @@ function perfScripts(): string[] {
   return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.js')) : [];
 }
 
+// Deuda técnica registrada: dividir por categoría de tag (ver docs/EMPRESA.md, sección Calidad del código).
+// eslint-disable-next-line sonarjs/cognitive-complexity
 function checkTags(s: ScenarioInfo, tags: string[], where: string, findings: Finding[], story?: string) {
   for (const [category, options] of Object.entries(rules.tags.exactlyOne)) {
     const found = options.filter((o) => tags.includes(o));
@@ -141,6 +143,8 @@ function checkTags(s: ScenarioInfo, tags: string[], where: string, findings: Fin
   }
 }
 
+/* eslint-disable complexity, max-depth, sonarjs/cognitive-complexity -- deuda técnica registrada: dividir buildModel
+   en validación de tags, cálculo de riesgo y métricas (ver docs/EMPRESA.md, sección Calidad del código). */
 export function buildModel(): CoverageModel {
   const requirements = loadRequirements();
   const scenarios = loadScenarios();
@@ -382,7 +386,7 @@ export function buildModel(): CoverageModel {
       };
     });
 
-    const typesCovered = [...new Set(list.flatMap((s) => s.types))].sort();
+    const typesCovered = [...new Set(list.flatMap((s) => s.types))].sort((a, b) => a.localeCompare(b));
     for (const t of req.testTypes) {
       if (!typesCovered.includes(t)) {
         findings.push({
@@ -515,3 +519,4 @@ export function buildModel(): CoverageModel {
     }),
   };
 }
+/* eslint-enable complexity, max-depth, sonarjs/cognitive-complexity */

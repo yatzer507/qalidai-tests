@@ -4,7 +4,7 @@ Pruebas generadas desde las historias de Jira del tablero **qalidai** (proyecto 
 ejecutadas con Playwright (UI, API, accesibilidad, visual, mobile) y k6 (rendimiento), en cualquier ambiente y con los datos fuera del código.
 El dashboard de [qe-framework](https://github.com/yatzer507/qe-framework) muestra la cobertura, el riesgo y los resultados de este repo.
 
-```
+```text
 Jira (historia + criterios + riesgo)
    │  npm run jira:pull
    ▼
@@ -43,16 +43,23 @@ pasos, datos y el resumen de cobertura.
 
 ### Cómo escribir la historia en Jira
 
-```
+```markdown
 ## Historia
+
 Como ... quiero ... para ...
+
 ## Criterios de aceptación
+
 - AC1: ...
 - AC2: ...
+
 ## Riesgo
+
 - Impacto: 1-5
 - Probabilidad: 1-5
+
 ## Notas
+
 ...
 ```
 
@@ -93,5 +100,7 @@ el guion de casos manuales y los porcentajes de cobertura y de riesgo cubierto.
 Reglas de código y buenas prácticas por tipo de prueba: [docs/REGLAS.md](docs/REGLAS.md).
 Flujo completo paso a paso y evidencias: [docs/FLUJO.md](docs/FLUJO.md).
 Agente autónomo de QA por estados de Jira (diseño en "Por hacer", automatización en "Control de calidad"): [docs/AGENTE-QA.md](docs/AGENTE-QA.md).
+Onboarding de un QA o equipo nuevo (credenciales + tablero en minutos): [docs/ONBOARDING.md](docs/ONBOARDING.md).
+Cómo escala a nivel empresa, chapter de QA y agentes (Claude, Kiro): [docs/EMPRESA.md](docs/EMPRESA.md).
 Sitios públicos para practicar cada tipo de prueba: [docs/SITIOS-PRUEBA.md](docs/SITIOS-PRUEBA.md).
 Diagrama interactivo del flujo (Archify): [docs/diagramas/flujo-qa.html](docs/diagramas/flujo-qa.html) (fuente editable en `flujo-qa.archify.json`).

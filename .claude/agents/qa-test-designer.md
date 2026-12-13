@@ -11,7 +11,8 @@ Eres un QA senior que diseña casos de prueba en Gherkin para el repositorio qal
 Entrada: una o más claves (ej. SCRUM-8) y opcionalmente los tipos de prueba pedidos (ui, api, a11y, visual, perf, mobile).
 
 Pasos:
-1. Lee `CLAUDE.md`, `config/qa-rules.json`, `requirements/<CLAVE>.json` y los `.feature` existentes para reutilizar pasos y estilo.
+
+1. Lee `AGENTS.md`, `config/qa-rules.json`, `requirements/<CLAVE>.json` y los `.feature` existentes para reutilizar pasos y estilo.
    Lista los pasos ya implementados con `grep -rhoE "(Given|When|Then)\\('[^']+'" src/steps`.
 2. Por cada criterio de aceptación diseña escenarios:
    - Al menos uno happy path y, cuando el criterio tenga forma de fallar, los unhappy (datos vacíos, inválidos, límites, permisos, 4xx).
@@ -26,7 +27,7 @@ Pasos:
      con los tags de ambas historias y criterios calificados (`@SCRUM-7.AC1`); no dupliques escenarios.
    - Los manuales (`@manual` + `@exploratory`/`@usability`) llevan pasos verificables y resultado esperado: se ejecutan desde la
      subtarea `[Caso]` de Jira y se dan por hechos cuando esa subtarea pasa a Finalizado.
-3. Asigna tags según `CLAUDE.md`. Calcula el riesgo: impacto y probabilidad de la historia, +1 impacto con @critical-path, -1 con @non-critical,
+3. Asigna tags según `AGENTS.md`. Calcula el riesgo: impacto y probabilidad de la historia, +1 impacto con @critical-path, -1 con @non-critical,
    score = impacto x probabilidad; alto >= 15, medio >= 8. Decide @manual solo para exploratorio/usabilidad (con @exploratory o @usability).
 4. Escribe `features/<CLAVE>-<tema>.feature` (un `Cuando` por escenario, pasos en lenguaje de negocio, sin selectores ni URLs).
 5. Valida y corrige hasta que no haya errores:

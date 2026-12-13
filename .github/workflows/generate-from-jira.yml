@@ -3,7 +3,9 @@
 #   automatizacion  HU en "Control de calidad": implementa y repara las pruebas, las ejecuta en el ambiente de QA,
 #                   crea la subtarea [Ejecución] con la evidencia, abre bugs y deja el PR listo para revisar.
 # Se lanza desde Jira (regla de Automation -> repository_dispatch "jira-qa"), desde Actions o desde el dashboard.
-# Secrets: ANTHROPIC_API_KEY, JIRA_EMAIL, API_TOKEN_JIRA y JIRA_BASE_URL (variable o secret).
+# Secrets: JIRA_EMAIL, API_TOKEN_JIRA, JIRA_BASE_URL (variable o secret) y la clave del agente de IA:
+#   ANTHROPIC_API_KEY (Claude Code, por defecto) o KIRO_API_KEY (Kiro CLI). El agente se elige con el input ai_provider,
+#   client_payload.ai_provider o la variable del repo QA_AI_PROVIDER. Lo demás (Jira, ejecución, evidencia) no depende del agente.
 name: Agente QA desde Jira
 
 on:
@@ -27,8 +29,13 @@ on:
         default: qa
         type: choice
         options: [qa, dev, staging]
+      ai_provider:
+        description: Agente de IA (auto = variable QA_AI_PROVIDER o claude)
+        type: choice
+        default: auto
+        options: [auto, claude, kiro]
       model:
-        description: Modelo de Claude
+        description: Modelo (solo Claude)
         default: claude-sonnet-5-5
         type: choice
         options: [claude-sonnet-5-5, claude-opus-5-5]
@@ -59,6 +66,7 @@ jobs:
       TEST_TYPES: ${{ inputs.test_types || github.event.client_payload.test_types }}
       TEST_ENV: ${{ inputs.test_env || github.event.client_payload.test_env || 'qa' }}
       MODEL: ${{ inputs.model || github.event.client_payload.model || 'claude-sonnet-5-5' }}
+      AI_PROVIDER: ${{ (inputs.ai_provider != 'auto' && inputs.ai_provider) || github.event.client_payload.ai_provider || vars.QA_AI_PROVIDER || 'claude' }}
     steps:
       - name: Validar entrada
         run: |
@@ -68,6 +76,7 @@ jobs:
           echo "$TEST_TYPES" | grep -qE '^[a-z0-9, ]*$' || { echo "Tipos inválidos"; exit 1; }
           echo "$TEST_ENV" | grep -qE '^(qa|dev|staging)$' || { echo "Ambiente inválido"; exit 1; }
           echo "$MODEL" | grep -qE '^claude-[a-z0-9-]+$' || { echo "Modelo inválido"; exit 1; }
+          echo "$AI_PROVIDER" | grep -qE '^(claude|kiro)$' || { echo "Agente de IA inválido: $AI_PROVIDER"; exit 1; }
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -90,8 +99,10 @@ jobs:
         with:
           k6-version: '2.4.0'
       - name: Skills de k6 para el agente
+        if: ${{ env.AI_PROVIDER == 'claude' }}
         run: k6 x agent init claude-code || echo "No se pudieron instalar las skills de k6"
       - name: Claude Code (qa-orchestrator)
+        if: ${{ env.AI_PROVIDER == 'claude' }}
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -107,6 +118,20 @@ jobs:
             --max-turns 200
             --mcp-config .mcp.json
             --allowedTools "Bash(npm run *),Bash(npx bddgen*),Bash(npx playwright *),Bash(npx gherkin-lint*),Bash(npx tsx *),Bash(k6 *),Bash(grep *),Bash(ls *),Bash(cat *),Read,Write,Edit,Glob,Grep,Task,mcp__playwright-test,mcp__k6"
+      - name: Kiro CLI (playbook qa-orquestador)
+        if: ${{ env.AI_PROVIDER == 'kiro' }}
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+        run: |
+          [ -n "$KIRO_API_KEY" ] || { echo "Falta el secret KIRO_API_KEY"; exit 1; }
+          curl -fsSL https://cli.kiro.dev/install | bash
+          export PATH="$HOME/.local/bin:$HOME/.kiro/bin:$PATH"
+          command -v kiro-cli > /dev/null || { echo "No se encontró kiro-cli tras instalarlo"; exit 1; }
+          prompt="Lee AGENTS.md y sigue el playbook .claude/agents/qa-orchestrator.md (en Kiro: steering qa-orquestador) en la fase \"$PHASE\" para las historias: $ISSUE_KEYS. Tipos pedidos: ${TEST_TYPES:-los de las etiquetas qa-* de cada historia}. Ambiente: $TEST_ENV. Deja el informe en reports/agent/<CLAVE>.md. Trabajas en GitHub Actions sobre la rama $BRANCH: no hagas commit, push ni publiques en Jira, el workflow lo hace. Antes de terminar, npm run check debe pasar. Termina con un resumen en español."
+          mkdir -p reports/agent
+          set -o pipefail
+          kiro-cli chat --v3 --no-interactive --trust-all-tools "$prompt" | tee reports/agent/kiro.log
       - name: Ejecutar las pruebas de la historia
         if: ${{ env.PHASE == 'automatizacion' }}
         env:

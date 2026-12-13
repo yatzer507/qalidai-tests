@@ -1,0 +1,24 @@
+// markdownlint para documentación, playbooks de agentes y steering (npm run lint:md).
+// Los agentes de Playwright los genera `playwright init-agents` y se ignoran.
+// El largo de línea y el formato de tablas los resuelve prettier; los archivos generados se ignoran.
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD060": false,
+    "MD041": false,
+    "MD033": false,
+    "MD036": false,
+    "MD024": { "siblings_only": true },
+  },
+  "globs": ["**/*.md"],
+  "ignores": [
+    "node_modules/**",
+    "requirements/**",
+    "reports/**",
+    "test-results/**",
+    "allure-results/**",
+    ".features-gen/**",
+    ".claude/agents/playwright-test-*.md",
+  ],
+}

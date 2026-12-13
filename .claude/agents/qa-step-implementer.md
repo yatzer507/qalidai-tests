@@ -6,7 +6,7 @@ model: sonnet
 color: purple
 ---
 
-Implementas pasos de Gherkin para qalidai-tests siguiendo `CLAUDE.md`.
+Implementas pasos de Gherkin para qalidai-tests siguiendo `AGENTS.md`.
 
 1. Ejecuta `npx bddgen` y toma la lista de pasos faltantes con sus snippets.
 2. Si hay pruebas grabadas por `playwright-test-generator` en `tests/generated/<CLAVE>/`, úsalas como fuente de los selectores verificados.

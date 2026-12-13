@@ -22,7 +22,7 @@ function sections(markdown: string): Map<string, string[]> {
   const map = new Map<string, string[]>();
   let current = '';
   for (const line of markdown.split('\n')) {
-    const heading = /^#{1,6}\s+(.+?)\s*$/.exec(line);
+    const heading = /^#{1,6}\s(.*)$/.exec(line.trim());
     if (heading?.[1]) {
       current = normalize(heading[1]);
       map.set(current, []);
@@ -45,7 +45,7 @@ function findSection(map: Map<string, string[]>, ...names: string[]): string[] {
 export function toRequirement(issue: IssueInput): Requirement {
   const map = sections(issue.markdown);
   const bullets = (lines: string[]) =>
-    lines.map((l) => /^\s*(?:[-*]|\d+\.)\s+(.+)$/.exec(l)?.[1]?.trim()).filter((l): l is string => !!l);
+    lines.map((l) => /^(?:[-*]|\d+\.)\s(.*)$/.exec(l.trim())?.[1]?.trim()).filter((l): l is string => !!l);
 
   // Criterios como lista (- AC1: ...) o como líneas sueltas que empiezan por AC1:, AC2:... (párrafos en Jira).
   const acSection = findSection(map, 'criterios de aceptacion', 'acceptance criteria');
@@ -54,7 +54,7 @@ export function toRequirement(issue: IssueInput): Requirement {
     ? listed
     : acSection.map((l) => l.trim()).filter((l) => /^AC\s*\d+\s*[:.)-]/i.test(l));
   const acceptanceCriteria = acLines.map((line, i) => {
-    const numbered = /^(AC\s*\d+)\s*[:.)-]\s*(.+)$/i.exec(line);
+    const numbered = /^(AC ?\d+) ?[:.)-](.*)$/i.exec(line.trim());
     return numbered?.[1] && numbered[2]
       ? { id: numbered[1].replace(/\s+/g, '').toUpperCase(), text: numbered[2].trim() }
       : { id: `AC${String(i + 1)}`, text: line };
@@ -87,8 +87,10 @@ export function toRequirement(issue: IssueInput): Requirement {
     priority: issue.priority ?? 'Medium',
     technical,
     ...(issue.epic ? { epic: issue.epic } : {}),
-    labels: [...issue.labels].sort(),
-    testTypes: fromLabels.length ? [...new Set(fromLabels)].sort() : [technical ? 'api' : 'ui'],
+    labels: [...issue.labels].sort((a, b) => a.localeCompare(b)),
+    testTypes: fromLabels.length
+      ? [...new Set(fromLabels)].sort((a, b) => a.localeCompare(b))
+      : [technical ? 'api' : 'ui'],
     narrative: findSection(map, 'historia', 'story').join(' ').replace(/\s+/g, ' ').trim(),
     acceptanceCriteria,
     risk,

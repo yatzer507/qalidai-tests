@@ -1,5 +1,5 @@
 {
-  "$comment": "Reglas del flujo Jira -> Gherkin -> pruebas. Las leen tools/ (cobertura, riesgo, Jira) y los agentes (CLAUDE.md).",
+  "$comment": "Reglas del flujo Jira -> Gherkin -> pruebas. Las leen tools/ (cobertura, riesgo, Jira) y los agentes (AGENTS.md).",
   "jira": {
     "project": "SCRUM",
     "defaultJql": "project = SCRUM AND issuetype in (Historia, Story) AND labels = qa-demo ORDER BY key ASC",

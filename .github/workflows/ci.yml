@@ -70,6 +70,13 @@ jobs:
       - run: npm run test:unit
       - run: npm run format:check
       - run: npm run lint:secrets
+      - name: Workflows de GitHub Actions (actionlint)
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+          ./actionlint -color
+      - name: Dependencias con vulnerabilidades críticas
+        # gherkin-lint arrastra avisos altos sin arreglo upstream (solo herramienta de desarrollo): se corta en críticos.
+        run: npm audit --audit-level=critical
       - name: Trazabilidad Jira -> Gherkin y matriz de riesgo
         run: npm run coverage
       - uses: actions/upload-artifact@v4
