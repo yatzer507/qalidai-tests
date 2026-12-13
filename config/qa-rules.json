@@ -79,6 +79,11 @@
     "label": "qalidai-bug",
     "linkType": "Relates"
   },
+  "triage": {
+    "$comment": "npm run triage clasifica cada fallo (producto, prueba, ambiente, inestable, desconocido) en reports/triage/triage.json. jira:sync no abre bugs para las clases de noBugFor, y agrupa bugs con la misma causa por la firma del error (etiqueta <signatureLabel>-<hash>).",
+    "noBugFor": ["prueba", "ambiente", "inestable"],
+    "signatureLabel": "qalidai-firma"
+  },
   "subtasks": {
     "$comment": "Casos de prueba y ejecuciones como subtareas de la historia (npm run jira:sync). Un caso = un escenario del .feature (se reconoce por la etiqueta qalidai-tc-<hash de clave + nombre>). Los estados deben existir en el flujo del proyecto.",
     "issueType": "Subtask",

@@ -10,6 +10,7 @@ import {
   type EvidenceFile,
 } from '../lib/jira-format';
 import { ROOT, rules } from '../lib/rules';
+import { errorSignature } from '../lib/triage';
 import { buildModel, type ScenarioCoverage, type StoryCoverage } from '../quality/model';
 import { JiraClient, jiraConfig, type JiraIssue } from './client';
 
@@ -27,6 +28,10 @@ import { JiraClient, jiraConfig, type JiraIssue } from './client';
  *       con la plantilla ISTQB por cada caso automatizado que falló (o comenta en el que sigue abierto).
  *
  *   --solo-bugs   solo bugs y estado de los casos, sin subtarea de ejecución (regresión diaria).
+ *   Si existe reports/triage/triage.json (npm run triage), no abre bugs para las clases de rules.triage.noBugFor
+ *   (prueba rota, ambiente, inestable) y agrupa en un mismo bug los fallos con la misma firma de error.
+ *   --solo-reclasificados   bugs solo de los fallos que el agente confirmó como del producto (`confirmed: true`),
+ *                           para no volver a comentar los bugs que ya se procesaron en la misma ejecución.
  *   --dry-run     escribe reports/jira/ y no llama a Jira.
  * Sin claves usa todas las historias de requirements/. Sin credenciales de Jira solo escribe reports/jira/.
  */
@@ -71,8 +76,25 @@ if (fase !== 'diseno' && fase !== 'ejecucion') {
 }
 const dryRun = args.includes('--dry-run');
 const onlyBugs = args.includes('--solo-bugs');
+const onlyReclassified = args.includes('--solo-reclasificados');
 const keys = args.filter((a) => /^[A-Z][A-Z0-9]+-\d+$/.test(a));
 
+const triageFile = path.join(ROOT, 'reports', 'triage', 'triage.json');
+const triage = new Map(
+  existsSync(triageFile)
+    ? (
+        JSON.parse(readFileSync(triageFile, 'utf8')) as {
+          items: {
+            story: string;
+            scenarioId: string;
+            category: string;
+            reason: string;
+            confirmed?: boolean;
+          }[];
+        }
+      ).items.map((i) => [`${i.story}|${i.scenarioId}`, i])
+    : [],
+);
 const resultsFile = path.join(ROOT, 'reports', 'coverage', 'results.json');
 const results =
   fase === 'ejecucion' && existsSync(resultsFile)
@@ -171,6 +193,21 @@ function evidences(runs: Run[], failed: boolean, budget: number): Evidence[] {
 }
 
 let bugIssueType: string | undefined;
+
+/** Etiquetas del bug (por caso y por firma del error) y el bug abierto que ya las tenga, si existe. */
+async function openBugFor(story: StoryCoverage, sc: ScenarioCoverage, res: ScenarioResult) {
+  const label = `${rules.bugs.label}-${shortHash(`${story.key}|${sc.name}`)}`;
+  const signature = errorSignature(res.runs.find((r) => r.error)?.error);
+  const firma = signature
+    ? `${rules.triage.signatureLabel}-${shortHash(`${story.key}|${signature}`)}`
+    : undefined;
+  // Mismo caso o misma causa (firma del error en la misma historia): se comenta el bug abierto en lugar de duplicarlo.
+  const byLabel = firma ? `labels in ("${label}", "${firma}")` : `labels = "${label}"`;
+  const open = jira
+    ? await jira.search(`project = ${project} AND ${byLabel} AND statusCategory != Done`)
+    : [];
+  return { label, firma, existing: open.at(0) };
+}
 async function ensureBug(
   story: StoryCoverage,
   sc: ScenarioCoverage,
@@ -183,13 +220,11 @@ async function ensureBug(
     const types = await jira.issueTypes(project);
     bugIssueType = rules.bugs.issueTypes.find((t) => types.includes(t)) ?? rules.bugs.fallbackIssueType;
   }
-  const label = `${rules.bugs.label}-${shortHash(`${story.key}|${sc.name}`)}`;
+  const { label, firma, existing } = await openBugFor(story, sc, res);
   const failing = res.runs.filter((r) => r.status === 'failed').map((r) => r.project);
-  const open = await jira.search(`project = ${project} AND labels = "${label}" AND statusCategory != Done`);
-  const existing = open[0];
   if (existing) {
     await jira.request('POST', `/rest/api/2/issue/${existing.key}/comment`, {
-      body: `Volvió a fallar en *${env}* (${failing.join(', ')})${runUrl ? ` · [ejecución|${runUrl}]` : ''}.`,
+      body: `Volvió a fallar en *${env}* (${failing.join(', ')}): "${sc.name}"${runUrl ? ` · [ejecución|${runUrl}]` : ''}.`,
     });
     return existing.key;
   }
@@ -203,6 +238,7 @@ async function ensureBug(
     labels: [
       rules.bugs.label,
       label,
+      ...(firma ? [firma] : []),
       `env-${env}`,
       `risk-${sc.risk.level}`,
       `severidad-${severity.toLowerCase()}`,
@@ -294,7 +330,16 @@ for (const story of model.stories.filter((s) => !keys.length || keys.includes(s.
     const status: Status = fase === 'diseno' ? 'not-run' : (res?.status ?? 'not-run');
     const ev = fase === 'ejecucion' && res ? evidences(res.runs, status === 'failed', budget) : [];
     budget -= ev.reduce((n, e) => n + e.data.length, 0);
-    const bug = status === 'failed' && res ? await ensureBug(story, sc, caseKey, res, ev) : undefined;
+    const triaged = triage.get(`${story.key}|${sc.id}`);
+    const skipBug =
+      (triaged !== undefined && rules.triage.noBugFor.includes(triaged.category)) ||
+      (onlyReclassified && !triaged?.confirmed);
+    if (status === 'failed' && skipBug)
+      console.log(
+        `  Sin bug (${triaged ? `${triaged.category}: ${triaged.reason}` : 'no reclasificado'}): ${sc.name}`,
+      );
+    const bug =
+      status === 'failed' && res && !skipBug ? await ensureBug(story, sc, caseKey, res, ev) : undefined;
     const manualState =
       sc.execution === 'manual' && typeof issue !== 'string' ? issue.fields.status.name : undefined;
     if (jira && fase === 'ejecucion' && sc.execution === 'automated') {

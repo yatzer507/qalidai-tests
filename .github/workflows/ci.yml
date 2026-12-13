@@ -36,6 +36,10 @@ on:
         description: Publicar cobertura y resultados en Jira
         default: true
         type: boolean
+      self_heal:
+        description: Si hay pruebas rotas, el agente las repara y abre un PR (siempre activo en la regresión programada)
+        default: false
+        type: boolean
 
 run-name: >-
   ${{ github.event_name == 'workflow_dispatch'
@@ -200,6 +204,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      heal: ${{ steps.triage.outputs.heal }}
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
@@ -223,6 +229,12 @@ jobs:
         run: |
           npm run coverage || true
           npm run results | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Triage de fallos (producto, prueba, ambiente, inestable)
+        id: triage
+        run: |
+          npm run -s triage | tee -a "$GITHUB_STEP_SUMMARY"
+          heal=$(jq '[.items[]? | select(.category == "prueba")] | length' reports/triage/triage.json 2>/dev/null || echo 0)
+          echo "heal=$([ "${heal:-0}" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Reporte Allure
         run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
       - uses: actions/upload-artifact@v4
@@ -230,6 +242,7 @@ jobs:
           name: qa-report
           path: |
             reports/coverage/
+            reports/triage/
             reports/allure/
           retention-days: 30
       - name: Publicar en Jira
@@ -287,3 +300,106 @@ jobs:
       - name: Resultado
         if: ${{ needs.tests.result == 'failure' || needs.perf.result == 'failure' }}
         run: echo "Hay pruebas fallidas (detalle en el resumen y en Jira)" && exit 1
+
+  autoreparacion:
+    name: Autorreparación (qa-failure-triager + healer)
+    needs: [report]
+    # Regresión programada, o ejecución manual con self_heal, y solo si el triage encontró pruebas rotas.
+    if: >-
+      ${{ !cancelled() && needs.report.outputs.heal == 'true' &&
+          (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.self_heal)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    outputs:
+      pr: ${{ steps.pr.outputs.number }}
+    env:
+      BRANCH: qa/autoreparacion-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded
+      - name: Reunir resultados y triage
+        run: |
+          mkdir -p reports/json test-results reports/coverage reports/triage
+          for d in downloaded/results-*; do
+            [ -d "$d/out/json" ] && cp -r "$d/out/json/." reports/json/ || true
+            [ -d "$d/test-results" ] && cp -r "$d/test-results/." test-results/ || true
+          done
+          cp -r downloaded/qa-report/coverage/. reports/coverage/ 2>/dev/null || true
+          cp -r downloaded/qa-report/triage/. reports/triage/ 2>/dev/null || true
+          git checkout -b "$BRANCH"
+      - name: Navegadores
+        run: npx playwright install --with-deps
+      - name: Claude Code (qa-failure-triager)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Delega en el agente qa-failure-triager. Hay pruebas que fallaron en la regresión del ambiente ${{ env.TEST_ENV }}:
+            el triage inicial está en reports/triage/triage.json y la evidencia en reports/coverage/results.json y test-results/.
+            Confirma la clase de cada fallo, repara las pruebas rotas con playwright-test-healer y deja el informe en
+            reports/agent/triage.md. Trabajas en la rama ${{ env.BRANCH }}: no hagas commit ni push ni publiques en Jira.
+            Termina con un resumen en español.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --max-turns 150
+            --mcp-config .mcp.json
+            --allowedTools "Bash(npm run *),Bash(npx bddgen*),Bash(npx playwright *),Bash(npx tsx *),Bash(grep *),Bash(ls *),Bash(cat *),Bash(unzip *),Read,Write,Edit,Glob,Grep,Task,mcp__playwright-test"
+      - name: Commit y PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A features src data tests snapshots perf || true
+          if git diff --cached --quiet; then echo "El agente no cambió pruebas"; echo "number=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "test(autoreparacion): pruebas reparadas por el agente (ejecución ${GITHUB_RUN_ID})"
+          git push -u origin "$BRANCH"
+          body="Regresión del $(date -u +%Y-%m-%d) en **${TEST_ENV}**: pruebas reparadas por qa-failure-triager y el healer.
+
+          $(cat reports/agent/triage.md 2>/dev/null || cat reports/triage/triage.md)
+
+          Ejecución: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          number=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="test: autorreparación de la regresión (${GITHUB_RUN_ID})" \
+            -f head="$BRANCH" -f base=main -f body="$body" --jq .number) \
+            || { echo "No se pudo abrir el PR (activa 'Allow GitHub Actions to create pull requests'). Rama: $BRANCH"; number=""; }
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - name: Jira · bugs según el triage confirmado por el agente
+        if: ${{ !cancelled() }}
+        env:
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
+        # El job anterior ya abrió los bugs del triage inicial; aquí solo entran los que el agente confirmó como del producto.
+        run: npm run jira:sync -- --fase ejecucion --solo-bugs --solo-reclasificados | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: autoreparacion
+          path: |
+            reports/agent/
+            reports/triage/
+          retention-days: 30
+          if-no-files-found: ignore
+
+  revision-autoreparacion:
+    name: Revisión del PR (qa-reviewer)
+    needs: [autoreparacion]
+    if: ${{ needs.autoreparacion.outputs.pr != '' }}
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    uses: ./.github/workflows/qa-review.yml
+    with:
+      pr_number: ${{ needs.autoreparacion.outputs.pr }}
+    secrets: inherit

@@ -90,9 +90,35 @@ la etiqueta `qalidai-bug`. Los nombres de estados (Por hacer, En curso, Finaliza
 La regresión diaria (CI en `main`) actualiza el estado de los `[Caso]` y abre o comenta bugs, sin crear una `[Ejecución]` nueva
 cada día. Una ejecución manual del CI desde Actions o el dashboard sí crea la `[Ejecución]`.
 
+## Regresión nocturna que se repara sola
+
+La regresión programada del CI (`ci.yml`, días hábiles 5:00 hora de Panamá) corre todo y luego:
+
+1. `npm run triage` clasifica cada fallo en producto, prueba, ambiente, inestable o desconocido (`reports/triage/`).
+2. `jira:sync` abre bugs solo de producto y desconocido; los fallos con la misma firma de error en una historia comparten bug.
+3. Si hay pruebas rotas, el job **Autorreparación** corre `qa-failure-triager`: confirma cada clase con trace, consola y red,
+   repara con `playwright-test-healer` y abre un PR `qa/autoreparacion-<ejecución>`. Si reclasifica algo como producto,
+   abre ese bug (`--solo-reclasificados`).
+4. `qa-reviewer` comenta el PR antes de que lo revise una persona.
+
+Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal`.
+
+## Agentes por tipo de prueba
+
+| Tipo         | Agente                                                                                                  | Herramientas                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Web y mobile | `playwright-test-planner`, `playwright-test-generator`, `qa-step-implementer`, `playwright-test-healer` | MCP `playwright-test`                                    |
+| API          | `qa-api-tester`                                                                                         | `npm run api:probe`, zod, `request` de Playwright        |
+| Rendimiento  | `qa-perf-engineer`                                                                                      | MCP `k6`, skills de k6, `npm run perf:compare`           |
+| Fallos       | `qa-failure-triager`                                                                                    | `npm run triage`, traces, healer                         |
+| Revisión     | `qa-reviewer`                                                                                           | `gh pr diff`, `gh pr comment` (workflow `qa-review.yml`) |
+
+Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.feature`, `perf/SCRUM-40-carritos.k6.js`).
+
 ## Límites y salvaguardas
 
-- El agente no hace commit ni publica en Jira: lo hace el workflow, y el merge siempre es humano.
+- El agente no hace commit ni publica en Jira: lo hace el workflow, y el merge siempre es humano. `qa-reviewer` solo comenta.
+- La autorreparación nunca relaja aserciones ni sube umbrales; `qa-reviewer` lo verifica en el PR.
 - Si la HU no tiene criterios de aceptación o son ambiguos, el agente no inventa: comenta las preguntas en la HU.
 - Tope de 200 turnos y 90 minutos por fase (`generate-from-jira.yml`). Una sola ejecución a la vez por historia.
 - `npm run jira:sync -- --fase diseno --dry-run SCRUM-n` muestra en `reports/jira/` lo que se crearía, sin tocar Jira.

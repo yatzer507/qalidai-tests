@@ -64,5 +64,10 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 - `qa-test-designer`: historia → `.feature` con tags, técnica ISTQB, riesgo y decisión manual/automatizado.
 - `playwright-test-planner` / `playwright-test-generator` / `playwright-test-healer`: exploran la app con el navegador (MCP `playwright-test`), verifican selectores y reparan pruebas.
 - `qa-step-implementer`: convierte lo verificado por el generator en pasos y page objects reutilizables.
-- k6: servidor MCP `k6` (`k6 x mcp`) para validar y correr scripts de carga; skills con `k6 x agent init <agente>`.
+- `qa-api-tester`: escenarios `@api` (contrato zod, errores 4xx, límites, autenticación); sondea con `npm run api:probe`.
+- `qa-perf-engineer`: k6 desde los criterios (modelo de carga, thresholds, `handleSummary`) y `npm run perf:compare` contra
+  `perf/baselines/`. Usa el servidor MCP `k6` (`k6 x mcp`) y las skills de `k6 x agent init claude-code`.
+- `qa-failure-triager`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
+  las pruebas rotas con el healer. Solo el producto abre bugs en Jira.
+- `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven. Nunca aprueba ni fusiona.
 - Servidores MCP: `.mcp.json`.

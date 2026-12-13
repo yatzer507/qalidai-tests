@@ -48,8 +48,9 @@ Trabajas sobre la misma rama: el `.feature` ya existe.
    corrida smoke y `npm run perf:compare`).
 4. Quita `@pendiente` de la Característica.
 5. **Ejecutar**: `npx bddgen && npx playwright test --grep @<CLAVE>` y, si hay k6, `npm run perf -- perf/<CLAVE>-*.k6.js`.
-6. **Reparar**: si falla por la prueba (selector, espera, dato), usa `playwright-test-healer` y repite (máximo 3 vueltas).
-   Si falla por la aplicación, deja la prueba como está: el workflow abrirá el bug con la evidencia. Anótalo en el informe.
+6. **Reparar**: `npm run results && npm run triage`; si hay fallos, delega en `qa-failure-triager`, que confirma cada clase y
+   repara las pruebas rotas con `playwright-test-healer` (máximo 3 vueltas). Si falla por la aplicación, deja la prueba como
+   está: el workflow abrirá el bug con la evidencia. Anótalo en el informe.
 7. **Validar**: `npm run check` sin errores; corrige los huecos que avise la cobertura.
 8. **Informe**: `npm run results` y completa `reports/agent/<CLAVE>.md` con el resultado por criterio, defectos de la
    aplicación y bloqueos.

@@ -43,6 +43,7 @@ export interface QaRules {
     label: string;
     linkType: string;
   };
+  triage: { noBugFor: string[]; signatureLabel: string };
 }
 
 export type RiskLevel = 'high' | 'medium' | 'low';
