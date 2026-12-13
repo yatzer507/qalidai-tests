@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:32:16.268Z",
+  "generatedAt": "2026-12-13T14:03:22.277Z",
   "stories": [
     {
       "key": "SCRUM-6",
@@ -1356,9 +1356,10 @@
           "id": "AC1",
           "text": "Ordenar por \"Name (A to Z)\" muestra los productos en orden alfabético ascendente.",
           "scenarios": [
-            "features/SCRUM-9-ordenar-catalogo.feature:12"
+            "features/SCRUM-9-ordenar-catalogo.feature:12",
+            "features/SCRUM-9-ordenar-catalogo.feature:61"
           ],
-          "automated": 1,
+          "automated": 2,
           "manual": 0,
           "risk": "low",
           "score": 4,
@@ -1381,9 +1382,10 @@
           "text": "Ordenar por \"Price (low to high)\" muestra los precios de menor a mayor.",
           "scenarios": [
             "features/SCRUM-9-ordenar-catalogo.feature:12",
-            "features/SCRUM-9-ordenar-catalogo.feature:44"
+            "features/SCRUM-9-ordenar-catalogo.feature:44",
+            "features/SCRUM-9-ordenar-catalogo.feature:49"
           ],
-          "automated": 2,
+          "automated": 3,
           "manual": 0,
           "risk": "low",
           "score": 4,
@@ -1393,9 +1395,11 @@
           "id": "AC4",
           "text": "Ordenar por \"Price (high to low)\" muestra los precios de mayor a menor.",
           "scenarios": [
-            "features/SCRUM-9-ordenar-catalogo.feature:12"
+            "features/SCRUM-9-ordenar-catalogo.feature:12",
+            "features/SCRUM-9-ordenar-catalogo.feature:49",
+            "features/SCRUM-9-ordenar-catalogo.feature:61"
           ],
-          "automated": 1,
+          "automated": 3,
           "manual": 0,
           "risk": "low",
           "score": 4,
@@ -1560,6 +1564,106 @@
             "checklist"
           ],
           "sharedWith": []
+        },
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:49",
+          "story": "SCRUM-9",
+          "name": "Los extremos de precio quedan en los bordes al ordenar <sentido>",
+          "file": "features/SCRUM-9-ordenar-catalogo.feature",
+          "line": 49,
+          "acs": [
+            "AC3",
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-9",
+            "@AC3",
+            "@AC4",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@boundary",
+            "@risk-low"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 2,
+          "risk": {
+            "impact": 1,
+            "probability": 2,
+            "score": 2,
+            "level": "low"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que el cliente ve el catálogo en su orden inicial",
+            "Cuando ordena el catálogo por \"<opcion>\"",
+            "Entonces el primer precio es el <primero> y el último el <ultimo> del catálogo",
+            "Y el catálogo conserva los mismos productos"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "sharedWith": []
+        },
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:61",
+          "story": "SCRUM-9",
+          "name": "Cambiar el orden dos veces seguidas deja el último orden elegido",
+          "file": "features/SCRUM-9-ordenar-catalogo.feature",
+          "line": 61,
+          "acs": [
+            "AC1",
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-9",
+            "@AC1",
+            "@AC4",
+            "@unhappy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@error-guessing",
+            "@risk-low"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 1,
+            "probability": 2,
+            "score": 2,
+            "level": "low"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que el cliente ve el catálogo en su orden inicial",
+            "Cuando cambia el orden del catálogo por \"Name (Z to A)\" y enseguida por \"Price (high to low)\"",
+            "Entonces los productos quedan ordenados por precio descendente",
+            "Y el catálogo conserva los mismos productos"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "sharedWith": []
         }
       ],
       "metrics": {
@@ -1570,22 +1674,22 @@
         "automationPct": 80,
         "riskCoveredPct": 100,
         "riskAutomatedPct": 80,
-        "happy": 3,
-        "unhappy": 0,
-        "boundary": 0,
+        "happy": 4,
+        "unhappy": 1,
+        "boundary": 1,
         "techniques": {
           "equivalence": 0,
-          "boundary": 0,
+          "boundary": 1,
           "decision-table": 1,
           "state-transition": 0,
           "use-case": 0,
-          "error-guessing": 0,
+          "error-guessing": 1,
           "checklist": 1,
           "exploratory": 1
         },
-        "automatedScenarios": 2,
+        "automatedScenarios": 4,
         "manualScenarios": 1,
-        "automatedCases": 5
+        "automatedCases": 8
       }
     },
     {
@@ -2954,22 +3058,11 @@
       }
     }
   ],
-  "findings": [
-    {
-      "level": "warning",
-      "story": "SCRUM-9",
-      "message": "SCRUM-9 no tiene escenarios @unhappy (caminos de error)"
-    },
-    {
-      "level": "warning",
-      "story": "SCRUM-9",
-      "message": "SCRUM-9 no tiene escenarios @boundary (análisis de valores límite)"
-    }
-  ],
+  "findings": [],
   "totals": {
     "stories": 7,
     "errors": 0,
-    "warnings": 2,
+    "warnings": 0,
     "acTotal": 39,
     "acCovered": 39,
     "acAutomated": 38,
@@ -2977,22 +3070,22 @@
     "automationPct": 97.4,
     "riskCoveredPct": 100,
     "riskAutomatedPct": 99.2,
-    "happy": 30,
-    "unhappy": 14,
-    "boundary": 9,
+    "happy": 31,
+    "unhappy": 15,
+    "boundary": 10,
     "techniques": {
       "equivalence": 16,
-      "boundary": 9,
+      "boundary": 10,
       "decision-table": 2,
       "state-transition": 5,
       "use-case": 3,
-      "error-guessing": 2,
+      "error-guessing": 3,
       "checklist": 6,
       "exploratory": 1
     },
-    "automatedScenarios": 43,
+    "automatedScenarios": 45,
     "manualScenarios": 1,
-    "automatedCases": 54
+    "automatedCases": 57
   },
   "riskMatrix": [
     {
@@ -3023,7 +3116,7 @@
     {
       "impact": 1,
       "probability": 2,
-      "scenarios": 3
+      "scenarios": 5
     },
     {
       "impact": 2,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:33:31.781Z",
+  "generatedAt": "2026-12-13T14:04:10.942Z",
   "stories": [
     {
       "story": "SCRUM-6",
@@ -185,7 +185,6 @@
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
-            "ui-firefox-consola.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -739,6 +738,72 @@
             "visual-screenshot.png",
             "visual-consola.log",
             "visual-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-61",
+          "name": "Los extremos de precio quedan en los bordes al ordenar <sentido>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3",
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-62",
+          "name": "Cambiar el orden dos veces seguidas deja el último orden elegido",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1",
+            "AC4"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
           ]
         }
       ]

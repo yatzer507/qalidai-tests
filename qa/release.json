@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-13T14:04:12.628Z",
+  "environment": "qa",
+  "overall": "amarillo",
+  "stories": [
+    {
+      "key": "SCRUM-6",
+      "summary": "Inicio de sesión de clientes",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-7",
+      "summary": "Carrito de compras",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-8",
+      "summary": "Checkout y confirmación de la orden",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-9",
+      "summary": "Ordenar el catálogo de productos",
+      "light": "amarillo",
+      "reasons": [
+        "1 caso(s) manuales pendientes",
+        "riesgo mitigado 80 %"
+      ]
+    },
+    {
+      "key": "SCRUM-10",
+      "summary": "[Técnica] API de catálogo de productos",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-11",
+      "summary": "Detalle de producto",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-40",
+      "summary": "[Técnica] API de carritos de compra",
+      "light": "amarillo",
+      "reasons": [
+        "1 escenario(s) sin ejecutar, omitidos o inestables"
+      ]
+    }
+  ]
+}
