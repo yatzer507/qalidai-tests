@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import playwright from 'eslint-plugin-playwright';
+import sonarjs from 'eslint-plugin-sonarjs';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -49,6 +50,22 @@ export default tseslint.config(
     },
   },
   {
+    // Calidad y mantenibilidad (SonarJS): complejidad cognitiva, duplicados, código muerto y bugs comunes.
+    files: ['**/*.ts'],
+    ...sonarjs.configs.recommended,
+    rules: {
+      ...sonarjs.configs.recommended.rules,
+      'sonarjs/cognitive-complexity': ['error', 20],
+      'sonarjs/todo-tag': 'warn',
+      // Estilo: prettier y la revisión ya lo cubren
+      'sonarjs/no-nested-template-literals': 'off',
+      'sonarjs/no-nested-conditional': 'off',
+      complexity: ['error', 20],
+      'max-depth': ['error', 4],
+      'max-params': ['error', 5],
+    },
+  },
+  {
     files: ['src/**/*.ts', 'tests/**/*.ts'],
     ...playwright.configs['flat/recommended'],
     rules: {
@@ -83,6 +100,12 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
+    // node:test: describe/test devuelven promesas que gestiona el propio runner.
+    files: ['unit/**/*.ts'],
+    languageOptions: { globals: { ...globals.node } },
+    rules: { '@typescript-eslint/no-floating-promises': 'off' },
+  },
+  {
     files: ['perf/**/*.js'],
     languageOptions: {
       sourceType: 'module',
@@ -97,7 +120,7 @@ export default tseslint.config(
     rules: { 'no-restricted-syntax': ['error', noHardcodedUrlsInTemplates] },
   },
   {
-    files: ['*.config.js', 'eslint.config.js'],
+    files: ['*.config.js', 'eslint.config.js', 'tools/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },
   prettier,

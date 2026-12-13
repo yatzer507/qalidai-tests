@@ -4,5 +4,7 @@
   "features/**/*.feature": ["gherkin-lint", "tsx tools/quality/coverage.ts"],
   "requirements/*.json": ["tsx tools/quality/coverage.ts"],
   "*.{json,md,yml,yaml}": ["prettier --write"],
-  "*": ["secretlint"]
+  "*": ["secretlint"],
+  "*.md": ["markdownlint-cli2"],
+  ".github/workflows/*.yml": ["node tools/setup/actionlint.mjs"]
 }

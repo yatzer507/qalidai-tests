@@ -61,7 +61,8 @@ export function loadScenarios(dir = FEATURES_DIR): ScenarioInfo[] {
       if (child.scenario) visit(child.scenario, featureTags);
       if (child.rule) {
         const ruleTags = [...featureTags, ...child.rule.tags.map((t) => t.name)];
-        for (const rc of child.rule.children) if (rc.scenario) visit(rc.scenario, ruleTags);
+        const ruleScenarios = child.rule.children.flatMap((rc) => (rc.scenario ? [rc.scenario] : []));
+        for (const scenario of ruleScenarios) visit(scenario, ruleTags);
       }
     }
   }

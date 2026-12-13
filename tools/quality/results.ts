@@ -19,7 +19,7 @@ interface PwSpec {
     status: 'expected' | 'unexpected' | 'flaky' | 'skipped';
     results?: {
       error?: { message?: string };
-      attachments?: { name: string; contentType: string; path?: string }[];
+      attachments?: { name: string; contentType: string; path?: string; body?: string }[];
     }[];
   }[];
 }
@@ -98,18 +98,45 @@ const fromPw = (s: PwSpec['tests'][number]['status']): Status =>
   s === 'expected' ? 'passed' : s === 'unexpected' ? 'failed' : s;
 // Quita los códigos de color ANSI que Playwright deja en los mensajes de error.
 const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
+const evidenceDir = path.join(ROOT, 'reports', 'evidencias');
+let evidenceSeq = 0;
+/** Adjuntos con contenido en línea (logs de consola, red, API, BD) se guardan como archivo para subirlos a Jira. */
+const toFiles = (
+  attachments: NonNullable<NonNullable<PwSpec['tests'][number]['results']>[number]['attachments']>,
+) =>
+  attachments.flatMap((a) => {
+    if (a.path) return [{ name: a.name, contentType: a.contentType, path: a.path }];
+    if (!a.body) return [];
+    mkdirSync(evidenceDir, { recursive: true });
+    evidenceSeq += 1;
+    const file = path.join(evidenceDir, `${String(evidenceSeq)}-${a.name.replace(/[^\w.-]+/g, '_')}`);
+    writeFileSync(file, Buffer.from(a.body, 'base64'));
+    return [{ name: a.name, contentType: a.contentType, path: file }];
+  });
+
+/** Pasó: evidencia ligera (captura y logs). Falló o inestable: además error, video y trace del intento fallido. */
 const toRun = (t: PwSpec['tests'][number]): Run => {
   const status = fromPw(t.status);
-  if (status !== 'failed' && status !== 'flaky') return { project: t.projectName, status };
   const results = t.results ?? [];
+  if (status !== 'failed' && status !== 'flaky') {
+    const last = results.at(-1);
+    return {
+      project: t.projectName,
+      status,
+      attachments: toFiles(last?.attachments ?? []).filter(
+        (a) =>
+          a.contentType.startsWith('image/') ||
+          a.contentType === 'application/json' ||
+          a.contentType === 'text/plain',
+      ),
+    };
+  }
   const failedTry = results.find((r) => r.error) ?? results.at(-1);
   return {
     project: t.projectName,
     status,
     error: failedTry?.error?.message?.replace(ANSI, '').slice(0, 2000),
-    attachments: (failedTry?.attachments ?? []).flatMap((a) =>
-      a.path ? [{ name: a.name, contentType: a.contentType, path: a.path }] : [],
-    ),
+    attachments: toFiles(failedTry?.attachments ?? []),
   };
 };
 

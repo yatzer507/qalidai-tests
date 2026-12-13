@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { stripTrailingSlashes } from './env';
 import { ROOT, riskLevel, type RiskLevel } from './rules';
 
 /** Snapshot de una historia de Jira tal como la usa el flujo de QA (requirements/<CLAVE>.json). */
@@ -28,7 +29,7 @@ export interface Requirement {
 
 /** URL de la historia si JIRA_BASE_URL está definida (no se guarda en el repo). */
 export function issueUrl(key: string): string | undefined {
-  const base = process.env.JIRA_BASE_URL?.replace(/\/+$/, '');
+  const base = process.env.JIRA_BASE_URL ? stripTrailingSlashes(process.env.JIRA_BASE_URL) : undefined;
   return base ? `${base}/browse/${key}` : undefined;
 }
 

@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Gherkin y cobertura al guardar un .feature",
+      "description": "Valida estilo Gherkin, tags, técnica ISTQB y trazabilidad de criterios",
+      "trigger": "PostFileSave",
+      "matcher": "features/.*\\.feature$",
+      "action": { "type": "command", "command": "npx gherkin-lint && npm run -s coverage" }
+    },
+    {
+      "name": "ESLint al guardar TypeScript",
+      "trigger": "PostFileSave",
+      "matcher": "\\.ts$",
+      "action": { "type": "command", "command": "npx eslint --fix --max-warnings=0" }
+    },
+    {
+      "name": "Puertas de calidad al terminar",
+      "description": "Lint, typecheck, prettier, pruebas unitarias y cobertura antes de dar el trabajo por terminado",
+      "trigger": "Stop",
+      "timeout": 300,
+      "action": { "type": "command", "command": "npm run -s check" }
+    }
+  ]
+}

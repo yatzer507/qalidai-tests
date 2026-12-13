@@ -3,7 +3,8 @@
 #   automatizacion  HU en "Control de calidad": implementa y repara las pruebas, las ejecuta en el ambiente de QA,
 #                   crea la subtarea [Ejecución] con la evidencia, abre bugs y deja el PR listo para revisar.
 # Se lanza desde Jira (regla de Automation -> repository_dispatch "jira-qa"), desde Actions o desde el dashboard.
-# Secrets: ANTHROPIC_API_KEY, JIRA_EMAIL, API_TOKEN_JIRA y JIRA_BASE_URL (variable o secret).
+# Secrets: JIRA_EMAIL, API_TOKEN_JIRA, JIRA_BASE_URL (variable o secret) y ANTHROPIC_API_KEY (Claude Code).
+# El agente del CI es Claude Code. La carpeta .kiro/ es solo informativa (uso local opcional), ver .kiro/README.md.
 name: Agente QA desde Jira
 
 on:
@@ -50,6 +51,8 @@ jobs:
   agent:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      pr: ${{ steps.pr.outputs.number }}
     env:
       JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
       JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
@@ -75,7 +78,7 @@ jobs:
       - name: Rama de la historia (la misma en las dos fases)
         id: branch
         run: |
-          name="qa/$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr 'A-Z' 'a-z')"
+          name="qa/$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')"
           if git ls-remote --exit-code --heads origin "$name" > /dev/null; then
             git fetch origin "$name" && git checkout -B "$name" FETCH_HEAD
           else
@@ -160,6 +163,7 @@ jobs:
           fi
           echo "$url"
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
       - name: Jira · subtareas de casos (y ejecución en la fase de QA)
         if: ${{ !cancelled() }}
         run: |
@@ -195,3 +199,16 @@ jobs:
             test-results/
           retention-days: 30
           if-no-files-found: ignore
+
+  review:
+    name: Revisión del PR (qa-reviewer)
+    needs: [agent]
+    if: ${{ needs.agent.outputs.pr != '' }}
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    uses: ./.github/workflows/qa-review.yml
+    with:
+      pr_number: ${{ needs.agent.outputs.pr }}
+    secrets: inherit

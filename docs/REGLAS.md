@@ -24,7 +24,8 @@ k6 ([thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/), [asse
 - Aserciones web-first (`prefer-web-first-assertions`), `toHaveCount`/`toHaveLength` en lugar de comparar números a mano.
 - Prohibidos: `waitForTimeout`, `waitForSelector`, `networkidle`, `force: true`, `page.pause()`, `$eval`, element handles, `test.only`.
 - Cada escenario es independiente (sesión nueva por escenario); la preparación va en `Antecedentes` o pasos `Dado que`.
-- Trazas, video y captura solo al fallar; reintentos solo en CI; `forbidOnly` en CI.
+- Captura en todos los casos; trazas y video al fallar (`EVIDENCE_LEVEL=completa` para siempre); reintentos solo en CI; `forbidOnly` en CI.
+- Evidencia por caso: consola, red, API (enmascarada), snapshot de BD simulada y copia a S3 simulado; se sube a la subtarea `[Caso]` en Jira.
 - playwright-bdd adjunta al reporte un prompt para que un agente proponga el arreglo cuando una prueba falla (`aiFix`).
 
 ## Accesibilidad
@@ -44,6 +45,17 @@ k6 ([thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/), [asse
 - Español, un archivo por historia, nombres únicos, un solo `Cuando` por escenario, `Y` en lugar de repetir palabras clave,
   orden Dado → Cuando → Entonces, máximo 8 pasos por escenario, sin selectores, clics ni URLs en los pasos, sin `@only/@wip/@debug`.
 - Tags obligatorios y coherencia de riesgo validados por `npm run coverage` (ver README).
+- Técnica ISTQB por escenario (`@equivalence`, `@boundary`, `@decision-table`, `@state-transition`, `@use-case`, `@error-guessing`, `@checklist`, `@exploratory`).
+- Features compartidos entre historias en `features/compartidos/` con criterios calificados (`@SCRUM-7.AC1`).
+
+## Pruebas unitarias
+
+- `npm run test:unit` (node:test + tsx) cubre parser de Jira, modelo de cobertura y riesgo, formato de bugs y evidencia, datos y máscaras. Corre en `npm run check` y en CI.
+
+## Bugs (plantilla ISTQB)
+
+- Resumen, clasificación (severidad por riesgo y camino crítico, prioridad), ambiente, trazabilidad (HU, criterio, caso), precondiciones,
+  pasos para reproducir, resultado esperado y obtenido, evidencia adjunta. Un bug por caso fallido; se reutiliza si sigue abierto.
 
 ## Rendimiento (k6 2.x)
 

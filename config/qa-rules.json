@@ -1,5 +1,5 @@
 {
-  "$comment": "Reglas del flujo Jira -> Gherkin -> pruebas. Las leen tools/ (cobertura, riesgo, Jira) y los agentes (CLAUDE.md).",
+  "$comment": "Reglas del flujo Jira -> Gherkin -> pruebas. Las leen tools/ (cobertura, riesgo, Jira) y los agentes (AGENTS.md).",
   "jira": {
     "project": "SCRUM",
     "defaultJql": "project = SCRUM AND issuetype in (Historia, Story) AND labels = qa-demo ORDER BY key ASC",
@@ -9,7 +9,7 @@
   },
   "tags": {
     "story": "^@[A-Z][A-Z0-9]+-\\d+$",
-    "acceptanceCriterion": "^@AC\\d+$",
+    "acceptanceCriterion": "^@(?:([A-Z][A-Z0-9]+-\\d+)\\.)?(AC\\d+)$",
     "exactlyOne": {
       "camino": ["@happy", "@unhappy"],
       "criticidad": ["@critical-path", "@non-critical"],
@@ -18,10 +18,21 @@
     },
     "atLeastOne": {
       "suite": ["@smoke", "@regression"],
-      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"]
+      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"],
+      "tecnica": [
+        "@equivalence",
+        "@boundary",
+        "@decision-table",
+        "@state-transition",
+        "@use-case",
+        "@error-guessing",
+        "@checklist",
+        "@exploratory"
+      ]
     },
     "extra": ["@exploratory", "@usability", "@k6", "@flaky", "@wip", "@pendiente"],
-    "forbiddenInMain": ["@only", "@debug", "@wip"]
+    "forbiddenInMain": ["@only", "@debug", "@wip"],
+    "$comment": "Técnicas ISTQB (tecnica): equivalence = partición de equivalencia, boundary = valores límite, decision-table, state-transition, use-case (flujo de caso de uso), error-guessing, checklist (a11y/visual/perf) y exploratory. En un feature compartido entre historias los criterios van calificados: @SCRUM-7.AC1."
   },
   "risk": {
     "$comment": "riesgo = impacto x probabilidad (1-5). @critical-path sube el impacto 1 punto y @non-critical lo baja 1 (entre 1 y 5).",
@@ -67,6 +78,11 @@
     "fallbackIssueType": "Tarea",
     "label": "qalidai-bug",
     "linkType": "Relates"
+  },
+  "triage": {
+    "$comment": "npm run triage clasifica cada fallo (producto, prueba, ambiente, inestable, desconocido) en reports/triage/triage.json. jira:sync no abre bugs para las clases de noBugFor, y agrupa bugs con la misma causa por la firma del error (etiqueta <signatureLabel>-<hash>).",
+    "noBugFor": ["prueba", "ambiente", "inestable"],
+    "signatureLabel": "qalidai-firma"
   },
   "subtasks": {
     "$comment": "Casos de prueba y ejecuciones como subtareas de la historia (npm run jira:sync). Un caso = un escenario del .feature (se reconoce por la etiqueta qalidai-tc-<hash de clave + nombre>). Los estados deben existir en el flujo del proyecto.",

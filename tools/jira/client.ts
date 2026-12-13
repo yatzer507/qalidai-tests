@@ -1,3 +1,5 @@
+import { loadLocalEnv, stripTrailingSlashes } from '../lib/env';
+
 /**
  * Cliente mínimo de Jira Cloud (REST v3 para leer, v2 para comentarios en formato wiki).
  * Variables: JIRA_BASE_URL, JIRA_EMAIL y JIRA_API_TOKEN (o API_TOKEN_JIRA, el nombre del secret en GitHub).
@@ -23,7 +25,8 @@ export interface AdfNode {
 }
 
 export function jiraConfig() {
-  const baseUrl = process.env.JIRA_BASE_URL?.replace(/\/+$/, '');
+  loadLocalEnv();
+  const baseUrl = process.env.JIRA_BASE_URL ? stripTrailingSlashes(process.env.JIRA_BASE_URL) : undefined;
   const email = process.env.JIRA_EMAIL;
   const token = process.env.JIRA_API_TOKEN ?? process.env.API_TOKEN_JIRA;
   const missing = [
@@ -72,6 +75,39 @@ export class JiraClient {
       throw new Error(`Jira ${method} ${path} -> ${String(res.status)}: ${text.slice(0, 300)}`);
     }
     return (res.status === 204 ? {} : await res.json()) as T;
+  }
+
+  /** Usuario dueño del token (valida URL, email y token). */
+  async myself(): Promise<{ accountId: string; displayName: string }> {
+    return this.request('GET', '/rest/api/3/myself');
+  }
+
+  /** Proyecto con sus tipos de issue (incluye si son subtarea). */
+  async project(key: string): Promise<{
+    key: string;
+    name: string;
+    style?: string;
+    issueTypes: { name: string; subtask: boolean }[];
+  }> {
+    return this.request('GET', `/rest/api/3/project/${encodeURIComponent(key)}`);
+  }
+
+  /** Nombres de todos los estados que usan los tipos de issue del proyecto. */
+  async projectStatuses(key: string): Promise<string[]> {
+    const res = await this.request<{ statuses: { name: string }[] }[]>(
+      'GET',
+      `/rest/api/3/project/${encodeURIComponent(key)}/statuses`,
+    );
+    return [...new Set(res.flatMap((t) => t.statuses.map((s) => s.name)))];
+  }
+
+  /** Proyectos visibles para el usuario (para elegir el tablero). */
+  async projects(): Promise<{ key: string; name: string }[]> {
+    const res = await this.request<{ values: { key: string; name: string }[] }>(
+      'GET',
+      '/rest/api/3/project/search?maxResults=100&orderBy=name',
+    );
+    return res.values;
   }
 
   /** Nombres de los tipos de issue que se pueden crear en el proyecto. */

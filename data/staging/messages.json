@@ -11,5 +11,8 @@
     "codigoPostalRequerido": "Postal Code is required",
     "ordenCompleta": "Thank you for your order!"
   },
-  "catalogo": { "titulo": "Products" }
+  "catalogo": {
+    "titulo": "Products",
+    "productoNoEncontrado": "ITEM NOT FOUND"
+  }
 }

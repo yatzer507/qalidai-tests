@@ -19,7 +19,22 @@ const ApiSchema = z.object({
       z.object({ limit: z.number().int().positive(), skip: z.number().int().min(0) }),
     ),
   }),
+  carritos: z.object({
+    ids: z.record(z.string(), z.union([z.number().int(), z.string().min(1)])),
+    nuevos: z.record(
+      z.string(),
+      z.object({
+        userId: z.number().int().positive().optional(),
+        products: z.array(
+          z.object({ id: z.number().int().positive(), quantity: z.number().int().positive() }),
+        ),
+      }),
+    ),
+    toleranciaTotales: z.number().positive(),
+  }),
 });
+
+const CatalogSchema = z.object({ productoInexistenteId: z.number().int() });
 
 export type Credentials = z.infer<typeof Credentials>;
 export type Customer = z.infer<typeof Customer>;
@@ -32,4 +47,5 @@ export const data = {
   customer: (alias: string) => pick(loadData('checkout', CheckoutSchema).clientes, alias, 'checkout'),
   taxRate: () => loadData('checkout', CheckoutSchema).taxRate,
   api: () => loadData('api', ApiSchema),
+  catalog: () => loadData('catalog', CatalogSchema),
 };

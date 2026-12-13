@@ -92,7 +92,7 @@ Los jobs son:
 
 - **En Jira**: cada historia recibe un comentario marcado con `[qalidai-cobertura]` (se actualiza, no se duplica) con la tabla de
   criterios, los escenarios que los cubren, su estado (pasó, falló, manual, sin ejecutar) y el riesgo.
-- **En el dashboard** (https://qe-dashboard.pintakids.workers.dev, pestaña "Historias de Jira"): KPIs de cobertura y riesgo
+- **En el dashboard** (<https://qe-dashboard.pintakids.workers.dev>, pestaña "Historias de Jira"): KPIs de cobertura y riesgo
   mitigado, mapa de calor de riesgo, hallazgos, la tabla de historias con botones para volver a ejecutar cada una, el formulario
   para generar pruebas y el historial de ejecuciones.
 - **Subtareas de la HU**: un `[Caso]` por escenario (Finalizado si pasó, En curso si falló; los manuales los mueve QA) y un
@@ -119,7 +119,7 @@ Los jobs son:
 | Líneas base visuales                      | `snapshots/` en el repo          | Imágenes de referencia por proyecto                                                                                                    | Versionadas           |
 
 Las capturas, videos y traces solo se guardan cuando una prueba falla (`retain-on-failure`), para no llenar los artefactos.
-El trace se abre con `npx playwright show-trace trace.zip` o en https://trace.playwright.dev.
+El trace se abre con `npx playwright show-trace trace.zip` o en <https://trace.playwright.dev>.
 
 ## Cómo se decide qué probar y con qué prioridad
 

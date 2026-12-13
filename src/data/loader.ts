@@ -12,7 +12,7 @@ import { env } from '../config/env';
  */
 const PLACEHOLDER = /\$\{([A-Z0-9_]+)(?::-([^}]*))?\}/g;
 
-function interpolate(value: unknown, file: string): unknown {
+export function interpolate(value: unknown, file: string): unknown {
   if (typeof value === 'string') {
     return value.replace(PLACEHOLDER, (_match, name: string, fallback?: string) => {
       const resolved = process.env[name] ?? fallback;

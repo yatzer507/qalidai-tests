@@ -4,7 +4,7 @@ import { ROOT } from '../lib/rules';
 
 /**
  * Copia cobertura y resultados a la rama dashboard-data (carpeta qa/) para el dashboard de qe-framework:
- *   qa/coverage.json  qa/results.json  qa/history.json  qa/runs/<id>/{coverage.md,manual-cases.md,traceability.csv}
+ *   qa/coverage.json  qa/results.json  qa/jira.json  qa/history.json  qa/runs/<id>/{coverage.md,manual-cases.md,traceability.csv}
  * Uso: tsx tools/quality/publish-dashboard.ts <carpeta-del-clon>
  */
 const site = process.argv[2];
@@ -17,6 +17,9 @@ mkdirSync(path.join(out, 'runs', runId), { recursive: true });
 for (const f of ['coverage.json', 'results.json']) {
   if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, f));
 }
+// Casos, ejecuciones y bugs sincronizados con Jira (npm run jira:sync): pestaña "Historias de Jira".
+const jiraSummary = path.join(ROOT, 'reports', 'jira', 'jira.json');
+if (existsSync(jiraSummary)) copyFileSync(jiraSummary, path.join(out, 'jira.json'));
 for (const f of ['coverage.md', 'manual-cases.md', 'traceability.csv']) {
   if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, 'runs', runId, f));
 }
@@ -39,6 +42,13 @@ const results = read('results.json') as Results | undefined;
 const coverage = read('coverage.json') as Coverage | undefined;
 const runs = results?.stories.flatMap((s) => s.scenarios.flatMap((sc) => sc.runs)) ?? [];
 const count = (status: string) => runs.filter((r) => r.status === status).length;
+interface JiraSummary {
+  stories: { cases: { execution: string; status: string; manualState?: string; bug?: string }[] }[];
+}
+const jira = existsSync(jiraSummary)
+  ? (JSON.parse(readFileSync(jiraSummary, 'utf8')) as JiraSummary)
+  : undefined;
+const jiraCases = jira?.stories.flatMap((s) => s.cases) ?? [];
 
 const entry = {
   id: runId,
@@ -58,6 +68,15 @@ const entry = {
     skipped: count('skipped'),
   },
   coverage: coverage?.totals,
+  jira: jira
+    ? {
+        cases: jiraCases.length,
+        manual: jiraCases.filter((c) => c.execution === 'manual').length,
+        manualPending: jiraCases.filter((c) => c.execution === 'manual' && c.manualState !== 'Finalizado')
+          .length,
+        bugs: new Set(jiraCases.map((c) => c.bug).filter(Boolean)).size,
+      }
+    : undefined,
   stories:
     results?.stories.map((s) => ({ key: s.key, status: s.status, riskMitigatedPct: s.riskMitigatedPct })) ??
     [],

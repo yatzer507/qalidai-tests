@@ -8,7 +8,7 @@ Característica: Ordenar el catálogo de productos
   Antecedentes:
     Dado que el cliente inició sesión como "estandar"
 
-  @happy @regression @non-critical @automated @ui @risk-low
+  @happy @regression @non-critical @automated @ui @decision-table @risk-low
   Esquema del escenario: Ordenar por <criterio> <sentido>
     Cuando ordena el catálogo por "<opcion>"
     Entonces los productos quedan ordenados por <criterio> <sentido>
@@ -40,7 +40,7 @@ Característica: Ordenar el catálogo de productos
     Entonces el control de orden es fácil de usar con el dedo
     Y la lista se ve completa y legible
 
-  @AC3 @happy @regression @non-critical @automated @visual @risk-low
+  @AC3 @happy @regression @non-critical @automated @visual @checklist @risk-low
   Escenario: El catálogo ordenado por precio mantiene su diseño aprobado
     Cuando ordena el catálogo por "Price (low to high)"
     Entonces la página coincide con la línea base visual "catalogo-precio-ascendente"

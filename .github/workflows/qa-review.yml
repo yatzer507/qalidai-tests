@@ -1,0 +1,61 @@
+# Revisión automática (qa-reviewer) de un PR de pruebas antes de la revisión humana.
+# - La llaman el agente QA (generate-from-jira.yml) y la autorreparación (ci.yml) con el número del PR que abrieron:
+#   los PR creados con el token de Actions no disparan eventos pull_request, por eso se llama directo.
+# - En PRs de personas: agrega la etiqueta "revision-ia" o lánzala a mano con el número del PR.
+# Solo comenta: nunca aprueba, pide cambios bloqueantes ni fusiona. Secret: ANTHROPIC_API_KEY.
+name: Revisión QA (qa-reviewer)
+
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Número del PR a revisar
+        required: true
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: qa-review-${{ inputs.pr_number || github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: ${{ github.event_name != 'pull_request' || github.event.label.name == 'revision-ia' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+    steps:
+      - name: Validar entrada
+        run: echo "$PR_NUMBER" | grep -qE '^[0-9]+$' || { echo "Número de PR inválido"; exit 1; }
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/pull/${{ env.PR_NUMBER }}/head
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ env.PR_NUMBER }}
+
+            Delega en el agente qa-reviewer la revisión de este PR (la rama del PR ya está en el directorio de trabajo).
+            Publica los hallazgos con `gh pr comment ${{ env.PR_NUMBER }} --body-file <archivo>` en un solo comentario.
+            No apruebes, no pidas cambios bloqueantes, no hagas commit ni push.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --max-turns 40
+            --allowedTools "Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(git diff:*),Bash(git log:*),Bash(npm run coverage*),Bash(npx bddgen*),Read,Write,Glob,Grep,Task"

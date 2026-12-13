@@ -19,8 +19,16 @@ Given('que completó sus datos como el cliente {string}', async ({ page, checkou
   await page.waitForURL(/checkout-step-two\.html/);
 });
 
-When('finaliza la compra', async ({ checkoutPage }) => {
+When('finaliza la compra', async ({ checkoutPage, ctx, db }) => {
+  const totals = await checkoutPage.getTotals();
   await checkoutPage.finish();
+  // Evidencia de persistencia (BD simulada, ver src/support/mocks/db.ts): la orden que el cliente confirmó.
+  db.insert('ordenes', {
+    productos: ctx.products,
+    ...totals,
+    estado: 'confirmada',
+    fecha: new Date().toISOString(),
+  });
 });
 
 When('cancela en el resumen de la orden', async ({ page }) => {

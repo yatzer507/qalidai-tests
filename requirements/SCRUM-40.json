@@ -1,0 +1,47 @@
+{
+  "key": "SCRUM-40",
+  "summary": "[Técnica] API de carritos de compra",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "High",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-api", "qa-demo", "qa-perf"],
+  "testTypes": ["api", "perf"],
+  "narrative": "Como equipo de integración necesitamos que la API de carritos responda con el contrato acordado y con totales consistentes para que el checkout de la tienda y de las apps cobre el monto correcto.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "GET /carts devuelve 200 con `carts`, `total`, `skip` y `limit`, y cada carrito cumple el esquema (id, userId, products, total, discountedTotal, totalProducts, totalQuantity)."
+    },
+    {
+      "id": "AC2",
+      "text": "En GET /carts/{id}, el total del carrito es la suma de los totales de sus productos, cada total de producto es precio x cantidad y totalProducts y totalQuantity coinciden con la lista (tolerancia de 0,01 por redondeo)."
+    },
+    {
+      "id": "AC3",
+      "text": "GET /carts/{id} con un id inexistente devuelve 404 y con un id no numérico devuelve un error 4xx; en ambos casos con un mensaje de error."
+    },
+    {
+      "id": "AC4",
+      "text": "GET /carts/user/{userId} devuelve solo carritos de ese usuario; un usuario sin carritos devuelve una lista vacía."
+    },
+    {
+      "id": "AC5",
+      "text": "POST /carts/add con un userId y productos válidos devuelve 201 con el carrito creado y sus totales calculados; sin userId devuelve 400."
+    },
+    {
+      "id": "AC6",
+      "text": "Con 20 usuarios virtuales durante 1 minuto, el p95 de GET /carts/{id} es menor a 800 ms y la tasa de error menor a 1 %."
+    }
+  ],
+  "risk": {
+    "impact": 5,
+    "probability": 3,
+    "score": 15,
+    "level": "high",
+    "source": "historia"
+  },
+  "notes": "Historia técnica de ejemplo para los agentes qa-api-tester (AC1 a AC5) y qa-perf-engineer (AC6). Sin interfaz.",
+  "fetchedAt": "2026-12-13T03:56:00.000Z"
+}
