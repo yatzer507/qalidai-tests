@@ -1,8 +1,18 @@
 {
   "perfiles": {
-    "ci": { "vus": 2, "duration": "30s" },
-    "completo": { "vus": 20, "duration": "1m" }
+    "ci": {
+      "vus": 2,
+      "duration": "30s"
+    },
+    "completo": {
+      "vus": 20,
+      "duration": "1m"
+    }
   },
-  "umbrales": { "p95Ms": 800, "tasaErrorMax": 0.01 },
-  "busquedas": ["phone", "laptop", "watch"]
+  "umbrales": {
+    "p95Ms": 800,
+    "tasaErrorMax": 0.01
+  },
+  "busquedas": ["phone", "laptop", "watch"],
+  "carritoIds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }

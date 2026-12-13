@@ -33,5 +33,36 @@
         "skip": 100000
       }
     }
+  },
+  "carritos": {
+    "ids": {
+      "existente": 1,
+      "inexistente": 999999,
+      "no_numerico": "abc"
+    },
+    "nuevos": {
+      "valido": {
+        "userId": 1,
+        "products": [
+          {
+            "id": 144,
+            "quantity": 4
+          },
+          {
+            "id": 98,
+            "quantity": 1
+          }
+        ]
+      },
+      "sin_usuario": {
+        "products": [
+          {
+            "id": 144,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "toleranciaTotales": 0.01
   }
 }

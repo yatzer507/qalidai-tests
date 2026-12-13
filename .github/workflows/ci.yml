@@ -181,6 +181,11 @@ jobs:
             k6 run -e TEST_ENV="$TEST_ENV" -e PERF_PROFILE="$PERF_PROFILE" -e API_BASE_URL="$API_BASE_URL" "$script" || status=1
           done
           exit $status
+      - uses: ./.github/actions/setup
+        if: ${{ !cancelled() }}
+      - name: Comparar con la línea base (perf/baselines)
+        if: ${{ !cancelled() }}
+        run: npm run -s perf:compare | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

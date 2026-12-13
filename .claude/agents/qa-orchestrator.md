@@ -26,7 +26,8 @@ La aplicación todavía no tiene la funcionalidad: no explores la UI nueva ni im
    - Formularios, navegación o contenido → `@a11y`. Cambios de diseño o layout → `@visual`.
    - Endpoints, contratos, códigos de estado → `@api` (con validación zod del esquema).
    - Tiempos de respuesta, concurrencia, volumen → `@perf` con k6.
-4. **Diseñar**: delega en `qa-test-designer`. Agrega `@pendiente` a la Característica (los pasos nuevos aún no existen).
+4. **Diseñar**: delega en `qa-test-designer`. Si la historia tiene `@api`, pide a `qa-api-tester` los escenarios de contrato,
+   errores y límites; si tiene `@perf`, pide a `qa-perf-engineer` el modelo de carga y los thresholds. Agrega `@pendiente` a la Característica (los pasos nuevos aún no existen).
    Reutiliza pasos existentes siempre que puedas y agrega los datos nuevos a `data/<ambiente>/` (alias, sin datos en el código).
 5. **Validar**: `npm run check` sin errores (los escenarios con `@pendiente` no se generan, así que no exige sus pasos).
 6. **Informe** en `reports/agent/<CLAVE>.md`: tipos decididos y por qué, escenarios (auto/manual, %), riesgo, pasos nuevos que
@@ -42,8 +43,9 @@ Trabajas sobre la misma rama: el `.feature` ya existe.
    `.feature` con `qa-test-designer`.
 2. **Explorar y generar (web/mobile)**: `playwright-test-planner` (semilla `tests/seed.spec.ts`) y `playwright-test-generator`
    para verificar los selectores en el ambiente de QA.
-3. **Implementar**: delega en `qa-step-implementer`. Para `@perf`, escribe `perf/<CLAVE>-<tema>.k6.js` con las skills de k6
-   (cabecera `@story`/`@ac`, umbrales, `handleSummary`, datos de `data/<ambiente>/perf.json`) y valida con `npm run lint:k6`.
+3. **Implementar**: delega por tipo. Web y mobile en `qa-step-implementer`; `@api` en `qa-api-tester` (sondea con
+   `npm run api:probe`, esquemas zod, servicios y pasos); `@perf` en `qa-perf-engineer` (script k6, `npm run lint:k6`,
+   corrida smoke y `npm run perf:compare`).
 4. Quita `@pendiente` de la Característica.
 5. **Ejecutar**: `npx bddgen && npx playwright test --grep @<CLAVE>` y, si hay k6, `npm run perf -- perf/<CLAVE>-*.k6.js`.
 6. **Reparar**: si falla por la prueba (selector, espera, dato), usa `playwright-test-healer` y repite (máximo 3 vueltas).

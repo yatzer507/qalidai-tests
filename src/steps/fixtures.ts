@@ -1,6 +1,6 @@
 import type { APIResponse } from '@playwright/test';
 import { test as base, createBdd } from 'playwright-bdd';
-import { AuthApi, ProductsApi } from '../api/services';
+import { AuthApi, CartsApi, ProductsApi } from '../api/services';
 import { env } from '../config/env';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
@@ -17,7 +17,13 @@ export interface ScenarioContext {
   /** Desde dónde se agregó el último producto (feature compartido de carrito). */
   origin?: 'catalogo' | 'detalle';
   response?: APIResponse;
-  request?: { limit?: number; skip?: number; term?: string };
+  request?: {
+    limit?: number;
+    skip?: number;
+    term?: string;
+    userId?: number;
+    products?: { id: number; quantity: number }[];
+  };
 }
 
 interface Fixtures {
@@ -29,6 +35,7 @@ interface Fixtures {
   checkoutPage: CheckoutPage;
   productsApi: ProductsApi;
   authApi: AuthApi;
+  cartsApi: CartsApi;
   /** Base de datos simulada: los pasos registran lo persistido y queda como evidencia (bd.json). */
   db: MockDatabase;
   /** Evidencia automática de cada caso (consola, red, API, BD y copia en S3 simulado). */
@@ -115,6 +122,15 @@ export const test = base.extend<Fixtures>({
     const request = await playwright.request.newContext({ baseURL: env.apiBaseUrl });
     await use(
       new AuthApi(request, (e) => {
+        evidence.addApi(e);
+      }),
+    );
+    await request.dispose();
+  },
+  cartsApi: async ({ playwright, evidence }, use) => {
+    const request = await playwright.request.newContext({ baseURL: env.apiBaseUrl });
+    await use(
+      new CartsApi(request, (e) => {
         evidence.addApi(e);
       }),
     );

@@ -43,7 +43,9 @@
     "qa:doctor": "tsx tools/setup/doctor.ts",
     "lint:md": "markdownlint-cli2",
     "lint:actions": "node tools/setup/actionlint.mjs",
-    "audit": "npm audit --audit-level=critical"
+    "audit": "npm audit --audit-level=critical",
+    "api:probe": "tsx tools/api/probe.ts",
+    "perf:compare": "tsx tools/perf/compare.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
