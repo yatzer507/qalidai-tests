@@ -2,6 +2,8 @@
 
 Repositorio de pruebas generadas desde historias de Jira (proyecto SCRUM, tablero qalidai).
 Flujo: **Jira → requirements/_.json → features/_.feature (Gherkin) → pasos/page objects → ejecución → cobertura → Jira**.
+En Jira cada escenario es una subtarea `[Caso]` de la historia (se reconoce por clave + nombre del escenario: no renombres escenarios a la ligera) y cada ejecución en QA una subtarea `[Ejecución]` con la evidencia; los fallos abren bugs (`npm run jira:sync`).
+Fase de diseño (HU en "Por hacer"): el `.feature` lleva `@pendiente` en la Característica hasta que la fase de QA implementa sus pasos y lo quita.
 El comando `/jira-a-pruebas <CLAVES> [tipos]` orquesta todo el flujo (ver `.claude/commands/jira-a-pruebas.md`).
 
 ## Fuente de verdad
@@ -40,6 +42,7 @@ El comando `/jira-a-pruebas <CLAVES> [tipos]` orquesta todo el flujo (ver `.clau
 
 ## Agentes disponibles
 
+- `qa-orchestrator`: agente autónomo; lleva una historia de punta a punta (decide tipos, delega, ejecuta, repara, informa en `reports/agent/`).
 - `qa-test-designer`: historia → `.feature` con tags, riesgo y decisión manual/automatizado.
 - `playwright-test-planner` / `playwright-test-generator` / `playwright-test-healer`: exploran la app con el navegador, verifican selectores y reparan pruebas.
 - `qa-step-implementer`: convierte lo verificado por el generator en pasos y page objects reutilizables.

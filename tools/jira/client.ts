@@ -74,6 +74,42 @@ export class JiraClient {
     return (res.status === 204 ? {} : await res.json()) as T;
   }
 
+  /** Nombres de los tipos de issue que se pueden crear en el proyecto. */
+  async issueTypes(projectKey: string): Promise<string[]> {
+    const res = await this.request<{ issueTypes?: { name: string }[]; values?: { name: string }[] }>(
+      'GET',
+      `/rest/api/3/issue/createmeta/${encodeURIComponent(projectKey)}/issuetypes`,
+    );
+    return (res.issueTypes ?? res.values ?? []).map((t) => t.name);
+  }
+
+  /** Mueve el issue al estado indicado si hay una transición hacia él (si ya está ahí, no hace nada). */
+  async transitionTo(key: string, status: string): Promise<boolean> {
+    const { transitions } = await this.request<{ transitions: { id: string; to: { name: string } }[] }>(
+      'GET',
+      `/rest/api/3/issue/${key}/transitions`,
+    );
+    const target = transitions.find((t) => t.to.name.toLowerCase() === status.toLowerCase());
+    if (!target) return false;
+    await this.request('POST', `/rest/api/3/issue/${key}/transitions`, { transition: { id: target.id } });
+    return true;
+  }
+
+  /** Adjunta archivos a un issue. */
+  async attach(key: string, files: { name: string; data: Buffer; contentType: string }[]): Promise<void> {
+    if (!files.length) return;
+    const form = new FormData();
+    for (const f of files)
+      form.append('file', new Blob([new Uint8Array(f.data)], { type: f.contentType }), f.name);
+    const res = await fetch(`${this.baseUrl}/rest/api/3/issue/${key}/attachments`, {
+      method: 'POST',
+      headers: { Authorization: this.auth, 'X-Atlassian-Token': 'no-check' },
+      body: form,
+    });
+    if (!res.ok)
+      throw new Error(`Jira attach ${key} -> ${String(res.status)}: ${(await res.text()).slice(0, 300)}`);
+  }
+
   async search(jql: string): Promise<JiraIssue[]> {
     const fields = ['summary', 'description', 'labels', 'priority', 'issuetype', 'status', 'parent'];
     const issues: JiraIssue[] = [];

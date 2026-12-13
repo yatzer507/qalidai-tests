@@ -200,6 +200,8 @@ jobs:
           for d in downloaded/results-*; do
             [ -d "$d/out/json" ] && cp -r "$d/out/json/." reports/json/ || true
             [ -d "$d/allure-results" ] && cp -r "$d/allure-results/." allure-results/ || true
+            # Mismas rutas que en el job de pruebas: así el reporte JSON encuentra capturas, videos y traces.
+            [ -d "$d/test-results" ] && mkdir -p test-results && cp -r "$d/test-results/." test-results/ || true
           done
           [ -d downloaded/results-perf ] && cp downloaded/results-perf/*.json reports/k6/ 2>/dev/null || true
       - name: Cobertura + resultados por criterio
@@ -224,6 +226,26 @@ jobs:
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
         run: npm run jira:publish
+      - name: Jira · estado de las subtareas de casos, bugs y (manual) subtarea de ejecución
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_jira) }}
+        env:
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
+        run: |
+          # La regresión (push/programada) actualiza casos y bugs; una ejecución manual crea además la subtarea [Ejecución].
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            npm run jira:sync -- --fase ejecucion | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            npm run jira:sync -- --fase ejecucion --solo-bugs | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: jira-sync
+          path: reports/jira/
+          retention-days: 30
+          if-no-files-found: ignore
       - name: Publicar datos para el dashboard (rama dashboard-data)
         if: ${{ github.event_name != 'pull_request' }}
         env:

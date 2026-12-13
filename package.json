@@ -25,6 +25,7 @@
     "perf": "k6 run --summary-export=reports/k6/summary.json",
     "jira:pull": "tsx tools/jira/pull.ts",
     "jira:publish": "tsx tools/jira/publish.ts",
+    "jira:sync": "tsx tools/jira/sync.ts",
     "coverage": "tsx tools/quality/coverage.ts",
     "results": "tsx tools/quality/results.ts",
     "lint": "eslint . && npm run lint:gherkin && npm run lint:k6",

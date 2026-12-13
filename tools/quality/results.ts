@@ -14,7 +14,22 @@ interface PwSpec {
   title: string;
   file: string;
   tags?: string[];
-  tests: { projectName: string; status: 'expected' | 'unexpected' | 'flaky' | 'skipped' }[];
+  tests: {
+    projectName: string;
+    status: 'expected' | 'unexpected' | 'flaky' | 'skipped';
+    results?: {
+      error?: { message?: string };
+      attachments?: { name: string; contentType: string; path?: string }[];
+    }[];
+  }[];
+}
+
+/** Evidencia de una ejecución que falló: mensaje de error y archivos (captura, video, trace). */
+interface Run {
+  project: string;
+  status: Status;
+  error?: string;
+  attachments?: { name: string; contentType: string; path: string }[];
 }
 interface PwSuite {
   title: string;
@@ -27,7 +42,7 @@ interface ScenarioResult {
   name: string;
   acs: string[];
   status: Status;
-  runs: { project: string; status: Status }[];
+  runs: Run[];
 }
 
 const pwDir = path.join(ROOT, 'reports', 'json');
@@ -81,6 +96,22 @@ const combine = (list: Status[]): Status => {
 };
 const fromPw = (s: PwSpec['tests'][number]['status']): Status =>
   s === 'expected' ? 'passed' : s === 'unexpected' ? 'failed' : s;
+// Quita los códigos de color ANSI que Playwright deja en los mensajes de error.
+const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
+const toRun = (t: PwSpec['tests'][number]): Run => {
+  const status = fromPw(t.status);
+  if (status !== 'failed' && status !== 'flaky') return { project: t.projectName, status };
+  const results = t.results ?? [];
+  const failedTry = results.find((r) => r.error) ?? results.at(-1);
+  return {
+    project: t.projectName,
+    status,
+    error: failedTry?.error?.message?.replace(ANSI, '').slice(0, 2000),
+    attachments: (failedTry?.attachments ?? []).flatMap((a) =>
+      a.path ? [{ name: a.name, contentType: a.contentType, path: a.path }] : [],
+    ),
+  };
+};
 
 const stories = model.stories.map((story) => {
   const scenarios = story.scenarios.map((sc): ScenarioResult => {
@@ -100,9 +131,7 @@ const stories = model.stories.map((story) => {
     const matching = specs.filter(
       (s) => s.file.endsWith(`${file}.spec.js`) && (s.title === sc.name || s.path.includes(sc.name)),
     );
-    const runs = matching.flatMap((s) =>
-      s.tests.map((t) => ({ project: t.projectName, status: fromPw(t.status) })),
-    );
+    const runs = matching.flatMap((s) => s.tests.map(toRun));
     return { id: sc.id, name: sc.name, acs: sc.acs, status: combine(runs.map((r) => r.status)), runs };
   });
   const acs = story.acceptanceCriteria.map((ac) => {

@@ -20,20 +20,38 @@
       "suite": ["@smoke", "@regression"],
       "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"]
     },
-    "extra": ["@exploratory", "@usability", "@k6", "@flaky", "@wip"],
+    "extra": ["@exploratory", "@usability", "@k6", "@flaky", "@wip", "@pendiente"],
     "forbiddenInMain": ["@only", "@debug", "@wip"]
   },
   "risk": {
     "$comment": "riesgo = impacto x probabilidad (1-5). @critical-path sube el impacto 1 punto y @non-critical lo baja 1 (entre 1 y 5).",
     "criticalPathImpactBump": 1,
     "nonCriticalImpactDrop": 1,
-    "levels": { "high": 15, "medium": 8 },
+    "levels": {
+      "high": 15,
+      "medium": 8
+    },
     "defaultFromPriority": {
-      "Highest": { "impact": 5, "probability": 3 },
-      "High": { "impact": 4, "probability": 3 },
-      "Medium": { "impact": 3, "probability": 3 },
-      "Low": { "impact": 2, "probability": 2 },
-      "Lowest": { "impact": 1, "probability": 2 }
+      "Highest": {
+        "impact": 5,
+        "probability": 3
+      },
+      "High": {
+        "impact": 4,
+        "probability": 3
+      },
+      "Medium": {
+        "impact": 3,
+        "probability": 3
+      },
+      "Low": {
+        "impact": 2,
+        "probability": 2
+      },
+      "Lowest": {
+        "impact": 1,
+        "probability": 2
+      }
     }
   },
   "automation": {
@@ -41,5 +59,32 @@
     "manualOnlyTags": ["@exploratory", "@usability"],
     "acNeedsAutomationFrom": "high",
     "warnManualFrom": "medium"
+  },
+  "bugs": {
+    "$comment": "Bug automático por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Usa el primer tipo de issueTypes que exista en el proyecto; si ninguno existe, fallbackIssueType.",
+    "enabled": true,
+    "issueTypes": ["Bug", "Error"],
+    "fallbackIssueType": "Tarea",
+    "label": "qalidai-bug",
+    "linkType": "Relates"
+  },
+  "subtasks": {
+    "$comment": "Casos de prueba y ejecuciones como subtareas de la historia (npm run jira:sync). Un caso = un escenario del .feature (se reconoce por la etiqueta qalidai-tc-<hash de clave + nombre>). Los estados deben existir en el flujo del proyecto.",
+    "issueType": "Subtask",
+    "testCasePrefix": "[Caso]",
+    "executionPrefix": "[Ejecución]",
+    "testCaseLabel": "qalidai-tc",
+    "executionLabel": "qalidai-exec",
+    "status": {
+      "pending": "Por hacer",
+      "failed": "En curso",
+      "passed": "Finalizado"
+    },
+    "maxEvidenceBytes": 8000000
+  },
+  "workflow": {
+    "$comment": "Fases del agente según el estado de la historia en Jira (reglas de Jira Automation, ver docs/AGENTE-QA.md).",
+    "designStatus": "Por hacer",
+    "qaStatus": "Control de calidad"
   }
 }

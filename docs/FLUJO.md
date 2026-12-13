@@ -37,25 +37,26 @@ Probabilidad: 1-5
 Las etiquetas indican qué tipos de prueba hacen falta: `qa-ui`, `qa-api`, `qa-a11y`, `qa-visual`, `qa-perf`, `qa-mobile`.
 Una historia técnica lleva además `historia-tecnica`. Si falta el bloque de riesgo, se toma de la prioridad de Jira.
 
-### 2. Generar las pruebas (automático con Claude o manual en local)
+### 2. Generar las pruebas: el agente de QA en dos fases
 
-**Opción A: desde el dashboard o desde GitHub Actions (recomendado).**
-Pestaña "Historias de Jira" del dashboard → "Generar pruebas" → claves (ej. `SCRUM-11 SCRUM-12`) y tipos. También se puede lanzar
-en GitHub: _Actions → Generar pruebas desde Jira → Run workflow_.
+Lo normal es que lo dispare Jira (ver [AGENTE-QA.md](AGENTE-QA.md)). También se lanza desde el dashboard ("Generar pruebas"),
+desde _Actions → Agente QA desde Jira → Run workflow_ (eligiendo la fase) o en local con `/jira-a-pruebas SCRUM-11 --fase diseno`.
 
-El workflow `generate-from-jira.yml` arranca Claude Code con los agentes del repo y hace esto:
+**Fase de diseño**: la HU entra al sprint y está en "Por hacer".
 
-1. `npm run jira:pull` baja las historias a `requirements/<CLAVE>.json` (y una copia legible `.md`).
-2. El agente **qa-test-designer** escribe `features/<CLAVE>-<tema>.feature` en español, con un escenario por caso, tags y la
-   decisión de manual o automatizado.
-3. Los agentes **playwright-test-planner / generator** abren la app en un navegador real y verifican los selectores.
-4. El agente **qa-step-implementer** escribe los pasos y page objects que falten, reutilizando los existentes.
-5. Para `qa-perf`, se escribe un script k6 en `perf/` con umbrales.
-6. `npm run check` valida todo (lint, gherkin-lint, tipos, cobertura). Si una prueba falla, el agente **playwright-test-healer**
-   la repara.
-7. Se abre un **Pull Request** con la rama `qa/jira-<claves>` para que lo revises.
+1. `npm run jira:pull` baja la historia a `requirements/<CLAVE>.json`.
+2. El agente **qa-orchestrator** analiza la testabilidad y decide los tipos de prueba (web, mobile, API, a11y, visual, k6).
+3. **qa-test-designer** escribe `features/<CLAVE>-<tema>.feature` con tags, riesgo y manual/automatizado (meta: ≥ 90 %
+   automatizado), marcado `@pendiente` porque la funcionalidad aún no existe.
+4. En Jira se crea una subtarea **`[Caso]`** por escenario y se abre el PR de la rama `qa/<clave>`.
 
-**Opción B: en local con Claude Code.** En el repo, ejecuta `/jira-a-pruebas SCRUM-11 ui,api` y se recorren los mismos pasos.
+**Fase de automatización**: la HU pasa a "Control de calidad".
+
+1. **playwright-test-planner / generator** verifican los selectores en el ambiente de QA.
+2. **qa-step-implementer** escribe pasos y page objects; para `@perf`, un script k6 en `perf/`. Se quita `@pendiente`.
+3. **playwright-test-healer** repara lo que falle por la prueba. `npm run check` valida todo.
+4. El workflow ejecuta las pruebas de la historia en QA y actualiza Jira: estado de cada `[Caso]`, subtarea **`[Ejecución]`**
+   con la evidencia, **bugs** de lo que falló y el comentario de cobertura. El PR queda listo para revisar.
 
 ### 3. Revisar el PR
 
@@ -85,7 +86,7 @@ Los jobs son:
    `visual` y `api`. Los escenarios `@manual` no se ejecutan.
 3. **k6 (rendimiento)**: corre los scripts de `perf/` con los umbrales de `data/<ambiente>/perf.json`.
 4. **Trazabilidad, Jira y dashboard**: junta todos los resultados, calcula el estado de cada criterio y el riesgo mitigado, genera
-   Allure, comenta en Jira y publica los datos para el dashboard.
+   Allure, comenta en Jira, actualiza las subtareas `[Caso]`, abre los bugs de lo que falló y publica los datos para el dashboard.
 
 ### 5. Ver los resultados
 
@@ -94,6 +95,11 @@ Los jobs son:
 - **En el dashboard** (https://qe-dashboard.pintakids.workers.dev, pestaña "Historias de Jira"): KPIs de cobertura y riesgo
   mitigado, mapa de calor de riesgo, hallazgos, la tabla de historias con botones para volver a ejecutar cada una, el formulario
   para generar pruebas y el historial de ejecuciones.
+- **Subtareas de la HU**: un `[Caso]` por escenario (Finalizado si pasó, En curso si falló; los manuales los mueve QA) y un
+  `[Ejecución] <ambiente> · <fecha>` por cada ejecución de la fase de QA o ejecución manual del CI, con la tabla de resultados,
+  el riesgo mitigado y las capturas y traces de los fallos adjuntos.
+- **Bugs automáticos**: cada escenario automatizado que falla abre un Bug (o lo reutiliza si ya hay uno abierto para ese escenario)
+  enlazado a la historia y al `[Caso]`, con los pasos, el error, la captura y el trace adjuntos.
 - **En GitHub Actions**: resumen de la ejecución y los artefactos descargables.
 
 ## Evidencias que se suben
@@ -104,6 +110,10 @@ Los jobs son:
 | `results-<proyecto>`                      | Artefacto de cada job de pruebas | Resultados JSON, `allure-results`, reporte HTML de Playwright y `test-results/` con **capturas, video y trace** de cada prueba fallida | 14 días               |
 | `results-perf`                            | Artefacto del job k6             | Resumen de k6 por script (p95, tasa de errores, umbrales)                                                                              | 90 días (por defecto) |
 | `qa-report`                               | Artefacto del job final          | Cobertura con resultados por criterio y el **reporte Allure** completo                                                                 | 30 días               |
+| Subtarea `[Ejecución]`                    | Hija de cada historia en Jira    | Resultado por caso, ambiente, riesgo mitigado, **capturas y trace** de los fallos, bugs vinculados                                     | Permanente            |
+| Subtareas `[Caso]`                        | Hijas de cada historia en Jira   | Criterios, tags, riesgo, Gherkin y estado del último resultado                                                                         | Permanente            |
+| Bug automático                            | Jira, enlazado a la historia     | Pasos Gherkin, error, ambiente, enlace a la ejecución, captura y trace adjuntos                                                        | Permanente            |
+| `jira-sync` / `agente-qa-*`               | Artefactos (CI y agente)         | Lo que se sincronizó con Jira (`reports/jira/`), informe del agente, Allure, HTML y `test-results/`                                    | 30 días               |
 | Comentario `[qalidai-cobertura]`          | Cada historia de Jira            | Matriz criterio → escenario → estado, riesgo y riesgo mitigado                                                                         | Permanente            |
 | Carpeta `qa/` de la rama `dashboard-data` | Este repo                        | `coverage.json`, `results.json`, `history.json` (últimas 200 ejecuciones) y `runs/<id>/` por ejecución                                 | Permanente            |
 | Líneas base visuales                      | `snapshots/` en el repo          | Imágenes de referencia por proyecto                                                                                                    | Versionadas           |
@@ -136,8 +146,16 @@ npm run coverage && npm run results        # trazabilidad y riesgo
 
 ## Configuración necesaria (una sola vez)
 
-| Dónde                    | Nombre                                                                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Secrets de qalidai-tests | `API_TOKEN_JIRA`, `JIRA_EMAIL`, `ANTHROPIC_API_KEY`, `JIRA_BASE_URL`                                                           |
-| Repo qalidai-tests       | _Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_ (para el PR que abre la generación)  |
-| Worker del dashboard     | El token `DASHBOARD_GITHUB_TOKEN` debe incluir qalidai-tests con permiso de Actions (lectura y escritura) y Contents (lectura) |
+| Dónde                    | Nombre                                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Secrets de qalidai-tests | `API_TOKEN_JIRA`, `JIRA_EMAIL`, `ANTHROPIC_API_KEY`, `JIRA_BASE_URL`                                                            |
+| Jira                     | Dos reglas de Automation (diseño y QA), ver [AGENTE-QA.md](AGENTE-QA.md); tipo Bug o Error en el proyecto (si no, se usa Tarea) |
+| Repo qalidai-tests       | _Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_ (para el PR que abre la generación)   |
+| Worker del dashboard     | El token `DASHBOARD_GITHUB_TOKEN` debe incluir qalidai-tests con permiso de Actions (lectura y escritura) y Contents (lectura)  |
+
+## Notas sobre las subtareas
+
+- Cada `[Caso]` se reconoce por una etiqueta `qalidai-tc-<hash>` de la clave y el nombre del escenario. Si renombras un escenario,
+  se crea un `[Caso]` nuevo: cierra el viejo.
+- Los `.feature` siguen siendo la fuente de verdad; la subtarea es su copia para verla, asignarla y seguirla en el tablero.
+- `npm run jira:sync -- --fase diseno|ejecucion --dry-run` escribe `reports/jira/` sin tocar Jira.

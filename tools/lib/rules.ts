@@ -26,6 +26,23 @@ export interface QaRules {
     defaultFromPriority: Record<string, { impact: number; probability: number }>;
   };
   automation: { manualOnlyTags: string[]; acNeedsAutomationFrom: RiskLevel; warnManualFrom: RiskLevel };
+  subtasks: {
+    issueType: string;
+    testCasePrefix: string;
+    executionPrefix: string;
+    testCaseLabel: string;
+    executionLabel: string;
+    status: { pending: string; failed: string; passed: string };
+    maxEvidenceBytes: number;
+  };
+  workflow: { designStatus: string; qaStatus: string };
+  bugs: {
+    enabled: boolean;
+    issueTypes: string[];
+    fallbackIssueType: string;
+    label: string;
+    linkType: string;
+  };
 }
 
 export type RiskLevel = 'high' | 'medium' | 'low';

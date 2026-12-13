@@ -1,0 +1,98 @@
+# Agente autónomo de QA por estados de Jira
+
+El agente trabaja en dos momentos de la historia (HU), cada uno disparado por una regla de Jira Automation:
+
+```text
+HU en el sprint, en "Por hacer"  ──►  Fase de DISEÑO
+  qa-orchestrator: lee la HU, analiza testabilidad, decide tipos (web, mobile, API, a11y, visual, k6)
+  qa-test-designer: .feature con tags, riesgo y manual/automatizado (≥ 90 % automatizado), marcado @pendiente
+  Jira: una subtarea "[Caso] <escenario>" por caso (Por hacer), con criterios, riesgo y Gherkin
+  GitHub: rama qa/<clave> + PR "diseño, falta automatizar"; comentario en la HU con el informe
+
+HU pasa a "Control de calidad"  ──►  Fase de AUTOMATIZACIÓN (misma rama)
+  playwright-test-planner / generator: verifican selectores en el ambiente de QA
+  qa-step-implementer: pasos y page objects; skills de k6: perf/<clave>-*.k6.js; quita @pendiente
+  playwright-test-healer: repara lo que falle por la prueba
+  El workflow ejecuta las pruebas de la HU en el ambiente de QA (todos los navegadores, mobile, API, a11y, visual y k6)
+  Jira: cada [Caso] pasa a Finalizado (pasó) o En curso (falló); subtarea "[Ejecución] qa · <fecha>" con la
+        tabla de resultados y la evidencia adjunta; Bug por cada fallo (con captura y trace) enlazado a la HU y al caso;
+        comentario de cobertura y riesgo mitigado
+  GitHub: el PR queda listo para revisar → al fusionar, las pruebas entran en la regresión diaria
+```
+
+Los casos manuales (exploratorio, usabilidad) quedan como subtareas `[Caso]` para que QA los ejecute y los mueva a Finalizado.
+
+## Configuración (una sola vez)
+
+### 1. Token de GitHub para Jira
+
+Crea un token _fine-grained_ en GitHub (Settings → Developer settings → Fine-grained tokens) con acceso solo a `qalidai-tests` y el
+permiso **Contents: Read and write** (lo exige `repository_dispatch`). Sirve el del dashboard si ya tiene ese permiso.
+
+### 2. Reglas de Jira Automation
+
+Configuración del proyecto SCRUM → **Automatización** → **Crear regla**. Las dos usan la misma acción **Send web request**:
+
+- URL: `https://api.github.com/repos/yatzer507/qalidai-tests/dispatches`
+- Método: `POST`
+- Encabezados: `Authorization: Bearer <token>` (márcalo como oculto), `Accept: application/vnd.github+json`,
+  `X-GitHub-Api-Version: 2022-11-28`
+- Cuerpo: _Custom data_ (cambia solo `phase`)
+
+**Regla A: diseño cuando la HU entra al sprint**
+
+- Disparador: **Sprint started** (cubre las HU que ya estaban en el sprint), y una segunda regla igual con el disparador
+  **Field value changed → Sprint** (cubre las HU que se agregan con el sprint en curso).
+- Para "Sprint started": agrega **Branch rule / related issues → Issues in the sprint** y dentro la condición y la acción.
+- Condición: **JQL** `issuetype = Historia AND status = "Por hacer" AND sprint in openSprints()`
+- Cuerpo:
+
+  ```json
+  {
+    "event_type": "jira-qa",
+    "client_payload": { "issue_keys": "{{issue.key}}", "phase": "diseno", "test_types": "" }
+  }
+  ```
+
+**Regla B: automatización cuando la HU pasa a QA**
+
+- Disparador: **Issue transitioned** → a **Control de calidad**
+- Condición: **Issue fields condition** → Issue type = Historia (o Tarea, para historias técnicas)
+- Cuerpo:
+
+  ```json
+  {
+    "event_type": "jira-qa",
+    "client_payload": { "issue_keys": "{{issue.key}}", "phase": "automatizacion", "test_env": "qa" }
+  }
+  ```
+
+Opcional en el payload: `"model": "claude-opus-5-5"` para historias complejas y `"test_types": "ui,api"` para forzar tipos.
+
+Para probar: agrega una HU con criterios de aceptación al sprint activo. En GitHub → Actions aparece
+**Agente QA · diseno · SCRUM-n**. Muévela a "Control de calidad" y aparece **Agente QA · automatizacion · SCRUM-n**.
+
+### 3. Tipos de issue (opcional)
+
+Las subtareas usan el tipo **Subtask**. Para los bugs se usa el primer tipo que exista entre **Bug** y **Error**; si no, Tarea con
+la etiqueta `qalidai-bug`. Los nombres de estados (Por hacer, En curso, Finalizado, Control de calidad) están en
+`config/qa-rules.json` (`subtasks.status` y `workflow`).
+
+## Qué queda en Jira
+
+| Subtarea / issue         | Cuándo                                                     | Contenido                                                                                          |
+| ------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `[Caso] <escenario>`     | Diseño (se actualiza siempre)                              | Criterios, tags (happy/unhappy, smoke/regression, crítico, tipo, riesgo), manual/auto, Gherkin     |
+| `[Ejecución] qa · fecha` | Cada fase de automatización y cada ejecución manual del CI | Tabla caso → resultado → bug, riesgo mitigado, enlace a la corrida, evidencia adjunta              |
+| Bug                      | Cuando falla un caso automatizado                          | Pasos, error, ambiente, captura y trace; enlazado a la HU y al caso; se reutiliza si sigue abierto |
+| Comentario de cobertura  | Automatización y regresión                                 | Matriz de criterios, riesgo y último resultado (`[qalidai-cobertura]`)                             |
+
+La regresión diaria (CI en `main`) actualiza el estado de los `[Caso]` y abre o comenta bugs, sin crear una `[Ejecución]` nueva
+cada día. Una ejecución manual del CI desde Actions o el dashboard sí crea la `[Ejecución]`.
+
+## Límites y salvaguardas
+
+- El agente no hace commit ni publica en Jira: lo hace el workflow, y el merge siempre es humano.
+- Si la HU no tiene criterios de aceptación o son ambiguos, el agente no inventa: comenta las preguntas en la HU.
+- Tope de 200 turnos y 90 minutos por fase (`generate-from-jira.yml`). Una sola ejecución a la vez por historia.
+- `npm run jira:sync -- --fase diseno --dry-run SCRUM-n` muestra en `reports/jira/` lo que se crearía, sin tocar Jira.

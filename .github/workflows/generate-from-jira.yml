@@ -1,75 +1,130 @@
-# Genera pruebas desde historias de Jira con Claude Code + agentes de Playwright y abre un PR.
-# Se lanza desde Actions o desde el dashboard. Necesita los secrets ANTHROPIC_API_KEY, JIRA_EMAIL y API_TOKEN_JIRA
-# y la variable (o secret) JIRA_BASE_URL.
-name: Generar pruebas desde Jira
+# Agente autónomo de QA en dos fases, según el estado de la historia en Jira (ver docs/AGENTE-QA.md):
+#   diseno          HU en el sprint, en "Por hacer": analiza, diseña el .feature y crea las subtareas [Caso] en Jira.
+#   automatizacion  HU en "Control de calidad": implementa y repara las pruebas, las ejecuta en el ambiente de QA,
+#                   crea la subtarea [Ejecución] con la evidencia, abre bugs y deja el PR listo para revisar.
+# Se lanza desde Jira (regla de Automation -> repository_dispatch "jira-qa"), desde Actions o desde el dashboard.
+# Secrets: ANTHROPIC_API_KEY, JIRA_EMAIL, API_TOKEN_JIRA y JIRA_BASE_URL (variable o secret).
+name: Agente QA desde Jira
 
 on:
+  repository_dispatch:
+    types: [jira-qa]
   workflow_dispatch:
     inputs:
       issue_keys:
         description: Claves de Jira separadas por espacio (ej. SCRUM-11 SCRUM-12)
         required: true
+      phase:
+        description: Fase del agente
+        default: diseno
+        type: choice
+        options: [diseno, automatizacion]
       test_types:
-        description: Tipos de prueba a generar (ui,api,a11y,visual,perf,mobile). Vacío = los de las etiquetas qa-* de la historia
+        description: Tipos de prueba (ui,api,a11y,visual,perf,mobile). Vacío = el agente decide (mínimo las etiquetas qa-*)
         required: false
+      test_env:
+        description: Ambiente donde se ejecutan las pruebas en la fase de automatización
+        default: qa
+        type: choice
+        options: [qa, dev, staging]
       model:
         description: Modelo de Claude
         default: claude-sonnet-5-5
         type: choice
         options: [claude-sonnet-5-5, claude-opus-5-5]
 
-run-name: 'Jira -> pruebas · ${{ inputs.issue_keys }}'
+run-name: >-
+  Agente QA · ${{ inputs.phase || github.event.client_payload.phase || 'diseno' }} ·
+  ${{ inputs.issue_keys || github.event.client_payload.issue_keys }}
 
 permissions:
   contents: write
   pull-requests: write
   id-token: write
 
+concurrency:
+  group: agente-qa-${{ inputs.issue_keys || github.event.client_payload.issue_keys }}
+  cancel-in-progress: false
+
 jobs:
-  generate:
+  agent:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
       JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
       API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
-      ISSUE_KEYS: ${{ inputs.issue_keys }}
-      TEST_TYPES: ${{ inputs.test_types }}
+      ISSUE_KEYS: ${{ inputs.issue_keys || github.event.client_payload.issue_keys }}
+      PHASE: ${{ inputs.phase || github.event.client_payload.phase || 'diseno' }}
+      TEST_TYPES: ${{ inputs.test_types || github.event.client_payload.test_types }}
+      TEST_ENV: ${{ inputs.test_env || github.event.client_payload.test_env || 'qa' }}
+      MODEL: ${{ inputs.model || github.event.client_payload.model || 'claude-sonnet-5-5' }}
     steps:
-      - name: Validar claves
+      - name: Validar entrada
         run: |
           echo "$ISSUE_KEYS" | grep -qE '^[A-Z][A-Z0-9]+-[0-9]+( +[A-Z][A-Z0-9]+-[0-9]+)*$' \
             || { echo "Claves inválidas: $ISSUE_KEYS"; exit 1; }
+          echo "$PHASE" | grep -qE '^(diseno|automatizacion)$' || { echo "Fase inválida: $PHASE"; exit 1; }
           echo "$TEST_TYPES" | grep -qE '^[a-z0-9, ]*$' || { echo "Tipos inválidos"; exit 1; }
+          echo "$TEST_ENV" | grep -qE '^(qa|dev|staging)$' || { echo "Ambiente inválido"; exit 1; }
+          echo "$MODEL" | grep -qE '^claude-[a-z0-9-]+$' || { echo "Modelo inválido"; exit 1; }
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup
-      - run: npx playwright install --with-deps chromium
+      - name: Rama de la historia (la misma en las dos fases)
+        id: branch
+        run: |
+          name="qa/$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr 'A-Z' 'a-z')"
+          if git ls-remote --exit-code --heads origin "$name" > /dev/null; then
+            git fetch origin "$name" && git checkout -B "$name" FETCH_HEAD
+          else
+            git checkout -b "$name"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "grep=@($(echo "$ISSUE_KEYS" | tr ' ' '|'))(?![0-9])" >> "$GITHUB_OUTPUT"
+      - name: Navegadores
+        run: |
+          if [ "$PHASE" = automatizacion ]; then npx playwright install --with-deps; else npx playwright install --with-deps chromium; fi
       - uses: grafana/setup-k6-action@v1
         with:
           k6-version: '2.4.0'
       - name: Skills de k6 para el agente
         run: k6 x agent init claude-code || echo "No se pudieron instalar las skills de k6"
-      - name: Rama de trabajo
-        id: branch
-        run: |
-          name="qa/jira-$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr 'A-Z' 'a-z')-${GITHUB_RUN_ID}"
-          git checkout -b "$name"
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-      - name: Claude Code (/jira-a-pruebas)
+      - name: Claude Code (qa-orchestrator)
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
-            /jira-a-pruebas ${{ inputs.issue_keys }} ${{ inputs.test_types }}
+            /jira-a-pruebas ${{ env.ISSUE_KEYS }} ${{ env.TEST_TYPES }} --fase ${{ env.PHASE }}
 
-            Trabajas en GitHub Actions sobre la rama ${{ steps.branch.outputs.name }}. No hagas commit ni push: el workflow lo hace.
-            Termina con el resumen final en español.
+            Modo autónomo: delega cada historia en el agente qa-orchestrator en la fase "${{ env.PHASE }}" y deja su informe
+            en reports/agent/<CLAVE>.md. Ambiente: ${{ env.TEST_ENV }}.
+            Trabajas en GitHub Actions sobre la rama ${{ steps.branch.outputs.name }}. No hagas commit ni push ni publiques en
+            Jira: el workflow lo hace. Termina con el resumen final en español.
           claude_args: |
-            --model ${{ inputs.model }}
-            --max-turns 150
+            --model ${{ env.MODEL }}
+            --max-turns 200
             --mcp-config .mcp.json
             --allowedTools "Bash(npm run *),Bash(npx bddgen*),Bash(npx playwright *),Bash(npx gherkin-lint*),Bash(npx tsx *),Bash(k6 *),Bash(grep *),Bash(ls *),Bash(cat *),Read,Write,Edit,Glob,Grep,Task,mcp__playwright-test,mcp__k6"
+      - name: Ejecutar las pruebas de la historia
+        if: ${{ env.PHASE == 'automatizacion' }}
+        env:
+          GREP: ${{ steps.branch.outputs.grep }}
+        run: |
+          rm -rf reports/json reports/k6 test-results
+          npx bddgen
+          npx playwright test --grep "$GREP" --update-snapshots=missing || echo "Hay pruebas fallidas (se reportan en Jira)"
+          mkdir -p reports/k6
+          for key in $ISSUE_KEYS; do
+            for script in perf/"$key"-*.k6.js; do
+              [ -f "$script" ] || continue
+              k6 run -e TEST_ENV="$TEST_ENV" -e PERF_PROFILE=ci "$script" || echo "k6 falló: $script"
+            done
+          done
+          npm run results | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit y PR
+        id: pr
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.branch.outputs.name }}
@@ -78,15 +133,65 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A features requirements src data perf specs snapshots tests || true
-          if git diff --cached --quiet; then echo "Claude no generó cambios"; exit 0; fi
-          git commit -m "test(gherkin): pruebas generadas desde Jira para ${ISSUE_KEYS}"
-          git push -u origin "$BRANCH"
+          if ! git diff --cached --quiet; then
+            git commit -m "test(${PHASE}): ${ISSUE_KEYS}"
+            git push -u origin "$BRANCH"
+          fi
+          if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then echo "Sin cambios respecto a main"; echo "url=" >> "$GITHUB_OUTPUT"; exit 0; fi
           npm run coverage || true
-          body="Pruebas generadas con Claude Code y los agentes de Playwright para **${ISSUE_KEYS}**.
+          title="test: pruebas para ${ISSUE_KEYS}"
+          [ "$PHASE" = diseno ] && title="test: casos de prueba para ${ISSUE_KEYS} (diseño, falta automatizar)"
+          body="Agente de QA, fase **${PHASE}**, historias **${ISSUE_KEYS}**.
 
           $(cat reports/coverage/coverage.md 2>/dev/null)
 
+          ## Informe del agente
+
+          $(cat reports/agent/*.md 2>/dev/null)
+
           Ejecución: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="test: pruebas desde Jira para ${ISSUE_KEYS}" \
-            -f head="$BRANCH" -f base=main -f body="$body" --jq .html_url \
-            || echo "No se pudo abrir el PR automáticamente (activa 'Allow GitHub Actions to create pull requests'). Rama: $BRANCH"
+          owner="${GITHUB_REPOSITORY%%/*}"
+          number=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${owner}:${BRANCH}&state=open" --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            url=$(gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${number}" -f title="$title" -f body="$body" --jq .html_url)
+          else
+            url=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="$title" -f head="$BRANCH" -f base=main -f body="$body" --jq .html_url) \
+              || echo "No se pudo abrir el PR (activa 'Allow GitHub Actions to create pull requests'). Rama: $BRANCH"
+          fi
+          echo "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Jira · subtareas de casos (y ejecución en la fase de QA)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$PHASE" = diseno ]; then
+            # shellcheck disable=SC2086
+            npm run jira:sync -- --fase diseno $ISSUE_KEYS
+          else
+            # shellcheck disable=SC2086
+            npm run jira:sync -- --fase ejecucion $ISSUE_KEYS
+            # shellcheck disable=SC2086
+            npm run jira:publish -- $ISSUE_KEYS
+          fi
+      - name: Avisar en Jira
+        if: ${{ !cancelled() }}
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          # shellcheck disable=SC2086
+          npx tsx tools/jira/notify.ts $ISSUE_KEYS --fase "$PHASE" ${PR_URL:+--pr "$PR_URL"}
+      - name: Reporte Allure
+        if: ${{ env.PHASE == 'automatizacion' && !cancelled() }}
+        run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: agente-qa-${{ env.PHASE }}
+          path: |
+            reports/agent/
+            reports/coverage/
+            reports/jira/
+            reports/allure/
+            reports/html/
+            test-results/
+          retention-days: 30
+          if-no-files-found: ignore
