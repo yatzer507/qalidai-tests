@@ -18,6 +18,7 @@ interface PwSpec {
     projectName: string;
     status: 'expected' | 'unexpected' | 'flaky' | 'skipped';
     results?: {
+      duration?: number;
       error?: { message?: string };
       attachments?: { name: string; contentType: string; path?: string; body?: string }[];
     }[];
@@ -28,6 +29,9 @@ interface PwSpec {
 interface Run {
   project: string;
   status: Status;
+  /** Duración del intento mostrado (ms) y reintentos usados. */
+  duration?: number;
+  retries?: number;
   error?: string;
   attachments?: { name: string; contentType: string; path: string }[];
 }
@@ -123,6 +127,8 @@ const toRun = (t: PwSpec['tests'][number]): Run => {
     return {
       project: t.projectName,
       status,
+      duration: last?.duration,
+      retries: Math.max(0, results.length - 1),
       attachments: toFiles(last?.attachments ?? []).filter(
         (a) =>
           a.contentType.startsWith('image/') ||
@@ -135,6 +141,8 @@ const toRun = (t: PwSpec['tests'][number]): Run => {
   return {
     project: t.projectName,
     status,
+    duration: failedTry?.duration,
+    retries: Math.max(0, results.length - 1),
     error: failedTry?.error?.message?.replace(ANSI, '').slice(0, 2000),
     attachments: toFiles(failedTry?.attachments ?? []),
   };
