@@ -63,3 +63,10 @@ El análisis completo con el modelo de chapter está en el documento compartido 
 | Copilot, Codex, Cursor | `AGENTS.md`                     | los mismos Markdown de `.claude/agents/`                | según la herramienta      | hooks de git               | a definir                               |
 
 El agente del CI es Claude Code. Kiro queda como referencia hasta que el chapter decida adoptarlo.
+
+## Migración a otros proveedores
+
+Llevar esta plataforma a AWS (Bedrock, AgentCore, S3 + CloudFront), Bitbucket, CircleCI, GitLab o CodeBuild, y el
+endurecimiento de seguridad previo (repos privados, SSO en el dashboard, tokens mínimos), está documentado en
+[docs/MIGRACION.md de qe-framework](https://github.com/yatzer507/qe-framework/blob/main/docs/MIGRACION.md). No está implementado:
+hoy todo corre en GitHub Actions y Cloudflare.
