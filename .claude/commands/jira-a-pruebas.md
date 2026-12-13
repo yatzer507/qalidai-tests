@@ -5,7 +5,8 @@ argument-hint: <CLAVES separadas por espacio> [tipos: ui,api,a11y,visual,perf,mo
 
 Historias: $ARGUMENTS
 
-Sigue el flujo completo de `CLAUDE.md`, en orden, sin saltarte validaciones:
+Si trabajas en modo autónomo (GitHub Actions o disparado desde Jira), delega cada historia en el agente `qa-orchestrator`
+y termina con el resumen de `reports/agent/*.md`. Si no, sigue el flujo completo de `CLAUDE.md`, en orden, sin saltarte validaciones:
 
 1. **Leer Jira**: `npm run jira:pull -- <CLAVES>`. Si una historia no tiene criterios de aceptación, detente y repórtalo
    (no inventes criterios). Si se indicaron tipos, deben estar en `testTypes`; si no están, agrégalos al diseño y avísalo.
@@ -18,5 +19,5 @@ Sigue el flujo completo de `CLAUDE.md`, en orden, sin saltarte validaciones:
 5. **Ejecutar**: `npx bddgen && npx playwright test --grep @<CLAVE>` (y `npm run perf -- perf/<CLAVE>-*.k6.js` si hay @perf).
    Si algo falla por la prueba, usa `playwright-test-healer`. Si falla por la aplicación, deja el escenario y anótalo como defecto.
 6. **Calidad**: `npm run check` debe pasar.
-7. **Trazabilidad**: `npm run results` y `npm run jira:publish -- <CLAVES>` (si hay credenciales de Jira).
+7. **Trazabilidad**: `npm run results` (Jira y Xray se publican al fusionar el PR, cuando el CI corre en `main`).
 8. **Resumen final**: tabla por historia con criterios cubiertos, escenarios (auto/manual), riesgo cubierto, resultado y defectos encontrados.

@@ -1,9 +1,12 @@
-# Genera pruebas desde historias de Jira con Claude Code + agentes de Playwright y abre un PR.
-# Se lanza desde Actions o desde el dashboard. Necesita los secrets ANTHROPIC_API_KEY, JIRA_EMAIL y API_TOKEN_JIRA
+# Agente autónomo de QA: genera pruebas desde historias de Jira con Claude Code + agentes de Playwright y k6, y abre un PR.
+# Se lanza desde Actions, desde el dashboard o desde Jira (regla de Automation -> repository_dispatch "jira-qa",
+# ver docs/AGENTE-QA.md). Necesita los secrets ANTHROPIC_API_KEY, JIRA_EMAIL y API_TOKEN_JIRA
 # y la variable (o secret) JIRA_BASE_URL.
 name: Generar pruebas desde Jira
 
 on:
+  repository_dispatch:
+    types: [jira-qa]
   workflow_dispatch:
     inputs:
       issue_keys:
@@ -18,7 +21,7 @@ on:
         type: choice
         options: [claude-sonnet-5-5, claude-opus-5-5]
 
-run-name: 'Jira -> pruebas · ${{ inputs.issue_keys }}'
+run-name: 'Agente QA · ${{ inputs.issue_keys || github.event.client_payload.issue_keys }}'
 
 permissions:
   contents: write
@@ -33,14 +36,16 @@ jobs:
       JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
       JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
       API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
-      ISSUE_KEYS: ${{ inputs.issue_keys }}
-      TEST_TYPES: ${{ inputs.test_types }}
+      ISSUE_KEYS: ${{ inputs.issue_keys || github.event.client_payload.issue_keys }}
+      TEST_TYPES: ${{ inputs.test_types || github.event.client_payload.test_types }}
+      MODEL: ${{ inputs.model || github.event.client_payload.model || 'claude-sonnet-5-5' }}
     steps:
       - name: Validar claves
         run: |
           echo "$ISSUE_KEYS" | grep -qE '^[A-Z][A-Z0-9]+-[0-9]+( +[A-Z][A-Z0-9]+-[0-9]+)*$' \
             || { echo "Claves inválidas: $ISSUE_KEYS"; exit 1; }
           echo "$TEST_TYPES" | grep -qE '^[a-z0-9, ]*$' || { echo "Tipos inválidos"; exit 1; }
+          echo "$MODEL" | grep -qE '^claude-[a-z0-9-]+$' || { echo "Modelo inválido"; exit 1; }
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - run: npx playwright install --with-deps chromium
@@ -60,16 +65,18 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
-            /jira-a-pruebas ${{ inputs.issue_keys }} ${{ inputs.test_types }}
+            /jira-a-pruebas ${{ env.ISSUE_KEYS }} ${{ env.TEST_TYPES }}
 
+            Modo autónomo: delega cada historia en el agente qa-orchestrator y deja su informe en reports/agent/<CLAVE>.md.
             Trabajas en GitHub Actions sobre la rama ${{ steps.branch.outputs.name }}. No hagas commit ni push: el workflow lo hace.
             Termina con el resumen final en español.
           claude_args: |
-            --model ${{ inputs.model }}
-            --max-turns 150
+            --model ${{ env.MODEL }}
+            --max-turns 200
             --mcp-config .mcp.json
             --allowedTools "Bash(npm run *),Bash(npx bddgen*),Bash(npx playwright *),Bash(npx gherkin-lint*),Bash(npx tsx *),Bash(k6 *),Bash(grep *),Bash(ls *),Bash(cat *),Read,Write,Edit,Glob,Grep,Task,mcp__playwright-test,mcp__k6"
       - name: Commit y PR
+        id: pr
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.branch.outputs.name }}
@@ -78,7 +85,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A features requirements src data perf specs snapshots tests || true
-          if git diff --cached --quiet; then echo "Claude no generó cambios"; exit 0; fi
+          if git diff --cached --quiet; then echo "Claude no generó cambios"; echo "url=" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "test(gherkin): pruebas generadas desde Jira para ${ISSUE_KEYS}"
           git push -u origin "$BRANCH"
           npm run coverage || true
@@ -86,7 +93,30 @@ jobs:
 
           $(cat reports/coverage/coverage.md 2>/dev/null)
 
+          ## Informe del agente
+
+          $(cat reports/agent/*.md 2>/dev/null)
+
           Ejecución: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="test: pruebas desde Jira para ${ISSUE_KEYS}" \
-            -f head="$BRANCH" -f base=main -f body="$body" --jq .html_url \
+          url=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="test: pruebas desde Jira para ${ISSUE_KEYS}" \
+            -f head="$BRANCH" -f base=main -f body="$body" --jq .html_url) \
             || echo "No se pudo abrir el PR automáticamente (activa 'Allow GitHub Actions to create pull requests'). Rama: $BRANCH"
+          echo "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Avisar en Jira
+        if: ${{ !cancelled() }}
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          # shellcheck disable=SC2086
+          npx tsx tools/jira/notify.ts $ISSUE_KEYS ${PR_URL:+--pr "$PR_URL"}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: agente-qa
+          path: |
+            reports/agent/
+            reports/coverage/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore

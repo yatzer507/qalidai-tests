@@ -67,9 +67,9 @@
     "maxEvidenceBytes": 4000000
   },
   "bugs": {
-    "$comment": "Bug automático por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Si el proyecto no tiene el tipo issueType se usa fallbackIssueType.",
+    "$comment": "Bug automático por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Usa el primer tipo de issueTypes que exista en el proyecto; si ninguno existe, fallbackIssueType.",
     "enabled": true,
-    "issueType": "Bug",
+    "issueTypes": ["Bug", "Error"],
     "fallbackIssueType": "Tarea",
     "label": "qalidai-bug",
     "linkType": "Relates"

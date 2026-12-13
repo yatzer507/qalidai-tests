@@ -27,7 +27,13 @@ export interface QaRules {
   };
   automation: { manualOnlyTags: string[]; acNeedsAutomationFrom: RiskLevel; warnManualFrom: RiskLevel };
   xray: { baseUrl: string; subTestExecutionType: string; maxEvidenceBytes: number };
-  bugs: { enabled: boolean; issueType: string; fallbackIssueType: string; label: string; linkType: string };
+  bugs: {
+    enabled: boolean;
+    issueTypes: string[];
+    fallbackIssueType: string;
+    label: string;
+    linkType: string;
+  };
 }
 
 export type RiskLevel = 'high' | 'medium' | 'low';

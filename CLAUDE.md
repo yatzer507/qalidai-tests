@@ -41,6 +41,7 @@ El comando `/jira-a-pruebas <CLAVES> [tipos]` orquesta todo el flujo (ver `.clau
 
 ## Agentes disponibles
 
+- `qa-orchestrator`: agente autónomo; lleva una historia de punta a punta (decide tipos, delega, ejecuta, repara, informa en `reports/agent/`).
 - `qa-test-designer`: historia → `.feature` con tags, riesgo y decisión manual/automatizado.
 - `playwright-test-planner` / `playwright-test-generator` / `playwright-test-healer`: exploran la app con el navegador, verifican selectores y reparan pruebas.
 - `qa-step-implementer`: convierte lo verificado por el generator en pasos y page objects reutilizables.

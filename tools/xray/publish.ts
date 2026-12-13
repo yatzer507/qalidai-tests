@@ -132,10 +132,10 @@ async function ensureBug(story: StoryCoverage, sc: ScenarioCoverage, res: Scenar
   if (!jira || !rules.bugs.enabled) return undefined;
   if (!bugIssueType) {
     const types = await jira.issueTypes(project);
-    bugIssueType = types.includes(rules.bugs.issueType) ? rules.bugs.issueType : rules.bugs.fallbackIssueType;
-    if (bugIssueType !== rules.bugs.issueType)
+    bugIssueType = rules.bugs.issueTypes.find((t) => types.includes(t)) ?? rules.bugs.fallbackIssueType;
+    if (!rules.bugs.issueTypes.includes(bugIssueType))
       console.warn(
-        `El proyecto no tiene el tipo "${rules.bugs.issueType}": los bugs se crean como "${bugIssueType}".`,
+        `El proyecto no tiene ninguno de los tipos ${rules.bugs.issueTypes.join(', ')}: los bugs se crean como "${bugIssueType}".`,
       );
   }
   const id = createHash('sha1').update(`${story.key}|${sc.name}`).digest('hex').slice(0, 10);

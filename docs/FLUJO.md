@@ -57,6 +57,9 @@ El workflow `generate-from-jira.yml` arranca Claude Code con los agentes del rep
 
 **Opción B: en local con Claude Code.** En el repo, ejecuta `/jira-a-pruebas SCRUM-11 ui,api` y se recorren los mismos pasos.
 
+**Opción C: automático desde Jira.** Al pasar una historia a "Control de calidad", una regla de Jira Automation lanza el agente
+autónomo (ver [AGENTE-QA.md](AGENTE-QA.md)).
+
 ### 3. Revisar el PR
 
 El CI corre en el PR (ver paso 4) y deja el resumen de cobertura en la pestaña _Summary_. Si hay escenarios visuales nuevos, el CI

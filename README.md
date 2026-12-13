@@ -92,3 +92,4 @@ el guion de casos manuales y los porcentajes de cobertura y de riesgo cubierto.
 
 Reglas de código y buenas prácticas por tipo de prueba: [docs/REGLAS.md](docs/REGLAS.md).
 Flujo completo paso a paso y evidencias: [docs/FLUJO.md](docs/FLUJO.md).
+Agente autónomo de QA (disparado desde Jira) y configuración de Xray: [docs/AGENTE-QA.md](docs/AGENTE-QA.md).
