@@ -5,15 +5,19 @@ import { JiraClient, jiraConfig } from './client';
 
 /**
  * Comenta en cada historia el resultado del agente de QA (PR abierto + informe reports/agent/<CLAVE>.md).
- *   npx tsx tools/jira/notify.ts SCRUM-11 SCRUM-12 --pr https://github.com/.../pull/7
+ *   npx tsx tools/jira/notify.ts SCRUM-11 SCRUM-12 --fase diseno|automatizacion --pr https://github.com/.../pull/7
  * Sin credenciales de Jira solo avisa.
  */
 const args = process.argv.slice(2);
 const prIndex = args.indexOf('--pr');
 const pr = prIndex >= 0 ? args[prIndex + 1] : undefined;
-const keys = args.filter(
-  (a, i) => !a.startsWith('--') && i !== prIndex + 1 && /^[A-Z][A-Z0-9]+-\d+$/.test(a),
-);
+const faseIndex = args.indexOf('--fase');
+const fase = faseIndex >= 0 ? args[faseIndex + 1] : 'diseno';
+const keys = args.filter((a) => /^[A-Z][A-Z0-9]+-\d+$/.test(a));
+const done =
+  fase === 'automatizacion'
+    ? 'pruebas automatizadas y ejecutadas. Resultados en la subtarea [Ejecución] y bugs enlazados si algo falló.'
+    : 'casos de prueba diseñados y creados como subtareas [Caso]. Al pasar la historia a Control de calidad se automatizan y ejecutan.';
 
 const cfg = jiraConfig();
 if (!cfg.ok) {
@@ -30,11 +34,11 @@ for (const key of keys) {
   const report = existsSync(reportFile) ? readFileSync(reportFile, 'utf8').trim() : '';
   const blocked = /^##\s*Bloqueos/im.test(report);
   const body = [
-    `*Agente de QA:* ${blocked ? 'la historia tiene bloqueos para probarse (ver preguntas abajo).' : 'pruebas generadas.'}`,
+    `*Agente de QA (${fase ?? 'diseno'}):* ${blocked ? 'la historia tiene bloqueos para probarse (ver preguntas abajo).' : done}`,
     pr ? `*Pull request para revisar:* [${pr}|${pr}]` : '',
     runUrl ? `*Ejecución del agente:* [GitHub Actions|${runUrl}]` : '',
     report ? `\n{noformat}\n${report.slice(0, 20000)}\n{noformat}` : '',
-    '_Al fusionar el PR, el CI publica los Tests y la ejecución en Xray._',
+    '_Al fusionar el PR, las pruebas entran en la regresión diaria._',
   ]
     .filter(Boolean)
     .join('\n');

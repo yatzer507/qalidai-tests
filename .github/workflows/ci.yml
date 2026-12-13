@@ -226,20 +226,24 @@ jobs:
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
         run: npm run jira:publish
-      - name: Publicar en Xray (Sub Test Execution por historia) y bugs automáticos
+      - name: Jira · estado de las subtareas de casos, bugs y (manual) subtarea de ejecución
         if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_jira) }}
         env:
           JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
-          XRAY_CLIENT_ID: ${{ secrets.XRAY_CLIENT_ID }}
-          XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET }}
-        run: npm run xray:publish | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          # La regresión (push/programada) actualiza casos y bugs; una ejecución manual crea además la subtarea [Ejecución].
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            npm run jira:sync -- --fase ejecucion | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            npm run jira:sync -- --fase ejecucion --solo-bugs | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: xray
-          path: reports/xray/
+          name: jira-sync
+          path: reports/jira/
           retention-days: 30
           if-no-files-found: ignore
       - name: Publicar datos para el dashboard (rama dashboard-data)

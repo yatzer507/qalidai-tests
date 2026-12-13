@@ -20,7 +20,7 @@
       "suite": ["@smoke", "@regression"],
       "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"]
     },
-    "extra": ["@exploratory", "@usability", "@k6", "@flaky", "@wip"],
+    "extra": ["@exploratory", "@usability", "@k6", "@flaky", "@wip", "@pendiente"],
     "forbiddenInMain": ["@only", "@debug", "@wip"]
   },
   "risk": {
@@ -60,12 +60,6 @@
     "acNeedsAutomationFrom": "high",
     "warnManualFrom": "medium"
   },
-  "xray": {
-    "$comment": "Xray Cloud: cada escenario es un Test (match por resumen '<CLAVE> · <escenario>'), cada corrida crea una Sub Test Execution por historia. Credenciales: XRAY_CLIENT_ID / XRAY_CLIENT_SECRET. XRAY_BASE_URL cambia la región.",
-    "baseUrl": "https://xray.cloud.getxray.app",
-    "subTestExecutionType": "Sub Test Execution",
-    "maxEvidenceBytes": 4000000
-  },
   "bugs": {
     "$comment": "Bug automático por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Usa el primer tipo de issueTypes que exista en el proyecto; si ninguno existe, fallbackIssueType.",
     "enabled": true,
@@ -73,5 +67,24 @@
     "fallbackIssueType": "Tarea",
     "label": "qalidai-bug",
     "linkType": "Relates"
+  },
+  "subtasks": {
+    "$comment": "Casos de prueba y ejecuciones como subtareas de la historia (npm run jira:sync). Un caso = un escenario del .feature (se reconoce por la etiqueta qalidai-tc-<hash de clave + nombre>). Los estados deben existir en el flujo del proyecto.",
+    "issueType": "Subtask",
+    "testCasePrefix": "[Caso]",
+    "executionPrefix": "[Ejecución]",
+    "testCaseLabel": "qalidai-tc",
+    "executionLabel": "qalidai-exec",
+    "status": {
+      "pending": "Por hacer",
+      "failed": "En curso",
+      "passed": "Finalizado"
+    },
+    "maxEvidenceBytes": 8000000
+  },
+  "workflow": {
+    "$comment": "Fases del agente según el estado de la historia en Jira (reglas de Jira Automation, ver docs/AGENTE-QA.md).",
+    "designStatus": "Por hacer",
+    "qaStatus": "Control de calidad"
   }
 }

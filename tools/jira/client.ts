@@ -83,6 +83,18 @@ export class JiraClient {
     return (res.issueTypes ?? res.values ?? []).map((t) => t.name);
   }
 
+  /** Mueve el issue al estado indicado si hay una transición hacia él (si ya está ahí, no hace nada). */
+  async transitionTo(key: string, status: string): Promise<boolean> {
+    const { transitions } = await this.request<{ transitions: { id: string; to: { name: string } }[] }>(
+      'GET',
+      `/rest/api/3/issue/${key}/transitions`,
+    );
+    const target = transitions.find((t) => t.to.name.toLowerCase() === status.toLowerCase());
+    if (!target) return false;
+    await this.request('POST', `/rest/api/3/issue/${key}/transitions`, { transition: { id: target.id } });
+    return true;
+  }
+
   /** Adjunta archivos a un issue. */
   async attach(key: string, files: { name: string; data: Buffer; contentType: string }[]): Promise<void> {
     if (!files.length) return;

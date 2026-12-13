@@ -26,7 +26,16 @@ export interface QaRules {
     defaultFromPriority: Record<string, { impact: number; probability: number }>;
   };
   automation: { manualOnlyTags: string[]; acNeedsAutomationFrom: RiskLevel; warnManualFrom: RiskLevel };
-  xray: { baseUrl: string; subTestExecutionType: string; maxEvidenceBytes: number };
+  subtasks: {
+    issueType: string;
+    testCasePrefix: string;
+    executionPrefix: string;
+    testCaseLabel: string;
+    executionLabel: string;
+    status: { pending: string; failed: string; passed: string };
+    maxEvidenceBytes: number;
+  };
+  workflow: { designStatus: string; qaStatus: string };
   bugs: {
     enabled: boolean;
     issueTypes: string[];

@@ -14,7 +14,8 @@ const testDir = defineBddConfig({
   features: 'features/**/*.feature',
   steps: 'src/steps/**/*.ts',
   language: 'es',
-  tags: 'not @manual and not @perf',
+  // @pendiente: casos ya diseñados (fase de diseño) cuyos pasos aún no se implementan; el agente lo quita en la fase de QA.
+  tags: 'not @manual and not @perf and not @pendiente',
   missingSteps: 'fail-on-gen',
   // Adjunta en el reporte un prompt listo para que un agente de IA proponga el arreglo
   aiFix: { promptAttachment: true },

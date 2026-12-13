@@ -15,7 +15,7 @@ requirements/SCRUM-n.json ──► qa-test-designer ──► features/SCRUM-n-
    │                                                     │
    │                                     npx bddgen + playwright test / k6 run  ◄── playwright-test-healer si falla
    ▼                                                     ▼
-npm run coverage (trazabilidad y riesgo)     npm run results ──► Jira (comentario) + Xray (Tests, Sub Test Execution, bugs) + dashboard
+npm run coverage (trazabilidad y riesgo)     npm run results ──► Jira (comentario, subtareas de casos y ejecución, bugs) + dashboard
 ```
 
 ## Empezar
@@ -92,4 +92,4 @@ el guion de casos manuales y los porcentajes de cobertura y de riesgo cubierto.
 
 Reglas de código y buenas prácticas por tipo de prueba: [docs/REGLAS.md](docs/REGLAS.md).
 Flujo completo paso a paso y evidencias: [docs/FLUJO.md](docs/FLUJO.md).
-Agente autónomo de QA (disparado desde Jira) y configuración de Xray: [docs/AGENTE-QA.md](docs/AGENTE-QA.md).
+Agente autónomo de QA por estados de Jira (diseño en "Por hacer", automatización en "Control de calidad"): [docs/AGENTE-QA.md](docs/AGENTE-QA.md).
