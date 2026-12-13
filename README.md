@@ -91,3 +91,4 @@ el guion de casos manuales y los porcentajes de cobertura y de riesgo cubierto.
 | `SAUCE_PASSWORD`, `API_USER`, `API_PASSWORD` | secrets opcionales | sobrescriben las credenciales de los datos  |
 
 Reglas de código y buenas prácticas por tipo de prueba: [docs/REGLAS.md](docs/REGLAS.md).
+Flujo completo paso a paso y evidencias: [docs/FLUJO.md](docs/FLUJO.md).
