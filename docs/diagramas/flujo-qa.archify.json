@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de QA desde Jira: diseño, automatización, evidencia y bugs",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-flujo-qa-20261213-2230/flujo-qa.html",
+    "legend": {
+      "entries": {
+        "external": { "label": "Jira (historias y estados)" },
+        "backend": { "label": "Agente QA y ejecución" },
+        "frontend": { "label": "Lo que ve el equipo" },
+        "database": { "label": "Evidencia" },
+        "security": { "label": "Calidad y defectos" },
+        "messagebus": { "label": "Trabajo manual" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "jira", "label": "Jira" },
+    { "id": "agente", "label": "Agente QA (GitHub Actions + Claude)" },
+    { "id": "pruebas", "label": "Ejecución y evidencia" },
+    { "id": "reporte", "label": "Seguimiento" },
+    { "id": "fallos", "label": "Defectos", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "diseno", "label": "Fase 1 · Diseño (HU en Por hacer)", "fromCol": 0, "toCol": 2, "variant": "emphasis" },
+    { "id": "automatizacion", "label": "Fase 2 · Automatización (HU en Control de calidad)", "fromCol": 3, "toCol": 4 },
+    { "id": "seguimiento", "label": "Resultado", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["hu", "diseno", "casos", "qa", "impl", "calidad", "run", "evid", "ejec"],
+  "nodes": [
+    { "id": "hu", "lane": "jira", "col": 0, "type": "external", "label": "HU en el sprint", "sublabel": "estado Por hacer", "explanation": "Una regla de Jira Automation detecta la historia en el sprint y envía repository_dispatch (jira-qa, fase diseno) a qalidai-tests." },
+    { "id": "casos", "lane": "jira", "col": 2, "type": "external", "label": "Subtareas [Caso]", "sublabel": "una por escenario", "tag": "manual o auto" },
+    { "id": "qa", "lane": "jira", "col": 3, "type": "external", "label": "HU en Control de calidad", "sublabel": "desarrollo terminado" },
+    { "id": "ejec", "lane": "jira", "col": 5, "type": "frontend", "label": "Subtarea [Ejecución]", "sublabel": "tabla + adjuntos", "explanation": "jira:sync crea la subtarea de ejecución con la tabla de casos (criterio, técnica, resultado, evidencia, bug) y mueve cada [Caso] según su resultado." },
+    { "id": "diseno", "lane": "agente", "col": 1, "type": "backend", "label": "Diseño de casos", "sublabel": "Gherkin + técnicas ISTQB", "tag": "positivos, negativos, borde", "explanation": "El agente lee requirements/<CLAVE>.json, reutiliza features compartidos, etiqueta técnica, riesgo y manual/automatizado, y deja la Característica con @pendiente." },
+    { "id": "impl", "lane": "agente", "col": 3, "type": "backend", "label": "Implementación", "sublabel": "pasos + page objects", "tag": "agentes Playwright", "explanation": "Planner, generator y healer verifican selectores en la app; qa-step-implementer escribe pasos reutilizables y quita @pendiente." },
+    { "id": "calidad", "lane": "agente", "col": 4, "type": "security", "label": "Puertas de calidad", "sublabel": "npm run check", "tag": "lint, unitarias, cobertura" },
+    { "id": "manual", "lane": "pruebas", "col": 2, "type": "messagebus", "label": "Casos manuales", "sublabel": "exploratorio / usabilidad", "explanation": "El QA ejecuta el caso desde su subtarea y la pasa a Finalizado; el dashboard lo cuenta como hecho." },
+    { "id": "run", "lane": "pruebas", "col": 4, "type": "backend", "label": "Ejecución en el ambiente", "sublabel": "Playwright, API, a11y, visual, k6" },
+    { "id": "evid", "lane": "pruebas", "col": 5, "type": "database", "label": "Evidencia por caso", "sublabel": "captura, trace, video, logs", "tag": "BD y S3 simulados" },
+    { "id": "dash", "lane": "reporte", "col": 5, "type": "frontend", "label": "Dashboard", "sublabel": "casos, riesgo, tendencia" },
+    { "id": "bug", "lane": "fallos", "col": 4, "type": "security", "label": "Bug con plantilla ISTQB", "sublabel": "severidad + prioridad", "tag": "pasos y evidencia" }
+  ],
+  "edges": [
+    { "id": "e-hu-diseno", "from": "hu", "to": "diseno", "label": "regla Jira", "variant": "emphasis" },
+    { "id": "e-diseno-casos", "from": "diseno", "to": "casos", "label": "jira:sync", "variant": "emphasis" },
+    { "id": "e-casos-qa", "from": "casos", "to": "qa", "label": "dev termina" },
+    { "id": "e-qa-impl", "from": "qa", "to": "impl", "label": "regla Jira", "variant": "emphasis" },
+    { "id": "e-impl-calidad", "from": "impl", "to": "calidad" },
+    { "id": "e-calidad-run", "from": "calidad", "to": "run", "label": "verde" },
+    { "id": "e-run-evid", "from": "run", "to": "evid" },
+    { "id": "e-evid-ejec", "from": "evid", "to": "ejec", "label": "jira:sync", "variant": "emphasis" },
+    { "id": "e-evid-dash", "from": "evid", "to": "dash", "label": "publica", "variant": "dashed", "role": "async" },
+    { "id": "e-run-bug", "from": "run", "to": "bug", "label": "falla", "variant": "security", "role": "error" },
+    { "id": "e-casos-manual", "from": "casos", "to": "manual", "label": "QA", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Fuente de verdad", "items": ["Criterios de la HU en requirements/<CLAVE>.json", "Un .feature por HU o compartido entre HU", "Datos por ambiente fuera del código"] },
+    { "dot": "amber", "title": "Evidencia", "items": ["Captura siempre; trace y video al fallar", "Consola, red y API con secretos enmascarados", "Snapshot de BD y copia S3 simulados"] },
+    { "dot": "rose", "title": "Defectos", "items": ["Un bug por caso fallido, enlazado a la HU", "Severidad y prioridad según riesgo", "Se reutiliza si sigue abierto"] },
+    { "dot": "emerald", "title": "Métricas", "items": ["Cobertura de criterios y riesgo", "% automatizado, éxito e inestables", "Bugs abiertos y manuales pendientes"] }
+  ]
+}

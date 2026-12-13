@@ -93,3 +93,5 @@ el guion de casos manuales y los porcentajes de cobertura y de riesgo cubierto.
 Reglas de código y buenas prácticas por tipo de prueba: [docs/REGLAS.md](docs/REGLAS.md).
 Flujo completo paso a paso y evidencias: [docs/FLUJO.md](docs/FLUJO.md).
 Agente autónomo de QA por estados de Jira (diseño en "Por hacer", automatización en "Control de calidad"): [docs/AGENTE-QA.md](docs/AGENTE-QA.md).
+Sitios públicos para practicar cada tipo de prueba: [docs/SITIOS-PRUEBA.md](docs/SITIOS-PRUEBA.md).
+Diagrama interactivo del flujo (Archify): [docs/diagramas/flujo-qa.html](docs/diagramas/flujo-qa.html) (fuente editable en `flujo-qa.archify.json`).
