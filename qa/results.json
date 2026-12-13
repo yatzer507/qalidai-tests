@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:58:58.140Z",
+  "generatedAt": "2026-12-13T04:32:16.538Z",
   "environment": "qa",
   "stories": [
     {
@@ -69,15 +69,61 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-d6190-ón-con-credenciales-válidas-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/1-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/2-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-d6190-ón-con-credenciales-válidas-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/3-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-d6190-ón-con-credenciales-válidas-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/4-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/5-red.log"
+                }
+              ]
             }
           ]
         },
@@ -91,20 +137,134 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-f6df4-r-una-contraseña-incorrecta-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/6-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/7-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-f6df4-r-una-contraseña-incorrecta-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/8-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-f6df4-r-una-contraseña-incorrecta-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/9-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/10-red.log"
+                }
+              ]
             }
           ]
         },
         {
           "id": "features/SCRUM-6-inicio-de-sesion.feature:23",
+          "name": "El usuario distingue mayúsculas y minúsculas",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-aa3de-gue-mayúsculas-y-minúsculas-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/11-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/12-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-aa3de-gue-mayúsculas-y-minúsculas-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/13-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-aa3de-gue-mayúsculas-y-minúsculas-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/14-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/15-red.log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:29",
           "name": "Impedir el acceso a un usuario bloqueado",
           "acs": [
             "AC3"
@@ -113,20 +273,66 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-3178c-ceso-a-un-usuario-bloqueado-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/16-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/17-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-3178c-ceso-a-un-usuario-bloqueado-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/18-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-3178c-ceso-a-un-usuario-bloqueado-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/19-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/20-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-6-inicio-de-sesion.feature:29",
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:35",
           "name": "Indicar el campo obligatorio vacío: <caso>",
           "acs": [
             "AC4"
@@ -135,32 +341,124 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-6f7ab-ligatorio-vacío-sin-usuario-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/21-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/22-red.log"
+                }
+              ]
             },
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-68ae3-obligatorio-vacío-sin-clave-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/23-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/24-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-6f7ab-ligatorio-vacío-sin-usuario-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/25-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-68ae3-obligatorio-vacío-sin-clave-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/26-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-6f7ab-ligatorio-vacío-sin-usuario-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/27-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/28-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-68ae3-obligatorio-vacío-sin-clave-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/29-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/30-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-6-inicio-de-sesion.feature:40",
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:46",
           "name": "Cerrar sesión y no volver al catálogo con el botón atrás",
           "acs": [
             "AC5"
@@ -169,20 +467,71 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-08b35-catálogo-con-el-botón-atrás-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/31-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/32-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-08b35-catálogo-con-el-botón-atrás-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/33-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/34-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-08b35-catálogo-con-el-botón-atrás-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/35-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/36-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-6-inicio-de-sesion.feature:46",
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:52",
           "name": "La página de inicio de sesión cumple WCAG 2.1 AA",
           "acs": [
             "AC6"
@@ -191,12 +540,34 @@
           "runs": [
             {
               "project": "a11y",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "axe-results",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/37-axe-results"
+                },
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-a43e4-e-sesión-cumple-WCAG-2-1-AA-a11y/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/38-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/39-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-6-inicio-de-sesion.feature:50",
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:56",
           "name": "La página de inicio de sesión mantiene su diseño aprobado",
           "acs": [
             "AC7"
@@ -205,7 +576,24 @@
           "runs": [
             {
               "project": "visual",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-a8403-mantiene-su-diseño-aprobado-visual/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/40-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/41-red.log"
+                }
+              ]
             }
           ]
         }
@@ -255,8 +643,8 @@
       ],
       "scenarios": [
         {
-          "id": "features/SCRUM-7-carrito-de-compras.feature:12",
-          "name": "Agregar un producto desde el catálogo",
+          "id": "features/SCRUM-7-carrito-de-compras.feature:14",
+          "name": "Agregar todos los productos del catálogo",
           "acs": [
             "AC1"
           ],
@@ -264,20 +652,66 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-73ef3--los-productos-del-catálogo-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/42-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/43-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-73ef3--los-productos-del-catálogo-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/44-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-73ef3--los-productos-del-catálogo-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/45-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/46-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-7-carrito-de-compras.feature:18",
+          "id": "features/SCRUM-7-carrito-de-compras.feature:21",
           "name": "Quitar un producto del carrito",
           "acs": [
             "AC2"
@@ -286,20 +720,66 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-28a59-tar-un-producto-del-carrito-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/47-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/48-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-28a59-tar-un-producto-del-carrito-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/49-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-28a59-tar-un-producto-del-carrito-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/50-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/51-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-7-carrito-de-compras.feature:26",
+          "id": "features/SCRUM-7-carrito-de-compras.feature:29",
           "name": "Ver nombre, cantidad y precio de cada producto",
           "acs": [
             "AC3"
@@ -308,20 +788,66 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-990a1-d-y-precio-de-cada-producto-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/52-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/53-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-990a1-d-y-precio-de-cada-producto-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/54-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-990a1-d-y-precio-de-cada-producto-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/55-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/56-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-7-carrito-de-compras.feature:32",
+          "id": "features/SCRUM-7-carrito-de-compras.feature:35",
           "name": "El carrito se mantiene al navegar",
           "acs": [
             "AC4"
@@ -330,20 +856,66 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-d9e51-rito-se-mantiene-al-navegar-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/57-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/58-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-d9e51-rito-se-mantiene-al-navegar-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/59-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-d9e51-rito-se-mantiene-al-navegar-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/60-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/61-red.log"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-7-carrito-de-compras.feature:38",
+          "id": "features/SCRUM-7-carrito-de-compras.feature:41",
           "name": "Sin productos no se muestra contador",
           "acs": [
             "AC5"
@@ -352,15 +924,187 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-3c787-ctos-no-se-muestra-contador-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/62-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/63-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-3c787-ctos-no-se-muestra-contador-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/64-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-3c787-ctos-no-se-muestra-contador-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/65-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/66-red.log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/compartidos/agregar-al-carrito.feature:8",
+          "name": "Agregar un producto al carrito desde el <origen>",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/67-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/68-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/69-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/70-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/71-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/72-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/73-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/74-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/75-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/76-red.log"
+                }
+              ]
             }
           ]
         }
@@ -426,15 +1170,61 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-5ab92-l-resumen-con-datos-válidos-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/77-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/78-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-5ab92-l-resumen-con-datos-válidos-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/79-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-5ab92-l-resumen-con-datos-válidos-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/80-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/81-red.log"
+                }
+              ]
             }
           ]
         },
@@ -448,39 +1238,177 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/82-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/83-red.log"
+                }
+              ]
             },
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/84-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/85-red.log"
+                }
+              ]
             },
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/86-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/87-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/88-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/89-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/90-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/91-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/92-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/93-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/94-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/95-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/96-red.log"
+                }
+              ]
             }
           ]
         },
@@ -494,15 +1422,61 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-b7015-r-subtotal-impuesto-y-total-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/97-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/98-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-b7015-r-subtotal-impuesto-y-total-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/99-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-b7015-r-subtotal-impuesto-y-total-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/100-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/101-red.log"
+                }
+              ]
             }
           ]
         },
@@ -516,15 +1490,76 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-9eb77-a-orden-Finalizar-la-compra-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/102-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/103-red.log"
+                },
+                {
+                  "name": "bd.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/104-bd.json"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-9eb77-a-orden-Finalizar-la-compra-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/105-red.log"
+                },
+                {
+                  "name": "bd.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/106-bd.json"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-9eb77-a-orden-Finalizar-la-compra-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/107-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/108-red.log"
+                },
+                {
+                  "name": "bd.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/109-bd.json"
+                }
+              ]
             }
           ]
         },
@@ -538,15 +1573,61 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-605c2-resumen-conserva-el-carrito-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/110-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/111-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-605c2-resumen-conserva-el-carrito-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/112-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-605c2-resumen-conserva-el-carrito-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/113-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/114-red.log"
+                }
+              ]
             }
           ]
         },
@@ -560,7 +1641,29 @@
           "runs": [
             {
               "project": "a11y",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "axe-results",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/115-axe-results"
+                },
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-0a360-checkout-cumple-WCAG-2-1-AA-a11y/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/116-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/117-red.log"
+                }
+              ]
             }
           ]
         }
@@ -622,51 +1725,235 @@
           "runs": [
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/118-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/119-red.log"
+                }
+              ]
             },
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/120-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/121-red.log"
+                }
+              ]
             },
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/122-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/123-red.log"
+                }
+              ]
             },
             {
               "project": "ui-chromium",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/124-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/125-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/126-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/127-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/128-red.log"
+                }
+              ]
             },
             {
               "project": "ui-firefox",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/129-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/130-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/131-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/132-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/133-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/134-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/135-red.log"
+                }
+              ]
             },
             {
               "project": "ui-webkit",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/136-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/137-red.log"
+                }
+              ]
             }
           ]
         },
@@ -689,7 +1976,24 @@
           "runs": [
             {
               "project": "visual",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-70174-mantiene-su-diseño-aprobado-visual/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/138-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/139-red.log"
+                }
+              ]
             }
           ]
         }
@@ -755,7 +2059,14 @@
           "runs": [
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/140-api.json"
+                }
+              ]
             }
           ]
         },
@@ -769,16 +2080,62 @@
           "runs": [
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/141-api.json"
+                }
+              ]
             },
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/142-api.json"
+                }
+              ]
             }
           ]
         },
         {
           "id": "features/SCRUM-10-api-catalogo.feature:26",
+          "name": "Paginación en los valores límite: <pagina>",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/143-api.json"
+                }
+              ]
+            },
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/144-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:37",
           "name": "Buscar productos por texto: <termino>",
           "acs": [
             "AC3"
@@ -787,16 +2144,30 @@
           "runs": [
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/145-api.json"
+                }
+              ]
             },
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/146-api.json"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-10-api-catalogo.feature:37",
+          "id": "features/SCRUM-10-api-catalogo.feature:48",
           "name": "Pedir un producto inexistente",
           "acs": [
             "AC4"
@@ -805,12 +2176,19 @@
           "runs": [
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/147-api.json"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-10-api-catalogo.feature:43",
+          "id": "features/SCRUM-10-api-catalogo.feature:54",
           "name": "Obtener un token con credenciales válidas",
           "acs": [
             "AC5"
@@ -819,12 +2197,19 @@
           "runs": [
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/148-api.json"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-10-api-catalogo.feature:49",
+          "id": "features/SCRUM-10-api-catalogo.feature:60",
           "name": "Rechazar credenciales inválidas en la API",
           "acs": [
             "AC5"
@@ -833,13 +2218,622 @@
           "runs": [
             {
               "project": "api",
-              "status": "passed"
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/149-api.json"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "features/SCRUM-10-api-catalogo.feature:54",
+          "id": "features/SCRUM-10-api-catalogo.feature:65",
           "name": "Mantener el p95 bajo carga",
+          "acs": [
+            "AC6"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "k6",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-11",
+      "summary": "Detalle de producto",
+      "status": "passed",
+      "riskMitigatedPct": 100,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Al abrir un producto del catálogo se ven su nombre, su precio con dos decimales y su descripción.",
+          "risk": "low",
+          "score": 6,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "Desde el detalle se puede agregar el producto al carrito y el contador del carrito se actualiza.",
+          "risk": "medium",
+          "score": 8,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "\"Volver a productos\" regresa al catálogo y conserva el carrito.",
+          "risk": "low",
+          "score": 6,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "Si el producto no existe se muestra un mensaje de producto no encontrado.",
+          "risk": "low",
+          "score": 6,
+          "status": "passed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-11-detalle-de-producto.feature:13",
+          "name": "Ver nombre, precio y descripción del producto",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--6be8d--y-descripción-del-producto-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/150-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/151-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--6be8d--y-descripción-del-producto-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/152-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--6be8d--y-descripción-del-producto-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/153-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/154-red.log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-11-detalle-de-producto.feature:18",
+          "name": "Volver al catálogo conserva el carrito",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--f5c97-atálogo-conserva-el-carrito-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/155-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/156-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--f5c97-atálogo-conserva-el-carrito-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/157-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--f5c97-atálogo-conserva-el-carrito-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/158-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/159-red.log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-11-detalle-de-producto.feature:26",
+          "name": "Abrir un producto que no existe",
+          "acs": [
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--04169-r-un-producto-que-no-existe-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/160-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/161-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--04169-r-un-producto-que-no-existe-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/162-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--04169-r-un-producto-que-no-existe-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/163-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/164-red.log"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/compartidos/agregar-al-carrito.feature:8",
+          "name": "Agregar un producto al carrito desde el <origen>",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/165-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/166-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-chromium/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/167-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/168-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/169-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/170-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/171-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/172-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-webkit/test-finished-1.png"
+                },
+                {
+                  "name": "consola.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/173-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/174-red.log"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-40",
+      "summary": "[Técnica] API de carritos de compra",
+      "status": "passed",
+      "riskMitigatedPct": 100,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "GET /carts devuelve 200 con `carts`, `total`, `skip` y `limit`, y cada carrito cumple el esquema (id, userId, products, total, discountedTotal, totalProducts, totalQuantity).",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "En GET /carts/{id}, el total del carrito es la suma de los totales de sus productos, cada total de producto es precio x cantidad y totalProducts y totalQuantity coinciden con la lista (tolerancia de 0,01 por redondeo).",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "GET /carts/{id} con un id inexistente devuelve 404 y con un id no numérico devuelve un error 4xx; en ambos casos con un mensaje de error.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "GET /carts/user/{userId} devuelve solo carritos de ese usuario; un usuario sin carritos devuelve una lista vacía.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC5",
+          "text": "POST /carts/add con un userId y productos válidos devuelve 201 con el carrito creado y sus totales calculados; sin userId devuelve 400.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC6",
+          "text": "Con 20 usuarios virtuales durante 1 minuto, el p95 de GET /carts/{id} es menor a 800 ms y la tasa de error menor a 1 %.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:9",
+          "name": "Listar carritos con el contrato acordado",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/175-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:15",
+          "name": "Los totales de un carrito existente son consistentes",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/176-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:21",
+          "name": "Pedir un carrito que no existe",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/177-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:27",
+          "name": "Pedir un carrito con un id no numérico",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/178-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:33",
+          "name": "Listar los carritos de un usuario que tiene carritos",
+          "acs": [
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/179-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:40",
+          "name": "Un usuario sin carritos recibe una lista vacía",
+          "acs": [
+            "AC4"
+          ],
+          "status": "skipped",
+          "runs": [
+            {
+              "project": "api",
+              "status": "skipped",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/180-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:47",
+          "name": "Crear un carrito con productos válidos",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/181-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:55",
+          "name": "Rechazar un carrito sin usuario",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/182-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-40-api-carritos.feature:62",
+          "name": "Mantener el p95 del detalle de carrito bajo carga",
           "acs": [
             "AC6"
           ],

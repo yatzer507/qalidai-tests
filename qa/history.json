@@ -1,5 +1,92 @@
 [
   {
+    "id": "49066879586",
+    "date": "2026-12-13T04:33:33.339Z",
+    "event": "push",
+    "environment": "qa",
+    "projects": "all",
+    "grep": "",
+    "sha": "fad1dc2",
+    "url": "https://github.com/yatzer507/qalidai-tests/actions/runs/49066879586",
+    "totals": {
+      "passed": 113,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 1
+    },
+    "coverage": {
+      "stories": 7,
+      "errors": 0,
+      "warnings": 2,
+      "acTotal": 39,
+      "acCovered": 39,
+      "acAutomated": 38,
+      "coveragePct": 100,
+      "automationPct": 97.4,
+      "riskCoveredPct": 100,
+      "riskAutomatedPct": 99.2,
+      "happy": 30,
+      "unhappy": 14,
+      "boundary": 9,
+      "techniques": {
+        "equivalence": 16,
+        "boundary": 9,
+        "decision-table": 2,
+        "state-transition": 5,
+        "use-case": 3,
+        "error-guessing": 2,
+        "checklist": 6,
+        "exploratory": 1
+      },
+      "automatedScenarios": 43,
+      "manualScenarios": 1,
+      "automatedCases": 54
+    },
+    "jira": {
+      "cases": 44,
+      "manual": 1,
+      "manualPending": 1,
+      "bugs": 0
+    },
+    "stories": [
+      {
+        "key": "SCRUM-6",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-7",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-8",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-9",
+        "status": "passed",
+        "riskMitigatedPct": 80
+      },
+      {
+        "key": "SCRUM-10",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-11",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-40",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      }
+    ]
+  },
+  {
     "id": "49058972839",
     "date": "2026-12-13T02:59:53.017Z",
     "event": "push",

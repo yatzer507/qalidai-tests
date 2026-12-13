@@ -1,0 +1,1273 @@
+{
+  "generatedAt": "2026-12-13T04:33:31.781Z",
+  "stories": [
+    {
+      "story": "SCRUM-6",
+      "summary": "Inicio de sesión de clientes",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-6",
+      "cases": [
+        {
+          "key": "SCRUM-12",
+          "name": "Iniciar sesión con credenciales válidas",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-13",
+          "name": "Rechazar una contraseña incorrecta",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-41",
+          "name": "El usuario distingue mayúsculas y minúsculas",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-14",
+          "name": "Impedir el acceso a un usuario bloqueado",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-15",
+          "name": "Indicar el campo obligatorio vacío: <caso>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-16",
+          "name": "Cerrar sesión y no volver al catálogo con el botón atrás",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-consola.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-17",
+          "name": "La página de inicio de sesión cumple WCAG 2.1 AA",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC6"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "a11y"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "a11y-screenshot.png",
+            "a11y-axe-results",
+            "a11y-consola.log",
+            "a11y-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-18",
+          "name": "La página de inicio de sesión mantiene su diseño aprobado",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC7"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "visual"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "visual-screenshot.png",
+            "visual-consola.log",
+            "visual-red.log"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-7",
+      "summary": "Carrito de compras",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-7",
+      "cases": [
+        {
+          "key": "SCRUM-42",
+          "name": "Agregar todos los productos del catálogo",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-20",
+          "name": "Quitar un producto del carrito",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-21",
+          "name": "Ver nombre, cantidad y precio de cada producto",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-22",
+          "name": "El carrito se mantiene al navegar",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-23",
+          "name": "Sin productos no se muestra contador",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-43",
+          "name": "Agregar un producto al carrito desde el <origen>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [
+            "SCRUM-11"
+          ],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-8",
+      "summary": "Checkout y confirmación de la orden",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-8",
+      "cases": [
+        {
+          "key": "SCRUM-24",
+          "name": "Pasar al resumen con datos válidos",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-25",
+          "name": "Exigir los datos obligatorios: <caso>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-26",
+          "name": "Calcular subtotal, impuesto y total",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-27",
+          "name": "Finalizar la compra",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-bd.json",
+            "ui-firefox-red.log",
+            "ui-firefox-bd.json",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-bd.json"
+          ]
+        },
+        {
+          "key": "SCRUM-28",
+          "name": "Cancelar en el resumen conserva el carrito",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "high",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-29",
+          "name": "El formulario de checkout cumple WCAG 2.1 AA",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC6"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "a11y"
+          ],
+          "risk": "high",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "a11y-screenshot.png",
+            "a11y-axe-results",
+            "a11y-consola.log",
+            "a11y-red.log"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-9",
+      "summary": "Ordenar el catálogo de productos",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-9",
+      "cases": [
+        {
+          "key": "SCRUM-30",
+          "name": "Ordenar por <criterio> <sentido>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4"
+          ],
+          "techniques": [
+            "decision-table"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-31",
+          "name": "Revisar la experiencia de ordenamiento en móviles",
+          "execution": "manual",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "exploratory"
+          ],
+          "types": [
+            "mobile"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "manual",
+          "manualState": "Por hacer",
+          "evidences": []
+        },
+        {
+          "key": "SCRUM-32",
+          "name": "El catálogo ordenado por precio mantiene su diseño aprobado",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "visual"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "visual-screenshot.png",
+            "visual-consola.log",
+            "visual-red.log"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-10",
+      "summary": "[Técnica] API de catálogo de productos",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-10",
+      "cases": [
+        {
+          "key": "SCRUM-33",
+          "name": "Listar productos con el contrato acordado",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-34",
+          "name": "Respetar la paginación: página <pagina>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json",
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-44",
+          "name": "Paginación en los valores límite: <pagina>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json",
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-35",
+          "name": "Buscar productos por texto: <termino>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json",
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-36",
+          "name": "Pedir un producto inexistente",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-37",
+          "name": "Obtener un token con credenciales válidas",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-38",
+          "name": "Rechazar credenciales inválidas en la API",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-39",
+          "name": "Mantener el p95 bajo carga",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC6"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "api",
+            "perf"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": []
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-11",
+      "summary": "Detalle de producto",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-11",
+      "cases": [
+        {
+          "key": "SCRUM-45",
+          "name": "Ver nombre, precio y descripción del producto",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-46",
+          "name": "Volver al catálogo conserva el carrito",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-47",
+          "name": "Abrir un producto que no existe",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-48",
+          "name": "Agregar un producto al carrito desde el <origen>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "ui"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [
+            "SCRUM-7"
+          ],
+          "status": "passed",
+          "evidences": [
+            "ui-chromium-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-40",
+      "summary": "[Técnica] API de carritos de compra",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-40",
+      "cases": [
+        {
+          "key": "SCRUM-49",
+          "name": "Listar carritos con el contrato acordado",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-50",
+          "name": "Los totales de un carrito existente son consistentes",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "decision-table"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-51",
+          "name": "Pedir un carrito que no existe",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-52",
+          "name": "Pedir un carrito con un id no numérico",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-53",
+          "name": "Listar los carritos de un usuario que tiene carritos",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-54",
+          "name": "Un usuario sin carritos recibe una lista vacía",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "skipped",
+          "evidences": []
+        },
+        {
+          "key": "SCRUM-55",
+          "name": "Crear un carrito con productos válidos",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-56",
+          "name": "Rechazar un carrito sin usuario",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "api"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "api-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-57",
+          "name": "Mantener el p95 del detalle de carrito bajo carga",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC6"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "api",
+            "perf"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": []
+        }
+      ]
+    }
+  ]
+}
