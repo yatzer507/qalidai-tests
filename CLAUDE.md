@@ -22,6 +22,11 @@ El comando `/jira-a-pruebas <CLAVES> [tipos]` orquesta todo el flujo (ver `.clau
 - Manual solo si es exploratorio o de usabilidad (`@exploratory`/`@usability`). Todo criterio de riesgo alto necesita al menos un escenario automatizado.
 - Todo automatizado va en `@regression`. Los happy path del camino crítico van además en `@smoke`.
 - Un solo `Cuando` por escenario; la preparación va en `Dado que ...`. Pasos en lenguaje de negocio: sin selectores, clics, xpaths ni URLs.
+- Técnica de diseño ISTQB obligatoria en cada escenario (al menos una): `@equivalence` (partición de equivalencia), `@boundary` (valores límite),
+  `@decision-table`, `@state-transition`, `@use-case`, `@error-guessing`, `@checklist`, `@exploratory`. Cada historia funcional
+  debe tener positivos (`@happy`), negativos (`@unhappy`) y de borde (`@boundary`); coverage avisa si faltan.
+- Funcionalidad repetida en varias HU: un solo feature en `features/compartidos/` con los tags de todas las historias en la Característica
+  y criterios calificados en los Ejemplos o escenarios (`@SCRUM-7.AC1`, `@SCRUM-11.AC2`). El riesgo declarado es el mayor entre esas historias.
 - Reutiliza pasos existentes (`npx bddgen` lista los que faltan). Usa `Antecedentes` para la preparación común y `Esquema del escenario` para variantes.
 - Cubre los caminos de error (`@unhappy`) de cada criterio que los tenga: campos vacíos, credenciales inválidas, 4xx, límites.
 
@@ -38,6 +43,10 @@ El comando `/jira-a-pruebas <CLAVES> [tipos]` orquesta todo el flujo (ver `.clau
 - Aserciones web-first (`await expect(locator).toHaveText(...)`). Prohibido `waitForTimeout`, `force: true`, `networkidle`, `page.pause()`.
 - Respuestas de API validadas con zod (`src/api/schemas`).
 - k6 (`perf/<CLAVE>-<tema>.k6.js`): cabecera `@story`/`@ac`, `thresholds`, `handleSummary`, datos y URL desde config/data. Usa las skills de k6.
+- Evidencia: captura siempre; video y trace al fallar (`EVIDENCE_LEVEL=completa` los deja siempre). El fixture `evidence` adjunta consola,
+  red, intercambios de API (con secretos enmascarados), snapshot de la BD simulada (`db`) y la copia en el S3 simulado (`EVIDENCE_S3=mock`).
+  `npm run jira:sync` sube a cada `[Caso]` la evidencia de su última ejecución y abre bugs con plantilla ISTQB.
+- Todo helper de `tools/` y `src/support` o `src/data` lleva pruebas unitarias en `unit/*.test.ts` (`npm run test:unit`).
 - Antes de terminar: `npm run check` (lint, gherkin-lint, k6-lint, typecheck, prettier y cobertura) debe pasar.
 
 ## Agentes disponibles

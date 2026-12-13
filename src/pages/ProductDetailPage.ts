@@ -6,14 +6,18 @@ export class ProductDetailPage extends BasePage {
 
   readonly name: Locator;
   readonly price: Locator;
+  readonly description: Locator;
   readonly addButton: Locator;
+  readonly removeButton: Locator;
   readonly backButton: Locator;
 
   constructor(page: Page) {
     super(page);
     this.name = this.byTestId('inventory-item-name');
     this.price = this.byTestId('inventory-item-price');
+    this.description = this.byTestId('inventory-item-desc');
     this.addButton = this.byTestId('add-to-cart');
+    this.removeButton = this.byTestId('remove');
     this.backButton = this.byTestId('back-to-products');
   }
 
@@ -25,6 +29,19 @@ export class ProductDetailPage extends BasePage {
   override async expectLoaded(): Promise<void> {
     await super.expectLoaded();
     await expect(this.backButton).toBeVisible();
+  }
+
+  /** Abre el detalle por id (para ids que no existen en el catálogo). */
+  async gotoById(id: number): Promise<void> {
+    await this.page.goto(`${this.path}?id=${String(id)}`);
+  }
+
+  async addToCart(): Promise<void> {
+    await this.addButton.click();
+  }
+
+  async backToProducts(): Promise<void> {
+    await this.backButton.click();
   }
 
   async expectProduct(productName: string): Promise<void> {

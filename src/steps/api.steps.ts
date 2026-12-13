@@ -47,9 +47,13 @@ Then('la lista cumple el contrato de productos', async ({ ctx }) => {
 
 Then('la paginación coincide con lo solicitado', async ({ ctx }) => {
   const body = ProductListSchema.parse(await response(ctx).json());
-  expect(body.limit).toBe(ctx.request?.limit);
+  const limit = ctx.request?.limit ?? 0;
+  // Valor límite: fuera de rango la API devuelve una lista vacía (nunca un tamaño negativo).
+  const expected = Math.max(0, Math.min(limit, body.total - body.skip));
   expect(body.skip).toBe(ctx.request?.skip);
-  expect(body.products).toHaveLength(Math.min(ctx.request?.limit ?? 0, body.total - body.skip));
+  expect(body.products).toHaveLength(expected);
+  // El campo limit refleja lo pedido o, en la última página, lo devuelto.
+  expect([limit, expected]).toContain(body.limit);
 });
 
 Then('todos los resultados contienen el término buscado', async ({ ctx }) => {

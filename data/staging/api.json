@@ -23,6 +23,14 @@
       "intermedia": {
         "limit": 10,
         "skip": 20
+      },
+      "un_elemento": {
+        "limit": 1,
+        "skip": 0
+      },
+      "fuera_de_rango": {
+        "limit": 10,
+        "skip": 100000
       }
     }
   }

@@ -1,0 +1,39 @@
+{
+  "key": "SCRUM-11",
+  "summary": "Detalle de producto",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Medium",
+  "technical": false,
+  "epic": "SCRUM-5",
+  "labels": ["qa-demo", "qa-ui"],
+  "testTypes": ["ui"],
+  "narrative": "Como cliente quiero ver el detalle de un producto y agregarlo al carrito desde ahí para decidir mi compra con toda la información.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Al abrir un producto del catálogo se ven su nombre, su precio con dos decimales y su descripción."
+    },
+    {
+      "id": "AC2",
+      "text": "Desde el detalle se puede agregar el producto al carrito y el contador del carrito se actualiza."
+    },
+    {
+      "id": "AC3",
+      "text": "\"Volver a productos\" regresa al catálogo y conserva el carrito."
+    },
+    {
+      "id": "AC4",
+      "text": "Si el producto no existe se muestra un mensaje de producto no encontrado."
+    }
+  ],
+  "risk": {
+    "impact": 3,
+    "probability": 2,
+    "score": 6,
+    "level": "low",
+    "source": "historia"
+  },
+  "notes": "Comparte con SCRUM-7 la funcionalidad de agregar al carrito: el escenario vive en un feature reutilizable (features/compartidos).",
+  "fetchedAt": "2026-12-13T02:56:49.000Z"
+}

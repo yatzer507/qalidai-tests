@@ -32,6 +32,10 @@ export interface ScenarioCoverage {
   risk: { impact: number; probability: number; score: number; level: RiskLevel };
   recommendedExecution: 'automated' | 'manual';
   steps: string[];
+  /** Técnicas de diseño ISTQB del escenario (equivalence, boundary, decision-table...). */
+  techniques: string[];
+  /** Otras historias que comparten este escenario (feature reutilizable). */
+  sharedWith: string[];
 }
 
 export interface AcCoverage {
@@ -67,6 +71,10 @@ export interface StoryCoverage {
     riskAutomatedPct: number;
     happy: number;
     unhappy: number;
+    /** Escenarios de análisis de valores límite (@boundary). */
+    boundary: number;
+    /** Escenarios por técnica ISTQB. */
+    techniques: Record<string, number>;
     automatedScenarios: number;
     manualScenarios: number;
     automatedCases: number;
@@ -83,6 +91,9 @@ export interface CoverageModel {
 
 const pct = (part: number, total: number): number => (total ? Math.round((part / total) * 1000) / 10 : 100);
 const has = (tags: string[], tag: string): boolean => tags.includes(tag);
+
+const techniquesOf = (tags: string[]): string[] =>
+  (rules.tags.atLeastOne.tecnica ?? []).filter((t) => tags.includes(t)).map((t) => t.slice(1));
 
 function perfScripts(): string[] {
   const dir = path.join(ROOT, 'perf');
@@ -143,140 +154,187 @@ export function buildModel(): CoverageModel {
   for (const s of scenarios) {
     const where = `${s.file}:${String(s.line)}`;
     const storyTags = s.tags.filter((t) => storyRe.test(t));
-    if (storyTags.length !== 1) {
+    if (!storyTags.length) {
       findings.push({
         level: 'error',
         where,
-        message: `"${s.name}" debe tener un único tag de historia (ej. @SCRUM-6)`,
+        message: `"${s.name}" debe tener al menos un tag de historia (ej. @SCRUM-6)`,
       });
       continue;
     }
-    const story = (storyTags[0] ?? '').slice(1);
-    const req = byKey.get(story);
-    if (!req) {
-      findings.push({
-        level: 'error',
-        story,
-        where,
-        message: `No existe requirements/${story}.json: ejecuta npm run jira:pull -- ${story}`,
-      });
-      continue;
-    }
-    for (const forbidden of rules.tags.forbiddenInMain) {
-      if (s.tags.includes(forbidden))
+    const storyKeys = storyTags.map((t) => t.slice(1));
+    const shared = storyKeys.length > 1;
+    // Feature compartido entre historias: cada criterio va calificado (@SCRUM-7.AC1) y el riesgo declarado es el mayor.
+    const maxRisk = storyKeys
+      .map((k) => byKey.get(k))
+      .filter((r) => r !== undefined)
+      .map((r) => scenarioRisk(r.risk, s.tags))
+      .reduce<RiskLevel | undefined>(
+        (acc, r) => (!acc || RISK_ORDER[r.level] > RISK_ORDER[acc] ? r.level : acc),
+        undefined,
+      );
+    let matchedStories = 0;
+    for (const story of storyKeys) {
+      const req = byKey.get(story);
+      if (!req) {
         findings.push({
           level: 'error',
           story,
           where,
-          message: `"${s.name}" tiene ${forbidden}, que no puede llegar a main`,
+          message: `No existe requirements/${story}.json: ejecuta npm run jira:pull -- ${story}`,
         });
-    }
+        continue;
+      }
+      for (const forbidden of rules.tags.forbiddenInMain) {
+        if (s.tags.includes(forbidden))
+          findings.push({
+            level: 'error',
+            story,
+            where,
+            message: `"${s.name}" tiene ${forbidden}, que no puede llegar a main`,
+          });
+      }
 
-    // Cada variante (bloque de Ejemplos) puede declarar sus propios @AC
-    const variantTags = variants(s);
-    const acs = [
-      ...new Set(
-        variantTags
-          .flat()
-          .filter((t) => acRe.test(t))
-          .map((t) => t.slice(1)),
-      ),
-    ];
-    const tags = [...new Set(variantTags.flat())];
-    for (const vt of variantTags) {
-      if (!vt.some((t) => acRe.test(t))) {
+      // Cada variante (bloque de Ejemplos) puede declarar sus propios @AC
+      const variantTags = variants(s);
+      const acOf = (t: string): string | undefined => {
+        const m = acRe.exec(t);
+        if (!m) return undefined;
+        const [, owner, ac] = m;
+        if (owner) return owner === story ? ac : undefined;
+        return shared ? undefined : ac;
+      };
+      const acs = [
+        ...new Set(
+          variantTags
+            .flat()
+            .map(acOf)
+            .filter((a): a is string => a !== undefined),
+        ),
+      ];
+      const tags = [...new Set(variantTags.flat())];
+      if (shared) {
+        if (tags.some((t) => /^@AC\d+$/.test(t))) {
+          findings.push({
+            level: 'error',
+            story,
+            where,
+            message: `"${s.name}" está en un feature compartido: califica los criterios con la historia (@${story}.AC1)`,
+          });
+        }
+        if (!acs.length) continue;
+      } else {
+        for (const vt of variantTags) {
+          if (!vt.some((t) => acOf(t))) {
+            findings.push({
+              level: 'error',
+              story,
+              where,
+              message: `"${s.name}" no indica qué criterio cubre (@AC1, @AC2...)`,
+            });
+          }
+        }
+      }
+      matchedStories += 1;
+      checkTags(s, tags, where, findings, story);
+      for (const ac of acs) {
+        if (!req.acceptanceCriteria.some((a) => a.id === ac)) {
+          findings.push({
+            level: 'error',
+            story,
+            where,
+            message: `"${s.name}" apunta a ${ac}, que no existe en ${story}`,
+          });
+        }
+      }
+
+      const risk = scenarioRisk(req.risk, tags);
+      const declared = tags.find((t) => t.startsWith('@risk-'))?.slice('@risk-'.length);
+      const expectedRisk = shared ? (maxRisk ?? risk.level) : risk.level;
+      if (declared && declared !== expectedRisk) {
         findings.push({
           level: 'error',
           story,
           where,
-          message: `"${s.name}" no indica qué criterio cubre (@AC1, @AC2...)`,
+          message: `"${s.name}" está marcado @risk-${declared} pero el modelo calcula @risk-${expectedRisk}${shared ? ' (el mayor de sus historias)' : ''} (impacto ${String(risk.impact)} x probabilidad ${String(risk.probability)} = ${String(risk.score)})`,
         });
       }
-    }
-    checkTags(s, tags, where, findings, story);
-    for (const ac of acs) {
-      if (!req.acceptanceCriteria.some((a) => a.id === ac)) {
+
+      const manualOnly = rules.automation.manualOnlyTags.some((t) => has(tags, t));
+      const recommendedExecution: 'automated' | 'manual' = manualOnly ? 'manual' : 'automated';
+      const execution = has(tags, '@automated') ? 'automated' : has(tags, '@manual') ? 'manual' : '?';
+      if (
+        execution === 'manual' &&
+        !manualOnly &&
+        RISK_ORDER[risk.level] >= RISK_ORDER[rules.automation.warnManualFrom]
+      ) {
+        findings.push({
+          level: 'warning',
+          story,
+          where,
+          message: `"${s.name}" es riesgo ${risk.level} y queda manual sin @exploratory/@usability: conviene automatizarlo`,
+        });
+      }
+      if (execution === 'automated' && manualOnly) {
         findings.push({
           level: 'error',
           story,
           where,
-          message: `"${s.name}" apunta a ${ac}, que no existe en ${story}`,
+          message: `"${s.name}" es exploratorio/usabilidad: debe ser @manual`,
         });
       }
-    }
+      if (execution === 'automated' && !has(tags, '@regression')) {
+        findings.push({
+          level: 'error',
+          story,
+          where,
+          message: `"${s.name}" es automatizado y debe estar en @regression`,
+        });
+      }
+      if (
+        has(tags, '@perf') &&
+        execution === 'automated' &&
+        !scripts.some((f) => f.startsWith(`${story}-`))
+      ) {
+        findings.push({
+          level: 'error',
+          story,
+          where,
+          message: `"${s.name}" es @perf pero no hay script k6 perf/${story}-*.js`,
+        });
+      }
 
-    const risk = scenarioRisk(req.risk, tags);
-    const declared = tags.find((t) => t.startsWith('@risk-'))?.slice('@risk-'.length);
-    if (declared && declared !== risk.level) {
+      const types = rules.tags.atLeastOne.tipo?.filter((t) => has(tags, t)).map((t) => t.slice(1)) ?? [];
+      const list = scenariosByStory.get(story) ?? [];
+      list.push({
+        id: `${s.file}:${String(s.line)}`,
+        story,
+        name: s.name,
+        file: s.file,
+        line: s.line,
+        acs,
+        tags,
+        path: has(tags, '@happy') ? 'happy' : has(tags, '@unhappy') ? 'unhappy' : '?',
+        execution,
+        critical: has(tags, '@critical-path'),
+        suites: ['smoke', 'regression'].filter((x) => has(tags, `@${x}`)),
+        types,
+        cases: s.examples.length ? s.examples.reduce((n, e) => n + e.rows, 0) : 1,
+        risk,
+        recommendedExecution,
+        steps: s.steps,
+        techniques: techniquesOf(tags),
+        sharedWith: storyKeys.filter((k) => k !== story),
+      });
+      scenariosByStory.set(story, list);
+    }
+    if (shared && !matchedStories) {
       findings.push({
         level: 'error',
-        story,
         where,
-        message: `"${s.name}" está marcado @risk-${declared} pero el modelo calcula @risk-${risk.level} (impacto ${String(risk.impact)} x probabilidad ${String(risk.probability)} = ${String(risk.score)})`,
+        message: `"${s.name}" no cubre ningún criterio de sus historias (${storyKeys.join(', ')})`,
       });
     }
-
-    const manualOnly = rules.automation.manualOnlyTags.some((t) => has(tags, t));
-    const recommendedExecution: 'automated' | 'manual' = manualOnly ? 'manual' : 'automated';
-    const execution = has(tags, '@automated') ? 'automated' : has(tags, '@manual') ? 'manual' : '?';
-    if (
-      execution === 'manual' &&
-      !manualOnly &&
-      RISK_ORDER[risk.level] >= RISK_ORDER[rules.automation.warnManualFrom]
-    ) {
-      findings.push({
-        level: 'warning',
-        story,
-        where,
-        message: `"${s.name}" es riesgo ${risk.level} y queda manual sin @exploratory/@usability: conviene automatizarlo`,
-      });
-    }
-    if (execution === 'automated' && manualOnly) {
-      findings.push({
-        level: 'error',
-        story,
-        where,
-        message: `"${s.name}" es exploratorio/usabilidad: debe ser @manual`,
-      });
-    }
-    if (execution === 'automated' && !has(tags, '@regression')) {
-      findings.push({
-        level: 'error',
-        story,
-        where,
-        message: `"${s.name}" es automatizado y debe estar en @regression`,
-      });
-    }
-    if (has(tags, '@perf') && execution === 'automated' && !scripts.some((f) => f.startsWith(`${story}-`))) {
-      findings.push({
-        level: 'error',
-        story,
-        where,
-        message: `"${s.name}" es @perf pero no hay script k6 perf/${story}-*.js`,
-      });
-    }
-
-    const types = rules.tags.atLeastOne.tipo?.filter((t) => has(tags, t)).map((t) => t.slice(1)) ?? [];
-    const list = scenariosByStory.get(story) ?? [];
-    list.push({
-      id: `${s.file}:${String(s.line)}`,
-      story,
-      name: s.name,
-      file: s.file,
-      line: s.line,
-      acs,
-      tags,
-      path: has(tags, '@happy') ? 'happy' : has(tags, '@unhappy') ? 'unhappy' : '?',
-      execution,
-      critical: has(tags, '@critical-path'),
-      suites: ['smoke', 'regression'].filter((x) => has(tags, `@${x}`)),
-      types,
-      cases: s.examples.length ? s.examples.reduce((n, e) => n + e.rows, 0) : 1,
-      risk,
-      recommendedExecution,
-      steps: s.steps,
-    });
-    scenariosByStory.set(story, list);
   }
 
   const stories: StoryCoverage[] = requirements.map((req) => {
@@ -341,6 +399,14 @@ export function buildModel(): CoverageModel {
         message: `${req.key} no tiene escenarios @unhappy (caminos de error)`,
       });
     }
+    const functional = list.filter((s) => s.types.some((t) => ['ui', 'api', 'mobile'].includes(t)));
+    if (functional.length && !functional.some((s) => s.techniques.includes('boundary'))) {
+      findings.push({
+        level: 'warning',
+        story: req.key,
+        message: `${req.key} no tiene escenarios @boundary (análisis de valores límite)`,
+      });
+    }
     if (list.some((s) => s.critical) && !list.some((s) => s.suites.includes('smoke'))) {
       findings.push({
         level: 'error',
@@ -381,6 +447,13 @@ export function buildModel(): CoverageModel {
         riskAutomatedPct: pct(automatedScore, totalScore),
         happy: list.filter((s) => s.path === 'happy').length,
         unhappy: list.filter((s) => s.path === 'unhappy').length,
+        boundary: list.filter((s) => s.techniques.includes('boundary')).length,
+        techniques: Object.fromEntries(
+          (rules.tags.atLeastOne.tecnica ?? []).map((t) => [
+            t.slice(1),
+            list.filter((s) => s.techniques.includes(t.slice(1))).length,
+          ]),
+        ),
         automatedScenarios: list.filter((s) => s.execution === 'automated').length,
         manualScenarios: list.filter((s) => s.execution === 'manual').length,
         automatedCases: list.filter((s) => s.execution === 'automated').reduce((n, s) => n + s.cases, 0),
@@ -425,6 +498,13 @@ export function buildModel(): CoverageModel {
       ),
       happy: sum((m) => m.happy),
       unhappy: sum((m) => m.unhappy),
+      boundary: sum((m) => m.boundary),
+      techniques: Object.fromEntries(
+        (rules.tags.atLeastOne.tecnica ?? []).map((t) => [
+          t.slice(1),
+          stories.reduce((n, st) => n + (st.metrics.techniques[t.slice(1)] ?? 0), 0),
+        ]),
+      ),
       automatedScenarios: sum((m) => m.automatedScenarios),
       manualScenarios: sum((m) => m.manualScenarios),
       automatedCases: sum((m) => m.automatedCases),

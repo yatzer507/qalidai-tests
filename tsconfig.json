@@ -18,6 +18,14 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "tools", "tests", "playwright.config.ts", "eslint.config.js", "commitlint.config.js"],
+  "include": [
+    "src",
+    "tools",
+    "tests",
+    "unit",
+    "playwright.config.ts",
+    "eslint.config.js",
+    "commitlint.config.js"
+  ],
   "exclude": ["node_modules", ".features-gen", "reports", "test-results", "perf"]
 }

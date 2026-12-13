@@ -83,6 +83,12 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
+    // node:test: describe/test devuelven promesas que gestiona el propio runner.
+    files: ['unit/**/*.ts'],
+    languageOptions: { globals: { ...globals.node } },
+    rules: { '@typescript-eslint/no-floating-promises': 'off' },
+  },
+  {
     files: ['perf/**/*.js'],
     languageOptions: {
       sourceType: 'module',

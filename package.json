@@ -34,9 +34,10 @@
     "lint:k6": "tsx tools/quality/lint-k6.ts",
     "lint:secrets": "secretlint \"**/*\"",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node --import tsx --test unit/*.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run typecheck && npm run format:check && npm run coverage",
+    "check": "npm run lint && npm run typecheck && npm run format:check && npm run test:unit && npm run coverage",
     "agents:init": "playwright init-agents --loop=claude && k6 x agent init claude-code"
   },
   "devDependencies": {

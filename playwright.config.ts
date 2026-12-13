@@ -21,6 +21,12 @@ const testDir = defineBddConfig({
   aiFix: { promptAttachment: true },
 });
 
+/**
+ * Evidencia por caso: siempre una captura al final (pase o falle) y los logs de consola, red, API y BD
+ * (src/steps/fixtures.ts). Video y trace solo si falla, salvo EVIDENCE_LEVEL=completa (auditorías, HU críticas).
+ */
+const fullEvidence = process.env.EVIDENCE_LEVEL === 'completa';
+
 const desktop = { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } };
 
 export default defineConfig({
@@ -53,9 +59,9 @@ export default defineConfig({
   use: {
     baseURL: env.baseUrl,
     testIdAttribute: 'data-test',
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    trace: fullEvidence ? 'on' : 'retain-on-failure',
+    screenshot: 'on',
+    video: fullEvidence ? 'on' : 'retain-on-failure',
     actionTimeout: env.timeouts.action,
     navigationTimeout: env.timeouts.navigation,
   },

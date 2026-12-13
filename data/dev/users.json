@@ -7,7 +7,20 @@
     "username": "${LOCKED_USER:-locked_out_user}",
     "password": "${SAUCE_PASSWORD:-secret_sauce}"
   },
-  "clave_incorrecta": { "username": "${STANDARD_USER:-standard_user}", "password": "clave_que_no_existe" },
-  "sin_usuario": { "username": "", "password": "${SAUCE_PASSWORD:-secret_sauce}" },
-  "sin_clave": { "username": "${STANDARD_USER:-standard_user}", "password": "" }
+  "clave_incorrecta": {
+    "username": "${STANDARD_USER:-standard_user}",
+    "password": "clave_que_no_existe"
+  },
+  "sin_usuario": {
+    "username": "",
+    "password": "${SAUCE_PASSWORD:-secret_sauce}"
+  },
+  "sin_clave": {
+    "username": "${STANDARD_USER:-standard_user}",
+    "password": ""
+  },
+  "mayusculas": {
+    "username": "STANDARD_USER",
+    "password": "${SAUCE_PASSWORD:-secret_sauce}"
+  }
 }

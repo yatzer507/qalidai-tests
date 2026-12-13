@@ -67,6 +67,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run test:unit
       - run: npm run format:check
       - run: npm run lint:secrets
       - name: Trazabilidad Jira -> Gherkin y matriz de riesgo

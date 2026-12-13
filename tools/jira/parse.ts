@@ -47,7 +47,12 @@ export function toRequirement(issue: IssueInput): Requirement {
   const bullets = (lines: string[]) =>
     lines.map((l) => /^\s*(?:[-*]|\d+\.)\s+(.+)$/.exec(l)?.[1]?.trim()).filter((l): l is string => !!l);
 
-  const acLines = bullets(findSection(map, 'criterios de aceptacion', 'acceptance criteria'));
+  // Criterios como lista (- AC1: ...) o como líneas sueltas que empiezan por AC1:, AC2:... (párrafos en Jira).
+  const acSection = findSection(map, 'criterios de aceptacion', 'acceptance criteria');
+  const listed = bullets(acSection);
+  const acLines = listed.length
+    ? listed
+    : acSection.map((l) => l.trim()).filter((l) => /^AC\s*\d+\s*[:.)-]/i.test(l));
   const acceptanceCriteria = acLines.map((line, i) => {
     const numbered = /^(AC\s*\d+)\s*[:.)-]\s*(.+)$/i.exec(line);
     return numbered?.[1] && numbered[2]
