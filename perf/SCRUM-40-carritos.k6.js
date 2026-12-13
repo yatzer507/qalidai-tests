@@ -10,6 +10,7 @@
  */
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
+import { SharedArray } from 'k6/data';
 import { expect } from 'https://jslib.k6.io/k6-testing/0.6.1/index.js';
 
 const ENV = (__ENV.TEST_ENV || 'qa').toLowerCase();
@@ -21,7 +22,8 @@ if (!profile) throw new Error(`PERF_PROFILE desconocido. Opciones: ${Object.keys
 const BASE_URL = __ENV.API_BASE_URL || environment.apiBaseUrl;
 const STORY = 'SCRUM-40';
 const AC = 'AC6';
-const IDS = perf.carritoIds;
+// Datos de prueba en SharedArray: una sola copia en memoria para todos los VUs (buena práctica de k6)
+const IDS = new SharedArray('carritoIds', () => perf.carritoIds);
 
 export const options = {
   scenarios: {

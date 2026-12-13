@@ -32,6 +32,8 @@ export default tseslint.config(
       'allure-results',
       'playwright-report',
       'snapshots',
+      // Skills oficiales de k6 (k6 x agent init): plantillas de terceros, se regeneran con el workflow Actualizar agentes
+      '.claude/skills',
     ],
   },
   js.configs.recommended,
