@@ -1,0 +1,254 @@
+# Pipeline de qalidai-tests: calidad + cobertura, pruebas por tipo, k6, trazabilidad y publicación.
+# Se puede lanzar contra cualquier ambiente (TEST_ENV) o URL (base_url / api_base_url) desde Actions o el dashboard.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 10 * * 1-5' # regresión diaria, 5:00 hora de Panamá
+  workflow_dispatch:
+    inputs:
+      test_env:
+        description: Ambiente (config/environments/<ambiente>.json)
+        default: qa
+        type: choice
+        options: [qa, dev, staging]
+      projects:
+        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, perf) o "all"
+        default: all
+      grep:
+        description: Filtro por tags o título (ej. @SCRUM-8, @smoke, @risk-high)
+        required: false
+      base_url:
+        description: URL de la app (vacío = la del ambiente)
+        required: false
+      api_base_url:
+        description: URL de la API (vacío = la del ambiente)
+        required: false
+      perf_profile:
+        description: Perfil de k6 (data/<ambiente>/perf.json)
+        default: ci
+        type: choice
+        options: [ci, completo]
+      publish_jira:
+        description: Publicar cobertura y resultados en Jira
+        default: true
+        type: boolean
+
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch'
+      && format('QA · {0} · {1} · {2}', inputs.test_env, inputs.projects, inputs.grep || 'todo')
+      || '' }}
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TEST_ENV: ${{ inputs.test_env || 'qa' }}
+  BASE_URL: ${{ inputs.base_url }}
+  API_BASE_URL: ${{ inputs.api_base_url }}
+  # Secretos opcionales que los datos referencian con ${VARIABLE}
+  SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+  API_USER: ${{ secrets.API_USER }}
+  API_PASSWORD: ${{ secrets.API_PASSWORD }}
+
+jobs:
+  quality:
+    name: Calidad y cobertura
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      perf: ${{ steps.matrix.outputs.perf }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run lint:secrets
+      - name: Trazabilidad Jira -> Gherkin y matriz de riesgo
+        run: npm run coverage
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage
+          path: reports/coverage/
+      - name: Proyectos a ejecutar
+        id: matrix
+        env:
+          PROJECTS: ${{ inputs.projects || 'all' }}
+        run: |
+          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api"]'
+          if [ "$PROJECTS" = "all" ]; then sel="$all"; perf=true
+          else
+            sel=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim()).filter(p=>p&&p!=="perf");console.log(JSON.stringify(a))' "$PROJECTS")
+            case ",$PROJECTS," in *,perf,*) perf=true;; *) perf=false;; esac
+          fi
+          echo "matrix=$sel" >> "$GITHUB_OUTPUT"
+          echo "perf=$perf" >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: ${{ matrix.project }}
+    needs: quality
+    if: ${{ needs.quality.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.quality.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+      - uses: ./.github/actions/setup
+      - name: Navegador
+        if: ${{ matrix.project != 'api' }}
+        run: |
+          case "${{ matrix.project }}" in
+            ui-firefox) b=firefox;; ui-webkit) b=webkit;; *) b=chromium;;
+          esac
+          npx playwright install --with-deps $b
+      - name: Ejecutar
+        env:
+          GREP: ${{ inputs.grep }}
+        run: |
+          args=(--project=${{ matrix.project }})
+          [ -n "$GREP" ] && args+=(--grep "$GREP")
+          # Visual: crea las líneas base que falten (solo Linux) y compara las existentes
+          [ "${{ matrix.project }}" = "visual" ] && args+=(--update-snapshots=missing)
+          # Sin pruebas para el filtro (ej. @SCRUM-10 en ui-firefox) no es un error
+          npx playwright test "${args[@]}" --pass-with-no-tests
+      - name: Guardar líneas base visuales nuevas en el PR
+        if: >-
+          ${{ success() && matrix.project == 'visual' && github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ -n "$(git status --porcelain snapshots)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add snapshots && git commit -m "test(visual): líneas base generadas en CI" && git push
+          fi
+      - name: Ordenar resultados
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p out/json/${{ matrix.project }}
+          [ -f reports/json/results.json ] && mv reports/json/results.json out/json/${{ matrix.project }}/ || true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: results-${{ matrix.project }}
+          path: |
+            out/json/
+            allure-results/
+            reports/html/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  perf:
+    name: k6 (rendimiento)
+    needs: quality
+    if: ${{ needs.quality.outputs.perf == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.4.0'
+      - name: Ejecutar scripts de perf/
+        env:
+          PERF_PROFILE: ${{ inputs.perf_profile || 'ci' }}
+          GREP: ${{ inputs.grep }}
+        run: |
+          mkdir -p reports/k6
+          status=0
+          for script in perf/*.k6.js; do
+            story=$(basename "$script" | grep -oE '^[A-Z][A-Z0-9]+-[0-9]+')
+            if [ -n "$GREP" ] && ! echo "@$story @perf @k6" | grep -qE -- "$GREP"; then continue; fi
+            k6 run -e TEST_ENV="$TEST_ENV" -e PERF_PROFILE="$PERF_PROFILE" -e API_BASE_URL="$API_BASE_URL" "$script" || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: results-perf
+          path: reports/k6/
+          if-no-files-found: ignore
+
+  report:
+    name: Trazabilidad, Jira y dashboard
+    needs: [quality, tests, perf]
+    if: ${{ !cancelled() && needs.quality.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: downloaded
+      - name: Reunir resultados
+        run: |
+          mkdir -p reports/json reports/k6 allure-results
+          for d in downloaded/results-*; do
+            [ -d "$d/out/json" ] && cp -r "$d/out/json/." reports/json/ || true
+            [ -d "$d/allure-results" ] && cp -r "$d/allure-results/." allure-results/ || true
+          done
+          [ -d downloaded/results-perf ] && cp downloaded/results-perf/*.json reports/k6/ 2>/dev/null || true
+      - name: Cobertura + resultados por criterio
+        env:
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+        run: |
+          npm run coverage || true
+          npm run results | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Reporte Allure
+        run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: |
+            reports/coverage/
+            reports/allure/
+          retention-days: 30
+      - name: Publicar en Jira
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_jira) }}
+        env:
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
+        run: npm run jira:publish
+      - name: Publicar datos para el dashboard (rama dashboard-data)
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+          RUN_GREP: ${{ inputs.grep }}
+          RUN_PROJECTS: ${{ inputs.projects || 'all' }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf site
+            if git ls-remote --exit-code --heads "$remote" dashboard-data > /dev/null; then
+              git clone --quiet --depth 1 --branch dashboard-data "$remote" site
+            else
+              git init --quiet -b dashboard-data site && git -C site remote add origin "$remote"
+            fi
+            npx tsx tools/quality/publish-dashboard.ts site
+            git -C site config user.name "github-actions[bot]"
+            git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C site add -A
+            git -C site commit --quiet -m "qa: ejecución ${GITHUB_RUN_ID}" || exit 0
+            git -C site push --quiet origin dashboard-data && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
+      - name: Resultado
+        if: ${{ needs.tests.result == 'failure' || needs.perf.result == 'failure' }}
+        run: echo "Hay pruebas fallidas (detalle en el resumen y en Jira)" && exit 1

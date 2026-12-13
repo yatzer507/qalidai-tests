@@ -1,0 +1,43 @@
+{
+  "key": "SCRUM-9",
+  "summary": "Ordenar el catálogo de productos",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Low",
+  "technical": false,
+  "epic": "SCRUM-5",
+  "labels": ["qa-demo", "qa-ui", "qa-visual"],
+  "testTypes": ["ui", "visual"],
+  "narrative": "Como cliente quiero ordenar el catálogo por nombre o precio para encontrar productos más rápido.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Ordenar por \"Name (A to Z)\" muestra los productos en orden alfabético ascendente."
+    },
+    {
+      "id": "AC2",
+      "text": "Ordenar por \"Name (Z to A)\" muestra los productos en orden alfabético descendente."
+    },
+    {
+      "id": "AC3",
+      "text": "Ordenar por \"Price (low to high)\" muestra los precios de menor a mayor."
+    },
+    {
+      "id": "AC4",
+      "text": "Ordenar por \"Price (high to low)\" muestra los precios de mayor a menor."
+    },
+    {
+      "id": "AC5",
+      "text": "La experiencia de ordenamiento se ve correcta en pantallas móviles (revisión exploratoria)."
+    }
+  ],
+  "risk": {
+    "impact": 2,
+    "probability": 2,
+    "score": 4,
+    "level": "low",
+    "source": "historia"
+  },
+  "notes": "No bloquea la compra: no crítico. AC5 es exploratorio y se espera que quede manual.",
+  "fetchedAt": "2026-12-12T23:34:37.599Z"
+}

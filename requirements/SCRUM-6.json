@@ -1,0 +1,51 @@
+{
+  "key": "SCRUM-6",
+  "summary": "Inicio de sesión de clientes",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Highest",
+  "technical": false,
+  "epic": "SCRUM-5",
+  "labels": ["qa-a11y", "qa-demo", "qa-ui", "qa-visual"],
+  "testTypes": ["a11y", "ui", "visual"],
+  "narrative": "Como cliente registrado quiero iniciar sesión con mi usuario y contraseña para acceder al catálogo y comprar.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Con usuario y contraseña válidos, el cliente entra y ve el catálogo de productos."
+    },
+    {
+      "id": "AC2",
+      "text": "Con contraseña incorrecta, se muestra el mensaje \"Username and password do not match any user in this service\" y no se entra."
+    },
+    {
+      "id": "AC3",
+      "text": "Un usuario bloqueado ve el mensaje \"Sorry, this user has been locked out.\" y no entra."
+    },
+    {
+      "id": "AC4",
+      "text": "Si el usuario o la contraseña están vacíos, se indica cuál campo es obligatorio."
+    },
+    {
+      "id": "AC5",
+      "text": "Al cerrar sesión desde el menú, el cliente vuelve a la pantalla de inicio de sesión y no puede volver al catálogo con el botón atrás."
+    },
+    {
+      "id": "AC6",
+      "text": "La pantalla de inicio de sesión cumple WCAG 2.1 AA (sin violaciones críticas o serias de axe)."
+    },
+    {
+      "id": "AC7",
+      "text": "La pantalla de inicio de sesión no cambia visualmente sin aprobación (comparación visual)."
+    }
+  ],
+  "risk": {
+    "impact": 5,
+    "probability": 3,
+    "score": 15,
+    "level": "high",
+    "source": "historia"
+  },
+  "notes": "Es la puerta de entrada al flujo de compra: camino crítico. Usuarios de prueba por ambiente en datos externos, nunca en el código.",
+  "fetchedAt": "2026-12-12T23:34:37.598Z"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ambiente de pruebas",
+  "type": "object",
+  "required": ["name", "baseUrl", "apiBaseUrl", "timeouts"],
+  "properties": {
+    "name": { "type": "string" },
+    "baseUrl": { "type": "string", "format": "uri" },
+    "apiBaseUrl": { "type": "string", "format": "uri" },
+    "timeouts": {
+      "type": "object",
+      "properties": {
+        "test": { "type": "integer" },
+        "expect": { "type": "integer" },
+        "action": { "type": "integer" },
+        "navigation": { "type": "integer" }
+      }
+    },
+    "retries": { "type": "object" }
+  }
+}

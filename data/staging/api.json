@@ -1,0 +1,29 @@
+{
+  "auth": {
+    "valido": {
+      "username": "${API_USER:-emilys}",
+      "password": "${API_PASSWORD:-emilyspass}"
+    },
+    "invalido": {
+      "username": "usuario_inexistente",
+      "password": "clave_incorrecta"
+    }
+  },
+  "productos": {
+    "idInexistente": 999999,
+    "busquedas": {
+      "telefono": "phone",
+      "laptop": "laptop"
+    },
+    "paginas": {
+      "primera": {
+        "limit": 5,
+        "skip": 0
+      },
+      "intermedia": {
+        "limit": 10,
+        "skip": 20
+      }
+    }
+  }
+}

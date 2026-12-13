@@ -1,0 +1,92 @@
+# Genera pruebas desde historias de Jira con Claude Code + agentes de Playwright y abre un PR.
+# Se lanza desde Actions o desde el dashboard. Necesita los secrets ANTHROPIC_API_KEY, JIRA_EMAIL y API_TOKEN_JIRA
+# y la variable (o secret) JIRA_BASE_URL.
+name: Generar pruebas desde Jira
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_keys:
+        description: Claves de Jira separadas por espacio (ej. SCRUM-11 SCRUM-12)
+        required: true
+      test_types:
+        description: Tipos de prueba a generar (ui,api,a11y,visual,perf,mobile). Vacío = los de las etiquetas qa-* de la historia
+        required: false
+      model:
+        description: Modelo de Claude
+        default: claude-sonnet-5-5
+        type: choice
+        options: [claude-sonnet-5-5, claude-opus-5-5]
+
+run-name: 'Jira -> pruebas · ${{ inputs.issue_keys }}'
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
+      ISSUE_KEYS: ${{ inputs.issue_keys }}
+      TEST_TYPES: ${{ inputs.test_types }}
+    steps:
+      - name: Validar claves
+        run: |
+          echo "$ISSUE_KEYS" | grep -qE '^[A-Z][A-Z0-9]+-[0-9]+( +[A-Z][A-Z0-9]+-[0-9]+)*$' \
+            || { echo "Claves inválidas: $ISSUE_KEYS"; exit 1; }
+          echo "$TEST_TYPES" | grep -qE '^[a-z0-9, ]*$' || { echo "Tipos inválidos"; exit 1; }
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: npx playwright install --with-deps chromium
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.4.0'
+      - name: Skills de k6 para el agente
+        run: k6 x agent init claude-code || echo "No se pudieron instalar las skills de k6"
+      - name: Rama de trabajo
+        id: branch
+        run: |
+          name="qa/jira-$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr 'A-Z' 'a-z')-${GITHUB_RUN_ID}"
+          git checkout -b "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: Claude Code (/jira-a-pruebas)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            /jira-a-pruebas ${{ inputs.issue_keys }} ${{ inputs.test_types }}
+
+            Trabajas en GitHub Actions sobre la rama ${{ steps.branch.outputs.name }}. No hagas commit ni push: el workflow lo hace.
+            Termina con el resumen final en español.
+          claude_args: |
+            --model ${{ inputs.model }}
+            --max-turns 150
+            --mcp-config .mcp.json
+            --allowedTools "Bash(npm run *),Bash(npx bddgen*),Bash(npx playwright *),Bash(npx gherkin-lint*),Bash(npx tsx *),Bash(k6 *),Bash(grep *),Bash(ls *),Bash(cat *),Read,Write,Edit,Glob,Grep,Task,mcp__playwright-test,mcp__k6"
+      - name: Commit y PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+        run: |
+          rm -rf .claude/skills/*/__pycache__ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A features requirements src data perf specs snapshots tests || true
+          if git diff --cached --quiet; then echo "Claude no generó cambios"; exit 0; fi
+          git commit -m "test(gherkin): pruebas generadas desde Jira para ${ISSUE_KEYS}"
+          git push -u origin "$BRANCH"
+          npm run coverage || true
+          body="Pruebas generadas con Claude Code y los agentes de Playwright para **${ISSUE_KEYS}**.
+
+          $(cat reports/coverage/coverage.md 2>/dev/null)
+
+          Ejecución: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="test: pruebas desde Jira para ${ISSUE_KEYS}" \
+            -f head="$BRANCH" -f base=main -f body="$body" --jq .html_url \
+            || echo "No se pudo abrir el PR automáticamente (activa 'Allow GitHub Actions to create pull requests'). Rama: $BRANCH"

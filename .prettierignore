@@ -1,0 +1,9 @@
+node_modules
+.features-gen
+reports
+test-results
+allure-results
+snapshots
+package-lock.json
+requirements/*.md
+.claude

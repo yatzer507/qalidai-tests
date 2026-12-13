@@ -1,0 +1,43 @@
+{
+  "key": "SCRUM-7",
+  "summary": "Carrito de compras",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "High",
+  "technical": false,
+  "epic": "SCRUM-5",
+  "labels": ["qa-demo", "qa-ui"],
+  "testTypes": ["ui"],
+  "narrative": "Como cliente quiero agregar y quitar productos del carrito para decidir qué voy a comprar.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Al agregar un producto desde el catálogo, el contador del carrito aumenta en 1 y el botón cambia a \"Remove\"."
+    },
+    {
+      "id": "AC2",
+      "text": "Al quitar un producto, el contador disminuye y el producto desaparece del carrito."
+    },
+    {
+      "id": "AC3",
+      "text": "El carrito muestra nombre, cantidad y precio de cada producto agregado."
+    },
+    {
+      "id": "AC4",
+      "text": "El contenido del carrito se mantiene al navegar entre catálogo, detalle de producto y carrito."
+    },
+    {
+      "id": "AC5",
+      "text": "Con el carrito vacío no se muestra contador."
+    }
+  ],
+  "risk": {
+    "impact": 4,
+    "probability": 3,
+    "score": 12,
+    "level": "medium",
+    "source": "historia"
+  },
+  "notes": "Los productos a usar en las pruebas se leen de los datos externos por ambiente.",
+  "fetchedAt": "2026-12-12T23:34:37.599Z"
+}

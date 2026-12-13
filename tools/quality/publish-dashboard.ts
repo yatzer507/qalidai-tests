@@ -1,0 +1,69 @@
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { ROOT } from '../lib/rules';
+
+/**
+ * Copia cobertura y resultados a la rama dashboard-data (carpeta qa/) para el dashboard de qe-framework:
+ *   qa/coverage.json  qa/results.json  qa/history.json  qa/runs/<id>/{coverage.md,manual-cases.md,traceability.csv}
+ * Uso: tsx tools/quality/publish-dashboard.ts <carpeta-del-clon>
+ */
+const site = process.argv[2];
+if (!site) throw new Error('Uso: publish-dashboard.ts <carpeta>');
+const src = path.join(ROOT, 'reports', 'coverage');
+const out = path.join(site, 'qa');
+const runId = process.env.GITHUB_RUN_ID ?? `local-${String(Date.now())}`;
+mkdirSync(path.join(out, 'runs', runId), { recursive: true });
+
+for (const f of ['coverage.json', 'results.json']) {
+  if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, f));
+}
+for (const f of ['coverage.md', 'manual-cases.md', 'traceability.csv']) {
+  if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, 'runs', runId, f));
+}
+
+interface Results {
+  environment: string;
+  stories: {
+    key: string;
+    status: string;
+    riskMitigatedPct: number;
+    scenarios: { runs: { status: string }[] }[];
+  }[];
+}
+interface Coverage {
+  totals: Record<string, number>;
+}
+const read = (f: string): unknown =>
+  existsSync(path.join(src, f)) ? JSON.parse(readFileSync(path.join(src, f), 'utf8')) : undefined;
+const results = read('results.json') as Results | undefined;
+const coverage = read('coverage.json') as Coverage | undefined;
+const runs = results?.stories.flatMap((s) => s.scenarios.flatMap((sc) => sc.runs)) ?? [];
+const count = (status: string) => runs.filter((r) => r.status === status).length;
+
+const entry = {
+  id: runId,
+  date: new Date().toISOString(),
+  event: process.env.GITHUB_EVENT_NAME ?? 'local',
+  environment: results?.environment ?? process.env.TEST_ENV ?? 'qa',
+  projects: process.env.RUN_PROJECTS ?? 'all',
+  grep: process.env.RUN_GREP ?? '',
+  sha: process.env.GITHUB_SHA?.slice(0, 7),
+  url: process.env.GITHUB_RUN_ID
+    ? `${process.env.GITHUB_SERVER_URL ?? 'https://github.com'}/${process.env.GITHUB_REPOSITORY ?? ''}/actions/runs/${process.env.GITHUB_RUN_ID}`
+    : undefined,
+  totals: {
+    passed: count('passed'),
+    failed: count('failed'),
+    flaky: count('flaky'),
+    skipped: count('skipped'),
+  },
+  coverage: coverage?.totals,
+  stories:
+    results?.stories.map((s) => ({ key: s.key, status: s.status, riskMitigatedPct: s.riskMitigatedPct })) ??
+    [],
+};
+
+const historyFile = path.join(out, 'history.json');
+const history = existsSync(historyFile) ? (JSON.parse(readFileSync(historyFile, 'utf8')) as unknown[]) : [];
+writeFileSync(historyFile, `${JSON.stringify([entry, ...history].slice(0, 200), null, 2)}\n`);
+console.log(`Dashboard: ejecución ${runId} publicada en qa/`);

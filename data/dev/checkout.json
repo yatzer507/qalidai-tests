@@ -1,0 +1,9 @@
+{
+  "taxRate": 0.08,
+  "clientes": {
+    "valido": { "firstName": "Ana", "lastName": "Pérez", "postalCode": "0801" },
+    "sin_nombre": { "firstName": "", "lastName": "Pérez", "postalCode": "0801" },
+    "sin_apellido": { "firstName": "Ana", "lastName": "", "postalCode": "0801" },
+    "sin_codigo_postal": { "firstName": "Ana", "lastName": "Pérez", "postalCode": "" }
+  }
+}

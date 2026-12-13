@@ -1,0 +1,42 @@
+# Regenera las definiciones de agentes cuando se actualiza Playwright o k6 (recomendado por ambas documentaciones).
+name: Actualizar agentes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 1 * *' # día 1 de cada mes
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.4.0'
+      - name: Agentes de Playwright y skills de k6
+        run: |
+          # init-agents reescribe el README de la carpeta specs y la semilla: se conservan los nuestros
+          cp tests/seed.spec.ts /tmp/seed.spec.ts && cp specs/README.md /tmp/specs-README.md && cp .mcp.json /tmp/mcp.json
+          npx playwright init-agents --loop=claude --project=seed
+          cp /tmp/seed.spec.ts tests/seed.spec.ts && cp /tmp/specs-README.md specs/README.md
+          node -e 'const f=require("fs");const a=JSON.parse(f.readFileSync("/tmp/mcp.json"));const b=JSON.parse(f.readFileSync(".mcp.json"));b.mcpServers={...a.mcpServers,...b.mcpServers};f.writeFileSync(".mcp.json",JSON.stringify(b,null,2)+"\n")'
+          k6 x agent init claude-code
+          npx prettier --write .mcp.json
+      - name: PR si hay cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -z "$(git status --porcelain)" ] && { echo "Sin cambios"; exit 0; }
+          branch="chore/agents-refresh-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch" && git add -A && git commit -m "chore(agents): actualizar agentes de Playwright y skills de k6"
+          git push -u origin "$branch"
+          gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="chore(agents): actualizar agentes" -f head="$branch" -f base=main \
+            -f body="Definiciones regeneradas con playwright init-agents y k6 x agent init." --jq .html_url || echo "Rama: $branch"

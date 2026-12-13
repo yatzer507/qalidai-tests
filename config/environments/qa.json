@@ -1,0 +1,8 @@
+{
+  "$schema": "./environment.schema.json",
+  "name": "qa",
+  "baseUrl": "https://www.saucedemo.com",
+  "apiBaseUrl": "https://dummyjson.com",
+  "timeouts": { "test": 30000, "expect": 5000, "action": 10000, "navigation": 20000 },
+  "retries": { "ci": 2, "local": 0 }
+}
