@@ -27,13 +27,31 @@
     "$comment": "riesgo = impacto x probabilidad (1-5). @critical-path sube el impacto 1 punto y @non-critical lo baja 1 (entre 1 y 5).",
     "criticalPathImpactBump": 1,
     "nonCriticalImpactDrop": 1,
-    "levels": { "high": 15, "medium": 8 },
+    "levels": {
+      "high": 15,
+      "medium": 8
+    },
     "defaultFromPriority": {
-      "Highest": { "impact": 5, "probability": 3 },
-      "High": { "impact": 4, "probability": 3 },
-      "Medium": { "impact": 3, "probability": 3 },
-      "Low": { "impact": 2, "probability": 2 },
-      "Lowest": { "impact": 1, "probability": 2 }
+      "Highest": {
+        "impact": 5,
+        "probability": 3
+      },
+      "High": {
+        "impact": 4,
+        "probability": 3
+      },
+      "Medium": {
+        "impact": 3,
+        "probability": 3
+      },
+      "Low": {
+        "impact": 2,
+        "probability": 2
+      },
+      "Lowest": {
+        "impact": 1,
+        "probability": 2
+      }
     }
   },
   "automation": {
@@ -41,5 +59,19 @@
     "manualOnlyTags": ["@exploratory", "@usability"],
     "acNeedsAutomationFrom": "high",
     "warnManualFrom": "medium"
+  },
+  "xray": {
+    "$comment": "Xray Cloud: cada escenario es un Test (match por resumen '<CLAVE> · <escenario>'), cada corrida crea una Sub Test Execution por historia. Credenciales: XRAY_CLIENT_ID / XRAY_CLIENT_SECRET. XRAY_BASE_URL cambia la región.",
+    "baseUrl": "https://xray.cloud.getxray.app",
+    "subTestExecutionType": "Sub Test Execution",
+    "maxEvidenceBytes": 4000000
+  },
+  "bugs": {
+    "$comment": "Bug automático por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Si el proyecto no tiene el tipo issueType se usa fallbackIssueType.",
+    "enabled": true,
+    "issueType": "Bug",
+    "fallbackIssueType": "Tarea",
+    "label": "qalidai-bug",
+    "linkType": "Relates"
   }
 }

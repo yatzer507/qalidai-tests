@@ -15,7 +15,7 @@ requirements/SCRUM-n.json ──► qa-test-designer ──► features/SCRUM-n-
    │                                                     │
    │                                     npx bddgen + playwright test / k6 run  ◄── playwright-test-healer si falla
    ▼                                                     ▼
-npm run coverage (trazabilidad y riesgo)     npm run results ──► comentario en Jira + dashboard (rama dashboard-data)
+npm run coverage (trazabilidad y riesgo)     npm run results ──► Jira (comentario) + Xray (Tests, Sub Test Execution, bugs) + dashboard
 ```
 
 ## Empezar

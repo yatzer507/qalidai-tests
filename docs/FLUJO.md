@@ -85,7 +85,7 @@ Los jobs son:
    `visual` y `api`. Los escenarios `@manual` no se ejecutan.
 3. **k6 (rendimiento)**: corre los scripts de `perf/` con los umbrales de `data/<ambiente>/perf.json`.
 4. **Trazabilidad, Jira y dashboard**: junta todos los resultados, calcula el estado de cada criterio y el riesgo mitigado, genera
-   Allure, comenta en Jira y publica los datos para el dashboard.
+   Allure, comenta en Jira, publica en Xray, abre los bugs de lo que falló y publica los datos para el dashboard.
 
 ### 5. Ver los resultados
 
@@ -94,6 +94,12 @@ Los jobs son:
 - **En el dashboard** (https://qe-dashboard.pintakids.workers.dev, pestaña "Historias de Jira"): KPIs de cobertura y riesgo
   mitigado, mapa de calor de riesgo, hallazgos, la tabla de historias con botones para volver a ejecutar cada una, el formulario
   para generar pruebas y el historial de ejecuciones.
+- **En Xray** (dentro de Jira): cada escenario del `.feature` es un issue **Test** enlazado a su historia ("tests"); los automatizados
+  son de tipo Cucumber y los manuales de tipo Manual con sus pasos. Cada corrida crea una **Sub Test Execution** hija de la historia
+  con el estado de cada Test, el ambiente, el error y las evidencias de los que fallaron. La historia muestra su estado de
+  cobertura de Xray (OK / NOK / NOT RUN).
+- **Bugs automáticos**: cada escenario automatizado que falla abre un Bug (o lo reutiliza si ya hay uno abierto para ese escenario)
+  enlazado a la historia y al Test, con los pasos, el error, la captura y el trace adjuntos.
 - **En GitHub Actions**: resumen de la ejecución y los artefactos descargables.
 
 ## Evidencias que se suben
@@ -104,6 +110,9 @@ Los jobs son:
 | `results-<proyecto>`                      | Artefacto de cada job de pruebas | Resultados JSON, `allure-results`, reporte HTML de Playwright y `test-results/` con **capturas, video y trace** de cada prueba fallida | 14 días               |
 | `results-perf`                            | Artefacto del job k6             | Resumen de k6 por script (p95, tasa de errores, umbrales)                                                                              | 90 días (por defecto) |
 | `qa-report`                               | Artefacto del job final          | Cobertura con resultados por criterio y el **reporte Allure** completo                                                                 | 30 días               |
+| Sub Test Execution (Xray)                 | Hija de cada historia en Jira    | Estado por Test, ambiente, error, **capturas y trace** de los fallos, bug vinculado                                                    | Permanente            |
+| Bug automático                            | Jira, enlazado a la historia     | Pasos Gherkin, error, ambiente, enlace a la ejecución, captura y trace adjuntos                                                        | Permanente            |
+| `xray`                                    | Artefacto del job final          | Lo que se envió a Xray por historia (`reports/xray/<CLAVE>.json`, sin el binario de las evidencias)                                    | 30 días               |
 | Comentario `[qalidai-cobertura]`          | Cada historia de Jira            | Matriz criterio → escenario → estado, riesgo y riesgo mitigado                                                                         | Permanente            |
 | Carpeta `qa/` de la rama `dashboard-data` | Este repo                        | `coverage.json`, `results.json`, `history.json` (últimas 200 ejecuciones) y `runs/<id>/` por ejecución                                 | Permanente            |
 | Líneas base visuales                      | `snapshots/` en el repo          | Imágenes de referencia por proyecto                                                                                                    | Versionadas           |
@@ -136,8 +145,17 @@ npm run coverage && npm run results        # trazabilidad y riesgo
 
 ## Configuración necesaria (una sola vez)
 
-| Dónde                    | Nombre                                                                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Secrets de qalidai-tests | `API_TOKEN_JIRA`, `JIRA_EMAIL`, `ANTHROPIC_API_KEY`, `JIRA_BASE_URL`                                                           |
-| Repo qalidai-tests       | _Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_ (para el PR que abre la generación)  |
-| Worker del dashboard     | El token `DASHBOARD_GITHUB_TOKEN` debe incluir qalidai-tests con permiso de Actions (lectura y escritura) y Contents (lectura) |
+| Dónde                    | Nombre                                                                                                                           |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Secrets de qalidai-tests | `API_TOKEN_JIRA`, `JIRA_EMAIL`, `ANTHROPIC_API_KEY`, `JIRA_BASE_URL`, `XRAY_CLIENT_ID`, `XRAY_CLIENT_SECRET`                     |
+| Jira                     | Xray instalado y sus tipos (Test, Sub Test Execution…) activos en el proyecto; tipo **Bug** en el proyecto (si no, se usa Tarea) |
+| Repo qalidai-tests       | _Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_ (para el PR que abre la generación)    |
+| Worker del dashboard     | El token `DASHBOARD_GITHUB_TOKEN` debe incluir qalidai-tests con permiso de Actions (lectura y escritura) y Contents (lectura)   |
+
+## Notas sobre Xray
+
+- Xray reconoce cada Test por su **resumen** (`<CLAVE> · <nombre del escenario>`). Si renombras un escenario, se crea un Test nuevo;
+  cambia también el resumen del Test viejo en Jira o ciérralo.
+- Los `.feature` siguen siendo la fuente de verdad: Xray guarda una copia del escenario para verlo y ejecutarlo desde Jira.
+- `npm run xray:publish -- --dry-run` escribe `reports/xray/` sin llamar a Jira ni a Xray, para revisar qué se enviaría.
+- Región: `XRAY_BASE_URL` (por defecto la de `config/qa-rules.json`).

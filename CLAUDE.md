@@ -2,6 +2,7 @@
 
 Repositorio de pruebas generadas desde historias de Jira (proyecto SCRUM, tablero qalidai).
 Flujo: **Jira → requirements/_.json → features/_.feature (Gherkin) → pasos/page objects → ejecución → cobertura → Jira**.
+Los resultados van a Xray: un Test por escenario (match por resumen `<CLAVE> · <escenario>`, no renombres escenarios a la ligera) y una Sub Test Execution por historia; los fallos abren bugs (`npm run xray:publish`).
 El comando `/jira-a-pruebas <CLAVES> [tipos]` orquesta todo el flujo (ver `.claude/commands/jira-a-pruebas.md`).
 
 ## Fuente de verdad
