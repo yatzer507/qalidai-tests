@@ -17,6 +17,8 @@ export interface ScenarioContext {
   /** Desde dónde se agregó el último producto (feature compartido de carrito). */
   origin?: 'catalogo' | 'detalle';
   response?: APIResponse;
+  /** Usuario con el que se inició sesión en la API (SCRUM-58). */
+  apiUser?: string;
   request?: {
     limit?: number;
     skip?: number;

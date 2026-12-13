@@ -67,6 +67,10 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 - `qa-api-tester`: escenarios `@api` (contrato zod, errores 4xx, límites, autenticación); sondea con `npm run api:probe`.
 - `qa-perf-engineer`: k6 desde los criterios (modelo de carga, thresholds, `handleSummary`) y `npm run perf:compare` contra
   `perf/baselines/`. Usa el servidor MCP `k6` (`k6 x mcp`) y las skills de `k6 x agent init claude-code`.
+- `qa-security-tester`: escenarios `@security` (sin token, token inválido, credenciales, páginas protegidas, datos de más)
+  y clasificación de las alertas del job ZAP baseline del CI. Solo las alertas altas rompen el CI.
+- `qa-exploratory`: sesiones exploratorias con carta y tiempo fijo usando el navegador del MCP; notas en
+  `reports/exploratorio/` y subtarea `[Exploración]` con `npm run jira:exploracion`.
 - `qa-failure-triager`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
   las pruebas rotas con el healer. Solo el producto abre bugs en Jira.
 - `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven. Nunca aprueba ni fusiona.

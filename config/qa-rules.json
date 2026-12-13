@@ -18,7 +18,7 @@
     },
     "atLeastOne": {
       "suite": ["@smoke", "@regression"],
-      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"],
+      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile", "@security"],
       "tecnica": [
         "@equivalence",
         "@boundary",
@@ -91,6 +91,8 @@
     "executionPrefix": "[Ejecución]",
     "testCaseLabel": "qalidai-tc",
     "executionLabel": "qalidai-exec",
+    "explorationPrefix": "[Exploración]",
+    "explorationLabel": "qalidai-exploracion",
     "status": {
       "pending": "Por hacer",
       "failed": "En curso",

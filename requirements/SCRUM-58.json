@@ -1,0 +1,43 @@
+{
+  "key": "SCRUM-58",
+  "summary": "[Técnica] Seguridad básica de autenticación",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Medium",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-demo", "qa-security"],
+  "testTypes": ["security"],
+  "narrative": "Como responsable de la tienda quiero que la autenticación rechace accesos sin credenciales válidas y no revele información, para proteger las cuentas de los clientes.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Consultar el usuario actual de la API (GET /auth/me) sin token responde 401 con el mensaje \"Access Token is required\" y sin datos de usuario."
+    },
+    {
+      "id": "AC2",
+      "text": "Consultar el usuario actual con un token mal formado responde 401 y no devuelve datos de usuario."
+    },
+    {
+      "id": "AC3",
+      "text": "Iniciar sesión en la API con una contraseña incorrecta o con un usuario inexistente responde 400 con el mismo mensaje \"Invalid credentials\" (no revela si el usuario existe)."
+    },
+    {
+      "id": "AC4",
+      "text": "Con un token válido, el usuario actual que devuelve la API es el mismo que inició sesión."
+    },
+    {
+      "id": "AC5",
+      "text": "En la tienda web, abrir el catálogo directamente sin haber iniciado sesión lleva a la pantalla de inicio de sesión con un mensaje que pide iniciar sesión."
+    }
+  ],
+  "risk": {
+    "impact": 5,
+    "probability": 3,
+    "score": 15,
+    "level": "high",
+    "source": "historia"
+  },
+  "notes": "Pruebas de API con Playwright (request) y de UI. El análisis pasivo con OWASP ZAP (baseline) corre aparte en el CI como informe; no es un criterio de esta historia.",
+  "fetchedAt": "2026-12-13T07:40:00.000Z"
+}

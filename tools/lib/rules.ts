@@ -32,6 +32,8 @@ export interface QaRules {
     executionPrefix: string;
     testCaseLabel: string;
     executionLabel: string;
+    explorationPrefix: string;
+    explorationLabel: string;
     status: { pending: string; failed: string; passed: string };
     maxEvidenceBytes: number;
   };

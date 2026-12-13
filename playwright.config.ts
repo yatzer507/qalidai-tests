@@ -73,6 +73,8 @@ export default defineConfig({
     { name: 'a11y', grep: /@a11y\b/, use: desktop },
     { name: 'visual', grep: /@visual\b/, use: desktop },
     { name: 'api', grep: /@api\b/ },
+    // Seguridad: API y UI en el mismo proyecto (navegador de escritorio); el análisis pasivo de ZAP va en el CI.
+    { name: 'security', grep: /@security\b/, use: desktop },
     // Prueba semilla de los agentes de Playwright (planner/generator/healer): ver tests/seed.spec.ts
     { name: 'seed', testDir: './tests', testMatch: /seed\.spec\.ts/, use: desktop },
   ],

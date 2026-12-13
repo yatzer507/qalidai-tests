@@ -32,6 +32,10 @@ const ApiSchema = z.object({
     ),
     toleranciaTotales: z.number().positive(),
   }),
+  seguridad: z.object({
+    tokens: z.record(z.string(), z.string().min(1)),
+    mensajes: z.object({ sinToken: z.string().min(1), credencialesInvalidas: z.string().min(1) }),
+  }),
 });
 
 const CatalogSchema = z.object({ productoInexistenteId: z.number().int() });
