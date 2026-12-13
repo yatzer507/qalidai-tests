@@ -102,5 +102,7 @@ Flujo completo paso a paso y evidencias: [docs/FLUJO.md](docs/FLUJO.md).
 Agente autónomo de QA por estados de Jira (diseño en "Por hacer", automatización en "Control de calidad"): [docs/AGENTE-QA.md](docs/AGENTE-QA.md).
 Onboarding de un QA o equipo nuevo (credenciales + tablero en minutos): [docs/ONBOARDING.md](docs/ONBOARDING.md).
 Cómo escala a nivel empresa, chapter de QA y agentes de IA: [docs/EMPRESA.md](docs/EMPRESA.md).
+Migración a AWS (Bedrock, AgentCore, S3), Bitbucket, CircleCI, GitLab y endurecimiento de seguridad (documentado, no implementado):
+[docs/MIGRACION.md de qe-framework](https://github.com/yatzer507/qe-framework/blob/main/docs/MIGRACION.md).
 Sitios públicos para practicar cada tipo de prueba: [docs/SITIOS-PRUEBA.md](docs/SITIOS-PRUEBA.md).
 Diagrama interactivo del flujo (Archify): [docs/diagramas/flujo-qa.html](docs/diagramas/flujo-qa.html) (fuente editable en `flujo-qa.archify.json`).
