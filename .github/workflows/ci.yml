@@ -66,12 +66,17 @@ jobs:
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       perf: ${{ steps.matrix.outputs.perf }}
+      grep: ${{ steps.afectadas.outputs.grep }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:unit
+      - name: Datos consistentes entre ambientes
+        run: npm run data:check
       - run: npm run format:check
       - run: npm run lint:secrets
       - name: Workflows de GitHub Actions (actionlint)
@@ -88,10 +93,18 @@ jobs:
         with:
           name: coverage
           path: reports/coverage/
+      - name: Pruebas afectadas por el PR
+        id: afectadas
+        if: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'qa-completo') }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: npm run -s afectadas -- --base "origin/$BASE_REF" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Proyectos a ejecutar
         id: matrix
         env:
           PROJECTS: ${{ inputs.projects || 'all' }}
+          AFFECTED_MODE: ${{ steps.afectadas.outputs.mode }}
+          AFFECTED_PERF: ${{ steps.afectadas.outputs.perf }}
         run: |
           all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api"]'
           if [ "$PROJECTS" = "all" ]; then sel="$all"; perf=true
@@ -99,6 +112,9 @@ jobs:
             sel=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim()).filter(p=>p&&p!=="perf");console.log(JSON.stringify(a))' "$PROJECTS")
             case ",$PROJECTS," in *,perf,*) perf=true;; *) perf=false;; esac
           fi
+          # En un PR solo corre lo afectado (etiqueta qa-completo para correr todo)
+          if [ "$AFFECTED_MODE" = "none" ]; then sel='[]'; fi
+          if [ -n "$AFFECTED_MODE" ] && [ "$AFFECTED_MODE" != "all" ]; then perf="$AFFECTED_PERF"; fi
           echo "matrix=$sel" >> "$GITHUB_OUTPUT"
           echo "perf=$perf" >> "$GITHUB_OUTPUT"
 
@@ -127,7 +143,7 @@ jobs:
           npx playwright install --with-deps $b
       - name: Ejecutar
         env:
-          GREP: ${{ inputs.grep }}
+          GREP: ${{ inputs.grep || needs.quality.outputs.grep }}
         run: |
           args=(--project=${{ matrix.project }})
           [ -n "$GREP" ] && args+=(--grep "$GREP")

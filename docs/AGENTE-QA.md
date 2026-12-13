@@ -115,6 +115,18 @@ Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal
 
 Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.feature`, `perf/SCRUM-40-carritos.k6.js`).
 
+## Pruebas afectadas, datos y mutation testing
+
+- **Pruebas afectadas por PR:** en un pull request el CI corre `npm run afectadas`, que mira los archivos cambiados y
+  ejecuta solo las historias tocadas (features, requisitos y los pasos que usan sus escenarios). Page objects, datos,
+  configuración o dependencias corren todo; solo documentación no corre pruebas. La etiqueta `qa-completo` en el PR
+  fuerza la suite completa. La regresión programada y las ejecuciones manuales siempre corren todo.
+- **Datos:** `npm run data:check` falla si un archivo o una clave de `data/` no existe en los tres ambientes o cambia de
+  tipo, y lista las variables `${VAR}` sin defecto que deben existir como secreto. El agente `qa-data-steward` los mantiene.
+- **Mutation testing:** `npm run test:mutation` (Stryker) cambia la lógica de los helpers y comprueba que las unitarias lo
+  detecten. Corre los lunes en `mutation.yml` (o a pedido); informe en el artefacto `mutation` y tabla en el resumen.
+  Puntaje inicial 75 %; el job falla por debajo de 65 %.
+
 ## Límites y salvaguardas
 
 - El agente no hace commit ni publica en Jira: lo hace el workflow, y el merge siempre es humano. `qa-reviewer` solo comenta.
