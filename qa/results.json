@@ -1,0 +1,857 @@
+{
+  "generatedAt": "2026-12-13T00:13:03.814Z",
+  "environment": "qa",
+  "stories": [
+    {
+      "key": "SCRUM-6",
+      "summary": "Inicio de sesión de clientes",
+      "status": "passed",
+      "riskMitigatedPct": 100,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Con usuario y contraseña válidos, el cliente entra y ve el catálogo de productos.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "Con contraseña incorrecta, se muestra el mensaje \"Username and password do not match any user in this service\" y no se entra.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "Un usuario bloqueado ve el mensaje \"Sorry, this user has been locked out.\" y no entra.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "Si el usuario o la contraseña están vacíos, se indica cuál campo es obligatorio.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC5",
+          "text": "Al cerrar sesión desde el menú, el cliente vuelve a la pantalla de inicio de sesión y no puede volver al catálogo con el botón atrás.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC6",
+          "text": "La pantalla de inicio de sesión cumple WCAG 2.1 AA (sin violaciones críticas o serias de axe).",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC7",
+          "text": "La pantalla de inicio de sesión no cambia visualmente sin aprobación (comparación visual).",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:12",
+          "name": "Iniciar sesión con credenciales válidas",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:17",
+          "name": "Rechazar una contraseña incorrecta",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:23",
+          "name": "Impedir el acceso a un usuario bloqueado",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:29",
+          "name": "Indicar el campo obligatorio vacío: <caso>",
+          "acs": [
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:40",
+          "name": "Cerrar sesión y no volver al catálogo con el botón atrás",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:46",
+          "name": "La página de inicio de sesión cumple WCAG 2.1 AA",
+          "acs": [
+            "AC6"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "a11y",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:50",
+          "name": "La página de inicio de sesión mantiene su diseño aprobado",
+          "acs": [
+            "AC7"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "visual",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-7",
+      "summary": "Carrito de compras",
+      "status": "passed",
+      "riskMitigatedPct": 100,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Al agregar un producto desde el catálogo, el contador del carrito aumenta en 1 y el botón cambia a \"Remove\".",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "Al quitar un producto, el contador disminuye y el producto desaparece del carrito.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "El carrito muestra nombre, cantidad y precio de cada producto agregado.",
+          "risk": "medium",
+          "score": 12,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "El contenido del carrito se mantiene al navegar entre catálogo, detalle de producto y carrito.",
+          "risk": "medium",
+          "score": 12,
+          "status": "passed"
+        },
+        {
+          "id": "AC5",
+          "text": "Con el carrito vacío no se muestra contador.",
+          "risk": "medium",
+          "score": 12,
+          "status": "passed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:12",
+          "name": "Agregar un producto desde el catálogo",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:18",
+          "name": "Quitar un producto del carrito",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:26",
+          "name": "Ver nombre, cantidad y precio de cada producto",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:32",
+          "name": "El carrito se mantiene al navegar",
+          "acs": [
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:38",
+          "name": "Sin productos no se muestra contador",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-8",
+      "summary": "Checkout y confirmación de la orden",
+      "status": "passed",
+      "riskMitigatedPct": 100,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Con nombre, apellido y código postal válidos, el cliente pasa al resumen de la orden.",
+          "risk": "high",
+          "score": 20,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "Si falta nombre, apellido o código postal, se muestra el error del campo faltante y no se avanza.",
+          "risk": "high",
+          "score": 20,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "El resumen muestra el subtotal igual a la suma de los productos, el impuesto y el total = subtotal + impuesto.",
+          "risk": "high",
+          "score": 20,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "Al finalizar, se muestra \"Thank you for your order!\" y el carrito queda vacío.",
+          "risk": "high",
+          "score": 20,
+          "status": "passed"
+        },
+        {
+          "id": "AC5",
+          "text": "Cancelar en el resumen regresa al catálogo sin perder el carrito.",
+          "risk": "high",
+          "score": 20,
+          "status": "passed"
+        },
+        {
+          "id": "AC6",
+          "text": "El formulario de checkout cumple WCAG 2.1 AA.",
+          "risk": "high",
+          "score": 20,
+          "status": "passed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-8-checkout.feature:14",
+          "name": "Pasar al resumen con datos válidos",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:19",
+          "name": "Exigir los datos obligatorios: <caso>",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:31",
+          "name": "Calcular subtotal, impuesto y total",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:38",
+          "name": "Finalizar la compra",
+          "acs": [
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:45",
+          "name": "Cancelar en el resumen conserva el carrito",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:52",
+          "name": "El formulario de checkout cumple WCAG 2.1 AA",
+          "acs": [
+            "AC6"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "a11y",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-9",
+      "summary": "Ordenar el catálogo de productos",
+      "status": "passed",
+      "riskMitigatedPct": 80,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Ordenar por \"Name (A to Z)\" muestra los productos en orden alfabético ascendente.",
+          "risk": "low",
+          "score": 4,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "Ordenar por \"Name (Z to A)\" muestra los productos en orden alfabético descendente.",
+          "risk": "low",
+          "score": 4,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "Ordenar por \"Price (low to high)\" muestra los precios de menor a mayor.",
+          "risk": "low",
+          "score": 4,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "Ordenar por \"Price (high to low)\" muestra los precios de mayor a menor.",
+          "risk": "low",
+          "score": 4,
+          "status": "passed"
+        },
+        {
+          "id": "AC5",
+          "text": "La experiencia de ordenamiento se ve correcta en pantallas móviles (revisión exploratoria).",
+          "risk": "low",
+          "score": 4,
+          "status": "manual"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:12",
+          "name": "Ordenar por <criterio> <sentido>",
+          "acs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-chromium",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            },
+            {
+              "project": "ui-webkit",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:37",
+          "name": "Revisar la experiencia de ordenamiento en móviles",
+          "acs": [
+            "AC5"
+          ],
+          "status": "manual",
+          "runs": []
+        },
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:44",
+          "name": "El catálogo ordenado por precio mantiene su diseño aprobado",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "visual",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-10",
+      "summary": "[Técnica] API de catálogo de productos",
+      "status": "passed",
+      "riskMitigatedPct": 100,
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "GET /products devuelve 200 con `products`, `total`, `skip` y `limit`, y cada producto cumple el esquema (id, title, price > 0, category).",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC2",
+          "text": "GET /products?limit=N&skip=M respeta la paginación indicada.",
+          "risk": "medium",
+          "score": 12,
+          "status": "passed"
+        },
+        {
+          "id": "AC3",
+          "text": "GET /products/search?q=texto devuelve solo productos cuyo título o descripción contienen el texto.",
+          "risk": "medium",
+          "score": 12,
+          "status": "passed"
+        },
+        {
+          "id": "AC4",
+          "text": "GET /products/{id} con un id inexistente devuelve 404 con un mensaje de error.",
+          "risk": "medium",
+          "score": 12,
+          "status": "passed"
+        },
+        {
+          "id": "AC5",
+          "text": "POST /auth/login con credenciales válidas devuelve un accessToken; con credenciales inválidas devuelve 400.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        },
+        {
+          "id": "AC6",
+          "text": "Con 20 usuarios virtuales durante 1 minuto, el p95 de GET /products es menor a 800 ms y la tasa de error menor a 1 %.",
+          "risk": "high",
+          "score": 15,
+          "status": "passed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:9",
+          "name": "Listar productos con el contrato acordado",
+          "acs": [
+            "AC1"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:15",
+          "name": "Respetar la paginación: página <pagina>",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed"
+            },
+            {
+              "project": "api",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:26",
+          "name": "Buscar productos por texto: <termino>",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed"
+            },
+            {
+              "project": "api",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:37",
+          "name": "Pedir un producto inexistente",
+          "acs": [
+            "AC4"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:43",
+          "name": "Obtener un token con credenciales válidas",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:49",
+          "name": "Rechazar credenciales inválidas en la API",
+          "acs": [
+            "AC5"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:54",
+          "name": "Mantener el p95 bajo carga",
+          "acs": [
+            "AC6"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "k6",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

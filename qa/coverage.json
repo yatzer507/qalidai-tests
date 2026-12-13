@@ -1,0 +1,1813 @@
+{
+  "generatedAt": "2026-12-13T00:13:03.525Z",
+  "stories": [
+    {
+      "key": "SCRUM-6",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-6",
+      "summary": "Inicio de sesión de clientes",
+      "technical": false,
+      "epic": "SCRUM-5",
+      "priority": "Highest",
+      "testTypes": [
+        "a11y",
+        "ui",
+        "visual"
+      ],
+      "typesCovered": [
+        "a11y",
+        "ui",
+        "visual"
+      ],
+      "risk": {
+        "impact": 5,
+        "probability": 3,
+        "score": 15,
+        "level": "high",
+        "source": "historia"
+      },
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Con usuario y contraseña válidos, el cliente entra y ve el catálogo de productos.",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:12"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC2",
+          "text": "Con contraseña incorrecta, se muestra el mensaje \"Username and password do not match any user in this service\" y no se entra.",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:17"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC3",
+          "text": "Un usuario bloqueado ve el mensaje \"Sorry, this user has been locked out.\" y no entra.",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:23"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC4",
+          "text": "Si el usuario o la contraseña están vacíos, se indica cuál campo es obligatorio.",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:29"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC5",
+          "text": "Al cerrar sesión desde el menú, el cliente vuelve a la pantalla de inicio de sesión y no puede volver al catálogo con el botón atrás.",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:40"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC6",
+          "text": "La pantalla de inicio de sesión cumple WCAG 2.1 AA (sin violaciones críticas o serias de axe).",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:46"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC7",
+          "text": "La pantalla de inicio de sesión no cambia visualmente sin aprobación (comparación visual).",
+          "scenarios": [
+            "features/SCRUM-6-inicio-de-sesion.feature:50"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:12",
+          "story": "SCRUM-6",
+          "name": "Iniciar sesión con credenciales válidas",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 12,
+          "acs": [
+            "AC1"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC1",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicia sesión como \"estandar\"",
+            "Entonces ve el catálogo de productos"
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:17",
+          "story": "SCRUM-6",
+          "name": "Rechazar una contraseña incorrecta",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 17,
+          "acs": [
+            "AC2"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC2",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicia sesión como \"clave_incorrecta\"",
+            "Entonces ve el texto \"login.credencialesInvalidas\"",
+            "Y permanece en la página de inicio de sesión"
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:23",
+          "story": "SCRUM-6",
+          "name": "Impedir el acceso a un usuario bloqueado",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 23,
+          "acs": [
+            "AC3"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC3",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicia sesión como \"bloqueado\"",
+            "Entonces ve el texto \"login.usuarioBloqueado\"",
+            "Y permanece en la página de inicio de sesión"
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:29",
+          "story": "SCRUM-6",
+          "name": "Indicar el campo obligatorio vacío: <caso>",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 29,
+          "acs": [
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC4",
+            "@unhappy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@risk-medium"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 2,
+          "risk": {
+            "impact": 4,
+            "probability": 3,
+            "score": 12,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicia sesión como \"<usuario>\"",
+            "Entonces ve el texto \"<mensaje>\"",
+            "Y permanece en la página de inicio de sesión"
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:40",
+          "story": "SCRUM-6",
+          "name": "Cerrar sesión y no volver al catálogo con el botón atrás",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 40,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC5",
+            "@happy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que inicia sesión como \"estandar\"",
+            "Cuando cierra sesión desde el menú e intenta volver con el botón atrás",
+            "Entonces permanece en la página de inicio de sesión"
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:46",
+          "story": "SCRUM-6",
+          "name": "La página de inicio de sesión cumple WCAG 2.1 AA",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 46,
+          "acs": [
+            "AC6"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC6",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@a11y",
+            "@risk-medium"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "a11y"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 4,
+            "probability": 3,
+            "score": 12,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Entonces la página no tiene violaciones de accesibilidad críticas ni serias"
+          ]
+        },
+        {
+          "id": "features/SCRUM-6-inicio-de-sesion.feature:50",
+          "story": "SCRUM-6",
+          "name": "La página de inicio de sesión mantiene su diseño aprobado",
+          "file": "features/SCRUM-6-inicio-de-sesion.feature",
+          "line": 50,
+          "acs": [
+            "AC7"
+          ],
+          "tags": [
+            "@SCRUM-6",
+            "@AC7",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@visual",
+            "@risk-medium"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "visual"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 4,
+            "probability": 3,
+            "score": 12,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Entonces la página coincide con la línea base visual \"login\""
+          ]
+        }
+      ],
+      "metrics": {
+        "acTotal": 7,
+        "acCovered": 7,
+        "acAutomated": 7,
+        "coveragePct": 100,
+        "automationPct": 100,
+        "riskCoveredPct": 100,
+        "riskAutomatedPct": 100,
+        "happy": 4,
+        "unhappy": 3,
+        "automatedScenarios": 7,
+        "manualScenarios": 0,
+        "automatedCases": 8
+      }
+    },
+    {
+      "key": "SCRUM-7",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-7",
+      "summary": "Carrito de compras",
+      "technical": false,
+      "epic": "SCRUM-5",
+      "priority": "High",
+      "testTypes": [
+        "ui"
+      ],
+      "typesCovered": [
+        "ui"
+      ],
+      "risk": {
+        "impact": 4,
+        "probability": 3,
+        "score": 12,
+        "level": "medium",
+        "source": "historia"
+      },
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Al agregar un producto desde el catálogo, el contador del carrito aumenta en 1 y el botón cambia a \"Remove\".",
+          "scenarios": [
+            "features/SCRUM-7-carrito-de-compras.feature:12"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC2",
+          "text": "Al quitar un producto, el contador disminuye y el producto desaparece del carrito.",
+          "scenarios": [
+            "features/SCRUM-7-carrito-de-compras.feature:18"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC3",
+          "text": "El carrito muestra nombre, cantidad y precio de cada producto agregado.",
+          "scenarios": [
+            "features/SCRUM-7-carrito-de-compras.feature:26"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "medium",
+          "score": 12,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC4",
+          "text": "El contenido del carrito se mantiene al navegar entre catálogo, detalle de producto y carrito.",
+          "scenarios": [
+            "features/SCRUM-7-carrito-de-compras.feature:32"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "medium",
+          "score": 12,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC5",
+          "text": "Con el carrito vacío no se muestra contador.",
+          "scenarios": [
+            "features/SCRUM-7-carrito-de-compras.feature:38"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "medium",
+          "score": 12,
+          "status": "automatizado"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:12",
+          "story": "SCRUM-7",
+          "name": "Agregar un producto desde el catálogo",
+          "file": "features/SCRUM-7-carrito-de-compras.feature",
+          "line": 12,
+          "acs": [
+            "AC1"
+          ],
+          "tags": [
+            "@SCRUM-7",
+            "@AC1",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando agrega el producto \"mochila\" al carrito",
+            "Entonces el contador del carrito muestra 1",
+            "Y el botón del producto \"mochila\" cambia a \"Remove\""
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:18",
+          "story": "SCRUM-7",
+          "name": "Quitar un producto del carrito",
+          "file": "features/SCRUM-7-carrito-de-compras.feature",
+          "line": 18,
+          "acs": [
+            "AC2"
+          ],
+          "tags": [
+            "@SCRUM-7",
+            "@AC2",
+            "@happy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que agregó los productos \"mochila, luz_bicicleta\" al carrito",
+            "Y que abre el carrito",
+            "Cuando quita el producto \"mochila\" desde el carrito",
+            "Entonces el contador del carrito muestra 1",
+            "Y el carrito contiene solo los productos \"luz_bicicleta\""
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:26",
+          "story": "SCRUM-7",
+          "name": "Ver nombre, cantidad y precio de cada producto",
+          "file": "features/SCRUM-7-carrito-de-compras.feature",
+          "line": 26,
+          "acs": [
+            "AC3"
+          ],
+          "tags": [
+            "@SCRUM-7",
+            "@AC3",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@risk-medium"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 3,
+            "probability": 3,
+            "score": 9,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que agregó los productos \"mochila, camiseta_bolt\" al carrito",
+            "Cuando abre el carrito",
+            "Entonces cada producto del carrito muestra nombre, cantidad y precio"
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:32",
+          "story": "SCRUM-7",
+          "name": "El carrito se mantiene al navegar",
+          "file": "features/SCRUM-7-carrito-de-compras.feature",
+          "line": 32,
+          "acs": [
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-7",
+            "@AC4",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@risk-medium"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 3,
+            "probability": 3,
+            "score": 9,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que agregó los productos \"mochila\" al carrito",
+            "Cuando pasa por el detalle del producto \"luz_bicicleta\" y luego abre el carrito",
+            "Entonces el carrito contiene solo los productos \"mochila\""
+          ]
+        },
+        {
+          "id": "features/SCRUM-7-carrito-de-compras.feature:38",
+          "story": "SCRUM-7",
+          "name": "Sin productos no se muestra contador",
+          "file": "features/SCRUM-7-carrito-de-compras.feature",
+          "line": 38,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-7",
+            "@AC5",
+            "@unhappy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@risk-medium"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 3,
+            "probability": 3,
+            "score": 9,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que agregó los productos \"mochila\" al carrito",
+            "Cuando quita el producto \"mochila\" desde el catálogo",
+            "Entonces no se muestra el contador del carrito"
+          ]
+        }
+      ],
+      "metrics": {
+        "acTotal": 5,
+        "acCovered": 5,
+        "acAutomated": 5,
+        "coveragePct": 100,
+        "automationPct": 100,
+        "riskCoveredPct": 100,
+        "riskAutomatedPct": 100,
+        "happy": 4,
+        "unhappy": 1,
+        "automatedScenarios": 5,
+        "manualScenarios": 0,
+        "automatedCases": 5
+      }
+    },
+    {
+      "key": "SCRUM-8",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-8",
+      "summary": "Checkout y confirmación de la orden",
+      "technical": false,
+      "epic": "SCRUM-5",
+      "priority": "Highest",
+      "testTypes": [
+        "a11y",
+        "ui"
+      ],
+      "typesCovered": [
+        "a11y",
+        "ui"
+      ],
+      "risk": {
+        "impact": 5,
+        "probability": 4,
+        "score": 20,
+        "level": "high",
+        "source": "historia"
+      },
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Con nombre, apellido y código postal válidos, el cliente pasa al resumen de la orden.",
+          "scenarios": [
+            "features/SCRUM-8-checkout.feature:14"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 20,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC2",
+          "text": "Si falta nombre, apellido o código postal, se muestra el error del campo faltante y no se avanza.",
+          "scenarios": [
+            "features/SCRUM-8-checkout.feature:19"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 20,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC3",
+          "text": "El resumen muestra el subtotal igual a la suma de los productos, el impuesto y el total = subtotal + impuesto.",
+          "scenarios": [
+            "features/SCRUM-8-checkout.feature:31"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 20,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC4",
+          "text": "Al finalizar, se muestra \"Thank you for your order!\" y el carrito queda vacío.",
+          "scenarios": [
+            "features/SCRUM-8-checkout.feature:38"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 20,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC5",
+          "text": "Cancelar en el resumen regresa al catálogo sin perder el carrito.",
+          "scenarios": [
+            "features/SCRUM-8-checkout.feature:45"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 20,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC6",
+          "text": "El formulario de checkout cumple WCAG 2.1 AA.",
+          "scenarios": [
+            "features/SCRUM-8-checkout.feature:52"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 20,
+          "status": "automatizado"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-8-checkout.feature:14",
+          "story": "SCRUM-8",
+          "name": "Pasar al resumen con datos válidos",
+          "file": "features/SCRUM-8-checkout.feature",
+          "line": 14,
+          "acs": [
+            "AC1"
+          ],
+          "tags": [
+            "@SCRUM-8",
+            "@AC1",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 4,
+            "score": 20,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando completa sus datos como el cliente \"valido\"",
+            "Entonces ve el resumen de la orden"
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:19",
+          "story": "SCRUM-8",
+          "name": "Exigir los datos obligatorios: <caso>",
+          "file": "features/SCRUM-8-checkout.feature",
+          "line": 19,
+          "acs": [
+            "AC2"
+          ],
+          "tags": [
+            "@SCRUM-8",
+            "@AC2",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 3,
+          "risk": {
+            "impact": 5,
+            "probability": 4,
+            "score": 20,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando completa sus datos como el cliente \"<cliente>\"",
+            "Entonces ve el texto \"<mensaje>\"",
+            "Y no avanza al resumen de la orden"
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:31",
+          "story": "SCRUM-8",
+          "name": "Calcular subtotal, impuesto y total",
+          "file": "features/SCRUM-8-checkout.feature",
+          "line": 31,
+          "acs": [
+            "AC3"
+          ],
+          "tags": [
+            "@SCRUM-8",
+            "@AC3",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 4,
+            "score": 20,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando completa sus datos como el cliente \"valido\"",
+            "Entonces el subtotal es la suma de los precios de los productos",
+            "Y el impuesto corresponde a la tasa configurada",
+            "Y el total es el subtotal más el impuesto"
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:38",
+          "story": "SCRUM-8",
+          "name": "Finalizar la compra",
+          "file": "features/SCRUM-8-checkout.feature",
+          "line": 38,
+          "acs": [
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-8",
+            "@AC4",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 4,
+            "score": 20,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que completó sus datos como el cliente \"valido\"",
+            "Cuando finaliza la compra",
+            "Entonces ve el texto \"checkout.ordenCompleta\"",
+            "Y no se muestra el contador del carrito"
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:45",
+          "story": "SCRUM-8",
+          "name": "Cancelar en el resumen conserva el carrito",
+          "file": "features/SCRUM-8-checkout.feature",
+          "line": 45,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-8",
+            "@AC5",
+            "@unhappy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 4,
+            "probability": 4,
+            "score": 16,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado que completó sus datos como el cliente \"valido\"",
+            "Cuando cancela en el resumen de la orden",
+            "Entonces ve el catálogo de productos",
+            "Y el contador del carrito muestra 2"
+          ]
+        },
+        {
+          "id": "features/SCRUM-8-checkout.feature:52",
+          "story": "SCRUM-8",
+          "name": "El formulario de checkout cumple WCAG 2.1 AA",
+          "file": "features/SCRUM-8-checkout.feature",
+          "line": 52,
+          "acs": [
+            "AC6"
+          ],
+          "tags": [
+            "@SCRUM-8",
+            "@AC6",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@a11y",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "a11y"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 4,
+            "probability": 4,
+            "score": 16,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Entonces la página no tiene violaciones de accesibilidad críticas ni serias"
+          ]
+        }
+      ],
+      "metrics": {
+        "acTotal": 6,
+        "acCovered": 6,
+        "acAutomated": 6,
+        "coveragePct": 100,
+        "automationPct": 100,
+        "riskCoveredPct": 100,
+        "riskAutomatedPct": 100,
+        "happy": 4,
+        "unhappy": 2,
+        "automatedScenarios": 6,
+        "manualScenarios": 0,
+        "automatedCases": 8
+      }
+    },
+    {
+      "key": "SCRUM-9",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-9",
+      "summary": "Ordenar el catálogo de productos",
+      "technical": false,
+      "epic": "SCRUM-5",
+      "priority": "Low",
+      "testTypes": [
+        "ui",
+        "visual"
+      ],
+      "typesCovered": [
+        "mobile",
+        "ui",
+        "visual"
+      ],
+      "risk": {
+        "impact": 2,
+        "probability": 2,
+        "score": 4,
+        "level": "low",
+        "source": "historia"
+      },
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "Ordenar por \"Name (A to Z)\" muestra los productos en orden alfabético ascendente.",
+          "scenarios": [
+            "features/SCRUM-9-ordenar-catalogo.feature:12"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "low",
+          "score": 4,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC2",
+          "text": "Ordenar por \"Name (Z to A)\" muestra los productos en orden alfabético descendente.",
+          "scenarios": [
+            "features/SCRUM-9-ordenar-catalogo.feature:12"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "low",
+          "score": 4,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC3",
+          "text": "Ordenar por \"Price (low to high)\" muestra los precios de menor a mayor.",
+          "scenarios": [
+            "features/SCRUM-9-ordenar-catalogo.feature:12",
+            "features/SCRUM-9-ordenar-catalogo.feature:44"
+          ],
+          "automated": 2,
+          "manual": 0,
+          "risk": "low",
+          "score": 4,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC4",
+          "text": "Ordenar por \"Price (high to low)\" muestra los precios de mayor a menor.",
+          "scenarios": [
+            "features/SCRUM-9-ordenar-catalogo.feature:12"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "low",
+          "score": 4,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC5",
+          "text": "La experiencia de ordenamiento se ve correcta en pantallas móviles (revisión exploratoria).",
+          "scenarios": [
+            "features/SCRUM-9-ordenar-catalogo.feature:37"
+          ],
+          "automated": 0,
+          "manual": 1,
+          "risk": "low",
+          "score": 4,
+          "status": "solo-manual"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:12",
+          "story": "SCRUM-9",
+          "name": "Ordenar por <criterio> <sentido>",
+          "file": "features/SCRUM-9-ordenar-catalogo.feature",
+          "line": 12,
+          "acs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-9",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@ui",
+            "@risk-low",
+            "@AC1",
+            "@AC2",
+            "@AC3",
+            "@AC4"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "ui"
+          ],
+          "cases": 4,
+          "risk": {
+            "impact": 1,
+            "probability": 2,
+            "score": 2,
+            "level": "low"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando ordena el catálogo por \"<opcion>\"",
+            "Entonces los productos quedan ordenados por <criterio> <sentido>"
+          ]
+        },
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:37",
+          "story": "SCRUM-9",
+          "name": "Revisar la experiencia de ordenamiento en móviles",
+          "file": "features/SCRUM-9-ordenar-catalogo.feature",
+          "line": 37,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-9",
+            "@AC5",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@manual",
+            "@exploratory",
+            "@mobile",
+            "@risk-low"
+          ],
+          "path": "happy",
+          "execution": "manual",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "mobile"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 1,
+            "probability": 2,
+            "score": 2,
+            "level": "low"
+          },
+          "recommendedExecution": "manual",
+          "steps": [
+            "Dado que el cliente usa un teléfono en vertical",
+            "Cuando cambia el orden del catálogo varias veces",
+            "Entonces el control de orden es fácil de usar con el dedo",
+            "Y la lista se ve completa y legible"
+          ]
+        },
+        {
+          "id": "features/SCRUM-9-ordenar-catalogo.feature:44",
+          "story": "SCRUM-9",
+          "name": "El catálogo ordenado por precio mantiene su diseño aprobado",
+          "file": "features/SCRUM-9-ordenar-catalogo.feature",
+          "line": 44,
+          "acs": [
+            "AC3"
+          ],
+          "tags": [
+            "@SCRUM-9",
+            "@AC3",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@visual",
+            "@risk-low"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "visual"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 1,
+            "probability": 2,
+            "score": 2,
+            "level": "low"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando ordena el catálogo por \"Price (low to high)\"",
+            "Entonces la página coincide con la línea base visual \"catalogo-precio-ascendente\""
+          ]
+        }
+      ],
+      "metrics": {
+        "acTotal": 5,
+        "acCovered": 5,
+        "acAutomated": 4,
+        "coveragePct": 100,
+        "automationPct": 80,
+        "riskCoveredPct": 100,
+        "riskAutomatedPct": 80,
+        "happy": 3,
+        "unhappy": 0,
+        "automatedScenarios": 2,
+        "manualScenarios": 1,
+        "automatedCases": 5
+      }
+    },
+    {
+      "key": "SCRUM-10",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-10",
+      "summary": "[Técnica] API de catálogo de productos",
+      "technical": true,
+      "epic": "SCRUM-5",
+      "priority": "High",
+      "testTypes": [
+        "api",
+        "perf"
+      ],
+      "typesCovered": [
+        "api",
+        "perf"
+      ],
+      "risk": {
+        "impact": 4,
+        "probability": 3,
+        "score": 12,
+        "level": "medium",
+        "source": "historia"
+      },
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "GET /products devuelve 200 con `products`, `total`, `skip` y `limit`, y cada producto cumple el esquema (id, title, price > 0, category).",
+          "scenarios": [
+            "features/SCRUM-10-api-catalogo.feature:9"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC2",
+          "text": "GET /products?limit=N&skip=M respeta la paginación indicada.",
+          "scenarios": [
+            "features/SCRUM-10-api-catalogo.feature:15"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "medium",
+          "score": 12,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC3",
+          "text": "GET /products/search?q=texto devuelve solo productos cuyo título o descripción contienen el texto.",
+          "scenarios": [
+            "features/SCRUM-10-api-catalogo.feature:26"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "medium",
+          "score": 12,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC4",
+          "text": "GET /products/{id} con un id inexistente devuelve 404 con un mensaje de error.",
+          "scenarios": [
+            "features/SCRUM-10-api-catalogo.feature:37"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "medium",
+          "score": 12,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC5",
+          "text": "POST /auth/login con credenciales válidas devuelve un accessToken; con credenciales inválidas devuelve 400.",
+          "scenarios": [
+            "features/SCRUM-10-api-catalogo.feature:43",
+            "features/SCRUM-10-api-catalogo.feature:49"
+          ],
+          "automated": 2,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        },
+        {
+          "id": "AC6",
+          "text": "Con 20 usuarios virtuales durante 1 minuto, el p95 de GET /products es menor a 800 ms y la tasa de error menor a 1 %.",
+          "scenarios": [
+            "features/SCRUM-10-api-catalogo.feature:54"
+          ],
+          "automated": 1,
+          "manual": 0,
+          "risk": "high",
+          "score": 15,
+          "status": "automatizado"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:9",
+          "story": "SCRUM-10",
+          "name": "Listar productos con el contrato acordado",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 9,
+          "acs": [
+            "AC1"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC1",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "api"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando consulto la lista de productos",
+            "Entonces la respuesta tiene estado 200",
+            "Y la lista cumple el contrato de productos"
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:15",
+          "story": "SCRUM-10",
+          "name": "Respetar la paginación: página <pagina>",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 15,
+          "acs": [
+            "AC2"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC2",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@risk-medium"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "api"
+          ],
+          "cases": 2,
+          "risk": {
+            "impact": 3,
+            "probability": 3,
+            "score": 9,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando consulto la página de productos \"<pagina>\"",
+            "Entonces la respuesta tiene estado 200",
+            "Y la paginación coincide con lo solicitado"
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:26",
+          "story": "SCRUM-10",
+          "name": "Buscar productos por texto: <termino>",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 26,
+          "acs": [
+            "AC3"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC3",
+            "@happy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@risk-medium"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "api"
+          ],
+          "cases": 2,
+          "risk": {
+            "impact": 3,
+            "probability": 3,
+            "score": 9,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando busco productos con el término \"<termino>\"",
+            "Entonces la respuesta tiene estado 200",
+            "Y todos los resultados contienen el término buscado"
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:37",
+          "story": "SCRUM-10",
+          "name": "Pedir un producto inexistente",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 37,
+          "acs": [
+            "AC4"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC4",
+            "@unhappy",
+            "@regression",
+            "@non-critical",
+            "@automated",
+            "@risk-medium"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": false,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "api"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 3,
+            "probability": 3,
+            "score": 9,
+            "level": "medium"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando consulto un producto que no existe",
+            "Entonces la respuesta tiene estado 404",
+            "Y la respuesta trae un mensaje de error"
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:43",
+          "story": "SCRUM-10",
+          "name": "Obtener un token con credenciales válidas",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 43,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC5",
+            "@happy",
+            "@smoke",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "smoke",
+            "regression"
+          ],
+          "types": [
+            "api"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicio sesión en la API como \"valido\"",
+            "Entonces la respuesta tiene estado 200",
+            "Y recibo un token de acceso"
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:49",
+          "story": "SCRUM-10",
+          "name": "Rechazar credenciales inválidas en la API",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 49,
+          "acs": [
+            "AC5"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC5",
+            "@unhappy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@risk-high"
+          ],
+          "path": "unhappy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "api"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Cuando inicio sesión en la API como \"invalido\"",
+            "Entonces la respuesta tiene estado 400"
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:54",
+          "story": "SCRUM-10",
+          "name": "Mantener el p95 bajo carga",
+          "file": "features/SCRUM-10-api-catalogo.feature",
+          "line": 54,
+          "acs": [
+            "AC6"
+          ],
+          "tags": [
+            "@SCRUM-10",
+            "@api",
+            "@AC6",
+            "@happy",
+            "@regression",
+            "@critical-path",
+            "@automated",
+            "@perf",
+            "@k6",
+            "@risk-high"
+          ],
+          "path": "happy",
+          "execution": "automated",
+          "critical": true,
+          "suites": [
+            "regression"
+          ],
+          "types": [
+            "api",
+            "perf"
+          ],
+          "cases": 1,
+          "risk": {
+            "impact": 5,
+            "probability": 3,
+            "score": 15,
+            "level": "high"
+          },
+          "recommendedExecution": "automated",
+          "steps": [
+            "Dado un perfil de carga de 20 usuarios virtuales durante 1 minuto",
+            "Cuando se consulta el listado de productos de forma continua",
+            "Entonces el p95 de respuesta es menor a 800 ms",
+            "Y la tasa de error es menor a 1 %"
+          ]
+        }
+      ],
+      "metrics": {
+        "acTotal": 6,
+        "acCovered": 6,
+        "acAutomated": 6,
+        "coveragePct": 100,
+        "automationPct": 100,
+        "riskCoveredPct": 100,
+        "riskAutomatedPct": 100,
+        "happy": 5,
+        "unhappy": 2,
+        "automatedScenarios": 7,
+        "manualScenarios": 0,
+        "automatedCases": 9
+      }
+    }
+  ],
+  "findings": [
+    {
+      "level": "warning",
+      "story": "SCRUM-9",
+      "message": "SCRUM-9 no tiene escenarios @unhappy (caminos de error)"
+    }
+  ],
+  "totals": {
+    "stories": 5,
+    "errors": 0,
+    "warnings": 1,
+    "acTotal": 29,
+    "acCovered": 29,
+    "acAutomated": 28,
+    "coveragePct": 100,
+    "automationPct": 96.6,
+    "riskCoveredPct": 100,
+    "riskAutomatedPct": 99,
+    "happy": 20,
+    "unhappy": 8,
+    "automatedScenarios": 27,
+    "manualScenarios": 1,
+    "automatedCases": 35
+  },
+  "riskMatrix": [
+    {
+      "impact": 5,
+      "probability": 3,
+      "scenarios": 10
+    },
+    {
+      "impact": 4,
+      "probability": 3,
+      "scenarios": 3
+    },
+    {
+      "impact": 3,
+      "probability": 3,
+      "scenarios": 6
+    },
+    {
+      "impact": 5,
+      "probability": 4,
+      "scenarios": 4
+    },
+    {
+      "impact": 4,
+      "probability": 4,
+      "scenarios": 2
+    },
+    {
+      "impact": 1,
+      "probability": 2,
+      "scenarios": 3
+    }
+  ]
+}

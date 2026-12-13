@@ -1,0 +1,62 @@
+[
+  {
+    "id": "49044219687",
+    "date": "2026-12-13T00:13:10.871Z",
+    "event": "push",
+    "environment": "qa",
+    "projects": "all",
+    "grep": "",
+    "sha": "1f05df7",
+    "url": "https://github.com/yatzer507/qalidai-tests/actions/runs/49044219687",
+    "totals": {
+      "passed": 79,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "coverage": {
+      "stories": 5,
+      "errors": 0,
+      "warnings": 1,
+      "acTotal": 29,
+      "acCovered": 29,
+      "acAutomated": 28,
+      "coveragePct": 100,
+      "automationPct": 96.6,
+      "riskCoveredPct": 100,
+      "riskAutomatedPct": 99,
+      "happy": 20,
+      "unhappy": 8,
+      "automatedScenarios": 27,
+      "manualScenarios": 1,
+      "automatedCases": 35
+    },
+    "stories": [
+      {
+        "key": "SCRUM-6",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-7",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-8",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-9",
+        "status": "passed",
+        "riskMitigatedPct": 80
+      },
+      {
+        "key": "SCRUM-10",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      }
+    ]
+  }
+]
