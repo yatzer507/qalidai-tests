@@ -41,7 +41,7 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 - Nada de datos de prueba en el código: los escenarios usan alias (`"estandar"`, `"mochila"`, `"login.usuarioBloqueado"`) que se resuelven en
   `data/<ambiente>/*.json`. Secretos con `${VARIABLE}` o `${VARIABLE:-defecto}` dentro de esos JSON.
 - URLs solo en `config/environments/<ambiente>.json` o en `BASE_URL` / `API_BASE_URL`. ESLint falla con URLs escritas en código.
-- Agrega cada dato nuevo a los tres ambientes (dev, qa, staging).
+- Agrega cada dato nuevo a los tres ambientes (dev, qa, staging). `npm run data:check` (en `npm run check`) lo verifica.
 
 ## Código
 
@@ -55,6 +55,8 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 - Inestables: `npm run estabilidad` usa el historial del dashboard; un escenario inestable lleva `@flaky` (cuarentena: fuera de
   los PR, dentro de la regresión nocturna) hasta que se repare. Nunca borres un escenario por inestable.
 - Todo helper de `tools/` y `src/support` o `src/data` lleva pruebas unitarias en `unit/*.test.ts` (`npm run test:unit`).
+  Las de los helpers con lógica de decisión se miden con mutation testing (`npm run test:mutation`, Stryker, umbral 65 %):
+  si agregas uno, súmalo a `mutate` en `stryker.config.mjs`.
 - Calidad del código: ESLint estricto + SonarJS (complejidad cognitiva ≤ 20, anidamiento ≤ 4, parámetros ≤ 5, regex sin backtracking).
 - Antes de terminar: `npm run check` (ESLint, gherkin-lint, k6-lint, markdownlint, typecheck, prettier, unitarias y cobertura) debe pasar.
 
@@ -75,6 +77,7 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
   `reports/exploratorio/` y subtarea `[Exploración]` con `npm run jira:exploracion`.
 - `qa-failure-triager`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
   las pruebas rotas con el healer. Solo el producto abre bugs en Jira.
+- `qa-data-steward`: datos de prueba coherentes entre ambientes, alias nuevos realistas, huérfanos y secretos (`npm run data:check`).
 - `qa-release-gate`: semáforo de salida por historia y sprint (`npm run release:gate`, `npm run release:publish`); no cambia pruebas.
 - `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven. Nunca aprueba ni fusiona.
 - Servidores MCP: `.mcp.json`.

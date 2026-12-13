@@ -12,6 +12,8 @@ export interface ScenarioInfo {
   name: string;
   keyword: string;
   steps: string[];
+  /** Texto de cada paso sin la palabra clave (para compararlo con las definiciones). */
+  stepTexts: string[];
   /** Tags del escenario (incluye Feature/Rule). */
   tags: string[];
   /** Si es un Esquema: un grupo por bloque de Ejemplos, con sus tags efectivos y cuántas filas tiene. */
@@ -49,6 +51,7 @@ export function loadScenarios(dir = FEATURES_DIR): ScenarioInfo[] {
         name: scenario.name,
         keyword: scenario.keyword,
         steps: scenario.steps.map((s) => `${s.keyword.trim()} ${s.text}`),
+        stepTexts: scenario.steps.map((s) => s.text),
         tags,
         examples: scenario.examples.map((ex) => ({
           name: ex.name,

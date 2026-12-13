@@ -136,6 +136,18 @@ motivos). Corre en cada ejecución del CI y el dashboard lo muestra en "Salida".
 
 Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.feature`, `perf/SCRUM-40-carritos.k6.js`).
 
+## Pruebas afectadas, datos y mutation testing
+
+- **Pruebas afectadas por PR:** en un pull request el CI corre `npm run afectadas`, que mira los archivos cambiados y
+  ejecuta solo las historias tocadas (features, requisitos y los pasos que usan sus escenarios). Page objects, datos,
+  configuración o dependencias corren todo; solo documentación no corre pruebas. La etiqueta `qa-completo` en el PR
+  fuerza la suite completa. La regresión programada y las ejecuciones manuales siempre corren todo.
+- **Datos:** `npm run data:check` falla si un archivo o una clave de `data/` no existe en los tres ambientes o cambia de
+  tipo, y lista las variables `${VAR}` sin defecto que deben existir como secreto. El agente `qa-data-steward` los mantiene.
+- **Mutation testing:** `npm run test:mutation` (Stryker) cambia la lógica de los helpers y comprueba que las unitarias lo
+  detecten. Corre los lunes en `mutation.yml` (o a pedido); informe en el artefacto `mutation` y tabla en el resumen.
+  Puntaje inicial 75 %; el job falla por debajo de 65 %.
+
 ## Seguridad y pruebas exploratorias
 
 - **Seguridad funcional:** los escenarios `@security` corren en el proyecto `security` de Playwright

@@ -1,0 +1,42 @@
+name: Mutation testing (Stryker)
+
+# Mide si las unitarias de los helpers detectan cambios en la lógica (mutantes). Semanal y a pedido: tarda ~5 minutos.
+on:
+  schedule:
+    - cron: '0 11 * * 1' # lunes 6:00 hora de Panamá
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    name: Stryker sobre tools/lib y src/support
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Mutation testing
+        run: npm run -s test:mutation
+      - name: Resumen
+        if: ${{ !cancelled() }}
+        run: |
+          f=reports/mutation/mutation.json
+          [ -f "$f" ] || exit 0
+          {
+            echo "## Mutation testing"
+            echo ""
+            echo "| Archivo | Mutantes | Sobrevivieron | Puntaje |"
+            echo "| --- | --- | --- | --- |"
+            jq -r '.files | to_entries[] | .key as $k | .value.mutants as $m
+              | ($m | map(select(.status == "Killed" or .status == "Timeout")) | length) as $killed
+              | ($m | map(select(.status == "Survived" or .status == "NoCoverage")) | length) as $alive
+              | "| \($k) | \($m | length) | \($alive) | \(if ($m|length) > 0 then ($killed * 100 / ($m | length) | floor) else 0 end) % |"' "$f"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: mutation
+          path: reports/mutation/
+          if-no-files-found: ignore

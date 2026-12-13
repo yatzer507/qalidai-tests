@@ -9,4 +9,5 @@ playwright-report/
 blob-report/
 playwright/.cache/
 .DS_Store
+.stryker-tmp/
 .dashboard-data/
