@@ -39,6 +39,8 @@ export default defineConfig({
   snapshotPathTemplate: 'snapshots/{platform}/{projectName}/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: env.isCI,
+  // Cuarentena: los escenarios @flaky (npm run estabilidad) no bloquean los PR; la regresión nocturna los incluye.
+  grepInvert: process.env.QA_CUARENTENA === 'incluir' ? undefined : /@flaky\b/,
   retries: env.isCI ? env.retries.ci : env.retries.local,
   workers: env.isCI ? 2 : undefined,
   outputDir: 'test-results',

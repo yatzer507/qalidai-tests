@@ -58,6 +58,8 @@ env:
   SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
   API_USER: ${{ secrets.API_USER }}
   API_PASSWORD: ${{ secrets.API_PASSWORD }}
+  # La regresión programada también corre los escenarios en cuarentena (@flaky).
+  QA_CUARENTENA: ${{ github.event_name == 'schedule' && 'incluir' || '' }}
 
 jobs:
   quality:
@@ -189,7 +191,10 @@ jobs:
         if: ${{ !cancelled() }}
       - name: Comparar con la línea base (perf/baselines)
         if: ${{ !cancelled() }}
-        run: npm run -s perf:compare | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          npm run -s perf:compare | tee -a "$GITHUB_STEP_SUMMARY"
+          # Resumen crudo para crear o revisar perf/baselines (npm run perf:compare -- --update).
+          cat reports/k6/[A-Z]*-[0-9]*.json 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -235,6 +240,16 @@ jobs:
           npm run -s triage | tee -a "$GITHUB_STEP_SUMMARY"
           heal=$(jq '[.items[]? | select(.category == "prueba")] | length' reports/triage/triage.json 2>/dev/null || echo 0)
           echo "heal=$([ "${heal:-0}" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Estabilidad (cuarentena) y semáforo de salida
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .dashboard-data/qa
+          gh api "repos/${GITHUB_REPOSITORY}/contents/qa/history.json?ref=dashboard-data" \
+            -H "Accept: application/vnd.github.raw" > .dashboard-data/qa/history.json 2>/dev/null \
+            || echo '[]' > .dashboard-data/qa/history.json
+          npm run -s estabilidad | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run -s release:gate | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Reporte Allure
         run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
       - uses: actions/upload-artifact@v4
@@ -243,6 +258,8 @@ jobs:
           path: |
             reports/coverage/
             reports/triage/
+            reports/estabilidad/
+            reports/release/
             reports/allure/
           retention-days: 30
       - name: Publicar en Jira
@@ -288,6 +305,7 @@ jobs:
             else
               git init --quiet -b dashboard-data site && git -C site remote add origin "$remote"
             fi
+            npm run -s release:gate > /dev/null
             npx tsx tools/quality/publish-dashboard.ts site
             git -C site config user.name "github-actions[bot]"
             git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"

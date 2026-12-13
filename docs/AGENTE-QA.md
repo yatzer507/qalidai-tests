@@ -103,6 +103,24 @@ La regresión programada del CI (`ci.yml`, días hábiles 5:00 hora de Panamá) 
 
 Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal`.
 
+## Inestables y cuarentena
+
+En cada ejecución, `npm run estabilidad` compara el resultado de cada escenario con las últimas 10 ejecuciones del
+historial del dashboard (`qa/history.json`). Un escenario que alterna pasa y falla 2 veces, o que pasa al reintentar
+2 veces, es inestable (umbrales en `config/qa-rules.json`, bloque `stability`).
+
+1. El escenario recibe `@flaky`: deja de bloquear los PR (`grepInvert` en `playwright.config.ts`) y sigue en la regresión
+   nocturna (`QA_CUARENTENA=incluir`), así no se pierde de vista.
+2. `qa-failure-triager` busca la causa y lo repara; al repararlo se quita `@flaky`.
+3. El dashboard lo lista en "Inestables" y el semáforo de salida lo cuenta como amarillo.
+
+## Semáforo de salida
+
+`npm run release:gate` responde "¿podemos salir?" por historia y para el conjunto (rojo, amarillo o verde, con los
+motivos). Corre en cada ejecución del CI y el dashboard lo muestra en "Salida". Al cerrar el sprint, el agente
+`qa-release-gate` lo arma con datos frescos, escribe `reports/agent/salida.md` y lo publica en la épica de Jira
+(`npm run release:publish`).
+
 ## Agentes por tipo de prueba
 
 | Tipo         | Agente                                                                                                  | Herramientas                                             |
@@ -111,6 +129,7 @@ Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal
 | API          | `qa-api-tester`                                                                                         | `npm run api:probe`, zod, `request` de Playwright        |
 | Rendimiento  | `qa-perf-engineer`                                                                                      | MCP `k6`, skills de k6, `npm run perf:compare`           |
 | Fallos       | `qa-failure-triager`                                                                                    | `npm run triage`, traces, healer                         |
+| Salida       | `qa-release-gate`                                                                                       | `npm run release:gate`, `npm run release:publish`        |
 | Revisión     | `qa-reviewer`                                                                                           | `gh pr diff`, `gh pr comment` (workflow `qa-review.yml`) |
 
 Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.feature`, `perf/SCRUM-40-carritos.k6.js`).

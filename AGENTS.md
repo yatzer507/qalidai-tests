@@ -52,6 +52,8 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 - Evidencia: captura siempre; video y trace al fallar (`EVIDENCE_LEVEL=completa` los deja siempre). El fixture `evidence` adjunta consola,
   red, intercambios de API (con secretos enmascarados), snapshot de la BD simulada (`db`) y la copia en el S3 simulado (`EVIDENCE_S3=mock`).
   `npm run jira:sync` sube a cada `[Caso]` la evidencia de su última ejecución y abre bugs con plantilla ISTQB.
+- Inestables: `npm run estabilidad` usa el historial del dashboard; un escenario inestable lleva `@flaky` (cuarentena: fuera de
+  los PR, dentro de la regresión nocturna) hasta que se repare. Nunca borres un escenario por inestable.
 - Todo helper de `tools/` y `src/support` o `src/data` lleva pruebas unitarias en `unit/*.test.ts` (`npm run test:unit`).
 - Calidad del código: ESLint estricto + SonarJS (complejidad cognitiva ≤ 20, anidamiento ≤ 4, parámetros ≤ 5, regex sin backtracking).
 - Antes de terminar: `npm run check` (ESLint, gherkin-lint, k6-lint, markdownlint, typecheck, prettier, unitarias y cobertura) debe pasar.
@@ -69,5 +71,6 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
   `perf/baselines/`. Usa el servidor MCP `k6` (`k6 x mcp`) y las skills de `k6 x agent init claude-code`.
 - `qa-failure-triager`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
   las pruebas rotas con el healer. Solo el producto abre bugs en Jira.
+- `qa-release-gate`: semáforo de salida por historia y sprint (`npm run release:gate`, `npm run release:publish`); no cambia pruebas.
 - `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven. Nunca aprueba ni fusiona.
 - Servidores MCP: `.mcp.json`.
