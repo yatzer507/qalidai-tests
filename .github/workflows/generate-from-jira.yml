@@ -84,7 +84,7 @@ jobs:
       - name: Rama de la historia (la misma en las dos fases)
         id: branch
         run: |
-          name="qa/$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr 'A-Z' 'a-z')"
+          name="qa/$(echo "$ISSUE_KEYS" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')"
           if git ls-remote --exit-code --heads origin "$name" > /dev/null; then
             git fetch origin "$name" && git checkout -B "$name" FETCH_HEAD
           else
