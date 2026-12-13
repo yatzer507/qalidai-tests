@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:01:48.521Z",
+  "generatedAt": "2026-12-13T17:15:58.997Z",
   "environment": "qa",
   "stories": [
     {
@@ -70,58 +70,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 627,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-d6190-ón-con-credenciales-válidas-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/1-ui-chromium-screenshot.png",
+                  "bytes": 238192
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/1-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/2-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/2-red.log"
+                  "url": "qa/runs/49139029534/evidencias/3-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1260,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-d6190-ón-con-credenciales-válidas-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/4-ui-firefox-screenshot.png",
+                  "bytes": 285523
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/3-red.log"
+                  "url": "qa/runs/49139029534/evidencias/5-ui-firefox-red.log",
+                  "bytes": 987
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1118,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-d6190-ón-con-credenciales-válidas-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/6-ui-webkit-screenshot.png",
+                  "bytes": 721471
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/4-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/7-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/5-red.log"
+                  "url": "qa/runs/49139029534/evidencias/8-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -138,58 +152,66 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 558,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-f6df4-r-una-contraseña-incorrecta-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/9-ui-chromium-screenshot.png",
+                  "bytes": 32327
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/6-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/7-red.log"
+                  "url": "qa/runs/49139029534/evidencias/10-ui-chromium-consola.log",
+                  "bytes": 102
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1142,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-f6df4-r-una-contraseña-incorrecta-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/11-ui-firefox-screenshot.png",
+                  "bytes": 44421
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/8-red.log"
+                  "url": "qa/runs/49139029534/evidencias/12-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 864,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-f6df4-r-una-contraseña-incorrecta-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/13-ui-webkit-screenshot.png",
+                  "bytes": 100006
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/9-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/14-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/10-red.log"
+                  "url": "qa/runs/49139029534/evidencias/15-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -206,58 +228,66 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 582,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-aa3de-gue-mayúsculas-y-minúsculas-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/16-ui-chromium-screenshot.png",
+                  "bytes": 32576
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/11-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/12-red.log"
+                  "url": "qa/runs/49139029534/evidencias/17-ui-chromium-consola.log",
+                  "bytes": 102
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1080,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-aa3de-gue-mayúsculas-y-minúsculas-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/18-ui-firefox-screenshot.png",
+                  "bytes": 44736
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/13-red.log"
+                  "url": "qa/runs/49139029534/evidencias/19-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 877,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-aa3de-gue-mayúsculas-y-minúsculas-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/20-ui-webkit-screenshot.png",
+                  "bytes": 99716
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/14-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/21-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/15-red.log"
+                  "url": "qa/runs/49139029534/evidencias/22-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -274,58 +304,66 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 550,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-3178c-ceso-a-un-usuario-bloqueado-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/23-ui-chromium-screenshot.png",
+                  "bytes": 30856
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/16-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/17-red.log"
+                  "url": "qa/runs/49139029534/evidencias/24-ui-chromium-consola.log",
+                  "bytes": 102
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1060,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-3178c-ceso-a-un-usuario-bloqueado-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/25-ui-firefox-screenshot.png",
+                  "bytes": 41961
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/18-red.log"
+                  "url": "qa/runs/49139029534/evidencias/26-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 900,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-3178c-ceso-a-un-usuario-bloqueado-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/27-ui-webkit-screenshot.png",
+                  "bytes": 95775
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/19-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/28-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/20-red.log"
+                  "url": "qa/runs/49139029534/evidencias/29-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -342,116 +380,132 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 558,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-6f7ab-ligatorio-vacío-sin-usuario-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/30-ui-chromium-screenshot.png",
+                  "bytes": 28599
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/21-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/22-red.log"
+                  "url": "qa/runs/49139029534/evidencias/31-ui-chromium-consola.log",
+                  "bytes": 102
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 556,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-68ae3-obligatorio-vacío-sin-clave-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/32-ui-chromium-screenshot.png",
+                  "bytes": 29990
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/23-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/24-red.log"
+                  "url": "qa/runs/49139029534/evidencias/33-ui-chromium-consola.log",
+                  "bytes": 102
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1111,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-6f7ab-ligatorio-vacío-sin-usuario-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/34-ui-firefox-screenshot.png",
+                  "bytes": 39443
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/25-red.log"
+                  "url": "qa/runs/49139029534/evidencias/35-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1229,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-68ae3-obligatorio-vacío-sin-clave-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/36-ui-firefox-screenshot.png",
+                  "bytes": 41079
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/26-red.log"
+                  "url": "qa/runs/49139029534/evidencias/37-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 805,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-6f7ab-ligatorio-vacío-sin-usuario-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/38-ui-webkit-screenshot.png",
+                  "bytes": 89738
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/27-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/39-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/28-red.log"
+                  "url": "qa/runs/49139029534/evidencias/40-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 905,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-68ae3-obligatorio-vacío-sin-clave-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/41-ui-webkit-screenshot.png",
+                  "bytes": 94721
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/29-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/42-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/30-red.log"
+                  "url": "qa/runs/49139029534/evidencias/43-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -468,58 +522,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1613,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-08b35-catálogo-con-el-botón-atrás-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/44-ui-chromium-screenshot.png",
+                  "bytes": 33500
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/31-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/45-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/32-red.log"
+                  "url": "qa/runs/49139029534/evidencias/46-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 2389,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-08b35-catálogo-con-el-botón-atrás-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/47-ui-firefox-screenshot.png",
+                  "bytes": 44516
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/33-red.log"
+                  "url": "qa/runs/49139029534/evidencias/48-ui-firefox-red.log",
+                  "bytes": 859
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 2117,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-08b35-catálogo-con-el-botón-atrás-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/49-ui-webkit-screenshot.png",
+                  "bytes": 101608
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/34-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/50-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/35-red.log"
+                  "url": "qa/runs/49139029534/evidencias/51-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -536,26 +604,32 @@
             {
               "project": "a11y",
               "status": "passed",
+              "duration": 1165,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "axe-results",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/36-axe-results"
+                  "url": "qa/runs/49139029534/evidencias/52-a11y-axe-results.json",
+                  "bytes": 64278
                 },
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-a43e4-e-sesión-cumple-WCAG-2-1-AA-a11y/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/53-a11y-screenshot.png",
+                  "bytes": 24827
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/37-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/54-a11y-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/38-red.log"
+                  "url": "qa/runs/49139029534/evidencias/55-a11y-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -572,21 +646,26 @@
             {
               "project": "visual",
               "status": "passed",
+              "duration": 860,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-6-inicio-de-a8403-mantiene-su-diseño-aprobado-visual/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/56-visual-screenshot.png",
+                  "bytes": 24827
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/39-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/57-visual-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/40-red.log"
+                  "url": "qa/runs/49139029534/evidencias/58-visual-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -648,58 +727,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 883,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-73ef3--los-productos-del-catálogo-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/59-ui-chromium-screenshot.png",
+                  "bytes": 213410
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/41-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/60-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/42-red.log"
+                  "url": "qa/runs/49139029534/evidencias/61-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1822,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-73ef3--los-productos-del-catálogo-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/62-ui-firefox-screenshot.png",
+                  "bytes": 278740
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/43-red.log"
+                  "url": "qa/runs/49139029534/evidencias/63-ui-firefox-red.log",
+                  "bytes": 613
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1339,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-73ef3--los-productos-del-catálogo-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/64-ui-webkit-screenshot.png",
+                  "bytes": 674198
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/44-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/65-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/45-red.log"
+                  "url": "qa/runs/49139029534/evidencias/66-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -716,58 +809,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 841,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-28a59-tar-un-producto-del-carrito-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/67-ui-chromium-screenshot.png",
+                  "bytes": 40365
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/46-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/68-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/47-red.log"
+                  "url": "qa/runs/49139029534/evidencias/69-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1570,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-28a59-tar-un-producto-del-carrito-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/70-ui-firefox-screenshot.png",
+                  "bytes": 50466
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/48-red.log"
+                  "url": "qa/runs/49139029534/evidencias/71-ui-firefox-red.log",
+                  "bytes": 361
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1370,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-28a59-tar-un-producto-del-carrito-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/72-ui-webkit-screenshot.png",
+                  "bytes": 126286
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/49-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/73-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/50-red.log"
+                  "url": "qa/runs/49139029534/evidencias/74-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -784,58 +891,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 908,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-990a1-d-y-precio-de-cada-producto-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/75-ui-chromium-screenshot.png",
+                  "bytes": 47819
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/51-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/76-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/52-red.log"
+                  "url": "qa/runs/49139029534/evidencias/77-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1454,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-990a1-d-y-precio-de-cada-producto-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/78-ui-firefox-screenshot.png",
+                  "bytes": 57127
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/53-red.log"
+                  "url": "qa/runs/49139029534/evidencias/79-ui-firefox-red.log",
+                  "bytes": 489
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1346,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-990a1-d-y-precio-de-cada-producto-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/80-ui-webkit-screenshot.png",
+                  "bytes": 138605
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/54-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/81-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/55-red.log"
+                  "url": "qa/runs/49139029534/evidencias/82-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -852,58 +973,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 906,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-d9e51-rito-se-mantiene-al-navegar-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/83-ui-chromium-screenshot.png",
+                  "bytes": 39501
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/56-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/84-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/57-red.log"
+                  "url": "qa/runs/49139029534/evidencias/85-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1575,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-d9e51-rito-se-mantiene-al-navegar-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/86-ui-firefox-screenshot.png",
+                  "bytes": 49075
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/58-red.log"
+                  "url": "qa/runs/49139029534/evidencias/87-ui-firefox-red.log",
+                  "bytes": 987
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1526,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-d9e51-rito-se-mantiene-al-navegar-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/88-ui-webkit-screenshot.png",
+                  "bytes": 125155
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/59-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/89-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/60-red.log"
+                  "url": "qa/runs/49139029534/evidencias/90-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -920,58 +1055,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 749,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-3c787-ctos-no-se-muestra-contador-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/91-ui-chromium-screenshot.png",
+                  "bytes": 238284
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/61-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/92-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/62-red.log"
+                  "url": "qa/runs/49139029534/evidencias/93-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1486,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-3c787-ctos-no-se-muestra-contador-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/94-ui-firefox-screenshot.png",
+                  "bytes": 285523
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/63-red.log"
+                  "url": "qa/runs/49139029534/evidencias/95-ui-firefox-red.log",
+                  "bytes": 611
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1297,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-7-carrito-d-3c787-ctos-no-se-muestra-contador-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/96-ui-webkit-screenshot.png",
+                  "bytes": 721471
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/64-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/97-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/65-red.log"
+                  "url": "qa/runs/49139029534/evidencias/98-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -988,116 +1137,144 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1134,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/99-ui-chromium-screenshot.png",
+                  "bytes": 239794
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/66-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/100-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/67-red.log"
+                  "url": "qa/runs/49139029534/evidencias/101-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1248,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/102-ui-chromium-screenshot.png",
+                  "bytes": 205922
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/68-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/103-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/69-red.log"
+                  "url": "qa/runs/49139029534/evidencias/104-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 3159,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/105-ui-firefox-screenshot.png",
+                  "bytes": 287243
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/70-red.log"
+                  "url": "qa/runs/49139029534/evidencias/106-ui-firefox-red.log",
+                  "bytes": 613
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 3147,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/107-ui-firefox-screenshot.png",
+                  "bytes": 249602
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/71-red.log"
+                  "url": "qa/runs/49139029534/evidencias/108-ui-firefox-red.log",
+                  "bytes": 613
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 2503,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/109-ui-webkit-screenshot.png",
+                  "bytes": 726150
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/72-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/110-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/73-red.log"
+                  "url": "qa/runs/49139029534/evidencias/111-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 2654,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/112-ui-webkit-screenshot.png",
+                  "bytes": 557329
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/74-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/113-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/75-red.log"
+                  "url": "qa/runs/49139029534/evidencias/114-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1166,58 +1343,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1002,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-5ab92-l-resumen-con-datos-válidos-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/115-ui-chromium-screenshot.png",
+                  "bytes": 51953
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/76-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/116-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/77-red.log"
+                  "url": "qa/runs/49139029534/evidencias/117-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1940,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-5ab92-l-resumen-con-datos-válidos-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/118-ui-firefox-screenshot.png",
+                  "bytes": 62694
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/78-red.log"
+                  "url": "qa/runs/49139029534/evidencias/119-ui-firefox-red.log",
+                  "bytes": 489
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1594,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-5ab92-l-resumen-con-datos-válidos-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/120-ui-webkit-screenshot.png",
+                  "bytes": 147959
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/79-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/121-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/80-red.log"
+                  "url": "qa/runs/49139029534/evidencias/122-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1234,174 +1425,216 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 963,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/123-ui-chromium-screenshot.png",
+                  "bytes": 29515
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/81-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/124-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/82-red.log"
+                  "url": "qa/runs/49139029534/evidencias/125-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 895,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/126-ui-chromium-screenshot.png",
+                  "bytes": 29346
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/83-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/127-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/84-red.log"
+                  "url": "qa/runs/49139029534/evidencias/128-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 904,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/129-ui-chromium-screenshot.png",
+                  "bytes": 30512
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/85-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/130-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/86-red.log"
+                  "url": "qa/runs/49139029534/evidencias/131-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 2659,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/132-ui-firefox-screenshot.png",
+                  "bytes": 28291
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/87-red.log"
+                  "url": "qa/runs/49139029534/evidencias/133-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 2447,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/134-ui-firefox-screenshot.png",
+                  "bytes": 28230
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/88-red.log"
+                  "url": "qa/runs/49139029534/evidencias/135-ui-firefox-red.log",
+                  "bytes": 865
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1562,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/136-ui-firefox-screenshot.png",
+                  "bytes": 29360
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/89-red.log"
+                  "url": "qa/runs/49139029534/evidencias/137-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1559,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/138-ui-webkit-screenshot.png",
+                  "bytes": 66462
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/90-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/139-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/91-red.log"
+                  "url": "qa/runs/49139029534/evidencias/140-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1615,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/141-ui-webkit-screenshot.png",
+                  "bytes": 66395
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/92-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/142-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/93-red.log"
+                  "url": "qa/runs/49139029534/evidencias/143-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1473,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/144-ui-webkit-screenshot.png",
+                  "bytes": 69636
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/94-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/145-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/95-red.log"
+                  "url": "qa/runs/49139029534/evidencias/146-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1418,58 +1651,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1044,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-b7015-r-subtotal-impuesto-y-total-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/147-ui-chromium-screenshot.png",
+                  "bytes": 51953
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/96-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/148-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/97-red.log"
+                  "url": "qa/runs/49139029534/evidencias/149-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1794,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-b7015-r-subtotal-impuesto-y-total-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/150-ui-firefox-screenshot.png",
+                  "bytes": 62694
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/98-red.log"
+                  "url": "qa/runs/49139029534/evidencias/151-ui-firefox-red.log",
+                  "bytes": 987
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1737,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-b7015-r-subtotal-impuesto-y-total-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/152-ui-webkit-screenshot.png",
+                  "bytes": 147959
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/99-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/153-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/100-red.log"
+                  "url": "qa/runs/49139029534/evidencias/154-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1486,73 +1733,90 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1116,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-9eb77-a-orden-Finalizar-la-compra-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/155-ui-chromium-screenshot.png",
+                  "bytes": 36660
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/101-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/156-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/102-red.log"
+                  "url": "qa/runs/49139029534/evidencias/157-ui-chromium-red.log",
+                  "bytes": 237
                 },
                 {
                   "name": "bd.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/103-bd.json"
+                  "url": "qa/runs/49139029534/evidencias/158-ui-chromium-bd.json",
+                  "bytes": 279
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1829,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-9eb77-a-orden-Finalizar-la-compra-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/159-ui-firefox-screenshot.png",
+                  "bytes": 50241
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/104-red.log"
+                  "url": "qa/runs/49139029534/evidencias/160-ui-firefox-red.log",
+                  "bytes": 741
                 },
                 {
                   "name": "bd.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/105-bd.json"
+                  "url": "qa/runs/49139029534/evidencias/161-ui-firefox-bd.json",
+                  "bytes": 279
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1600,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-9eb77-a-orden-Finalizar-la-compra-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/162-ui-webkit-screenshot.png",
+                  "bytes": 118441
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/106-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/163-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/107-red.log"
+                  "url": "qa/runs/49139029534/evidencias/164-ui-webkit-red.log",
+                  "bytes": 237
                 },
                 {
                   "name": "bd.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/108-bd.json"
+                  "url": "qa/runs/49139029534/evidencias/165-ui-webkit-bd.json",
+                  "bytes": 279
                 }
               ]
             }
@@ -1569,58 +1833,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1174,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-605c2-resumen-conserva-el-carrito-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/166-ui-chromium-screenshot.png",
+                  "bytes": 214109
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/109-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/167-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/110-red.log"
+                  "url": "qa/runs/49139029534/evidencias/168-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1985,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-605c2-resumen-conserva-el-carrito-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/169-ui-firefox-screenshot.png",
+                  "bytes": 279454
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/111-red.log"
+                  "url": "qa/runs/49139029534/evidencias/170-ui-firefox-red.log",
+                  "bytes": 987
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1734,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-605c2-resumen-conserva-el-carrito-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/171-ui-webkit-screenshot.png",
+                  "bytes": 677812
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/112-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/172-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/113-red.log"
+                  "url": "qa/runs/49139029534/evidencias/173-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1637,26 +1915,32 @@
             {
               "project": "a11y",
               "status": "passed",
+              "duration": 1502,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "axe-results",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/114-axe-results"
+                  "url": "qa/runs/49139029534/evidencias/174-a11y-axe-results.json",
+                  "bytes": 94671
                 },
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-0a360-checkout-cumple-WCAG-2-1-AA-a11y/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/175-a11y-screenshot.png",
+                  "bytes": 26903
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/115-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/176-a11y-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/116-red.log"
+                  "url": "qa/runs/49139029534/evidencias/177-a11y-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1721,232 +2005,288 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 713,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/178-ui-chromium-screenshot.png",
+                  "bytes": 238192
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/117-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/179-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/118-red.log"
+                  "url": "qa/runs/49139029534/evidencias/180-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 770,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/181-ui-chromium-screenshot.png",
+                  "bytes": 240773
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/119-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/182-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/120-red.log"
+                  "url": "qa/runs/49139029534/evidencias/183-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 730,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/184-ui-chromium-screenshot.png",
+                  "bytes": 242560
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/121-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/185-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/122-red.log"
+                  "url": "qa/runs/49139029534/evidencias/186-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 742,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/187-ui-chromium-screenshot.png",
+                  "bytes": 235700
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/123-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/188-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/124-red.log"
+                  "url": "qa/runs/49139029534/evidencias/189-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1334,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/190-ui-firefox-screenshot.png",
+                  "bytes": 285523
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/125-red.log"
+                  "url": "qa/runs/49139029534/evidencias/191-ui-firefox-red.log",
+                  "bytes": 987
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1308,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/192-ui-firefox-screenshot.png",
+                  "bytes": 295208
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/126-red.log"
+                  "url": "qa/runs/49139029534/evidencias/193-ui-firefox-red.log",
+                  "bytes": 987
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1264,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/194-ui-firefox-screenshot.png",
+                  "bytes": 289280
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/127-red.log"
+                  "url": "qa/runs/49139029534/evidencias/195-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1270,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/196-ui-firefox-screenshot.png",
+                  "bytes": 293992
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/128-red.log"
+                  "url": "qa/runs/49139029534/evidencias/197-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1200,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/198-ui-webkit-screenshot.png",
+                  "bytes": 721471
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/129-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/199-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/130-red.log"
+                  "url": "qa/runs/49139029534/evidencias/200-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1127,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/201-ui-webkit-screenshot.png",
+                  "bytes": 708188
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/131-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/202-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/132-red.log"
+                  "url": "qa/runs/49139029534/evidencias/203-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1119,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/204-ui-webkit-screenshot.png",
+                  "bytes": 655653
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/133-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/205-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/134-red.log"
+                  "url": "qa/runs/49139029534/evidencias/206-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1230,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/207-ui-webkit-screenshot.png",
+                  "bytes": 713344
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/135-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/208-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/136-red.log"
+                  "url": "qa/runs/49139029534/evidencias/209-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -1972,21 +2312,26 @@
             {
               "project": "visual",
               "status": "passed",
+              "duration": 1177,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-70174-mantiene-su-diseño-aprobado-visual/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/210-visual-screenshot.png",
+                  "bytes": 242560
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/137-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/211-visual-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/138-red.log"
+                  "url": "qa/runs/49139029534/evidencias/212-visual-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -2004,116 +2349,144 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 811,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-d5cb4-ordes-al-ordenar-ascendente-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/213-ui-chromium-screenshot.png",
+                  "bytes": 242560
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/139-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/214-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/140-red.log"
+                  "url": "qa/runs/49139029534/evidencias/215-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 763,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-6a06a-rdes-al-ordenar-descendente-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/216-ui-chromium-screenshot.png",
+                  "bytes": 235700
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/141-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/217-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/142-red.log"
+                  "url": "qa/runs/49139029534/evidencias/218-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1399,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-d5cb4-ordes-al-ordenar-ascendente-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/219-ui-firefox-screenshot.png",
+                  "bytes": 289280
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/143-red.log"
+                  "url": "qa/runs/49139029534/evidencias/220-ui-firefox-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1501,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-6a06a-rdes-al-ordenar-descendente-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/221-ui-firefox-screenshot.png",
+                  "bytes": 293992
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/144-red.log"
+                  "url": "qa/runs/49139029534/evidencias/222-ui-firefox-red.log",
+                  "bytes": 741
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1207,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-d5cb4-ordes-al-ordenar-ascendente-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/223-ui-webkit-screenshot.png",
+                  "bytes": 655653
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/145-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/224-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/146-red.log"
+                  "url": "qa/runs/49139029534/evidencias/225-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1238,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-6a06a-rdes-al-ordenar-descendente-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/226-ui-webkit-screenshot.png",
+                  "bytes": 713334
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/147-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/227-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/148-red.log"
+                  "url": "qa/runs/49139029534/evidencias/228-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -2131,58 +2504,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 714,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-3439c-eja-el-último-orden-elegido-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/229-ui-chromium-screenshot.png",
+                  "bytes": 235754
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/149-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/230-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/150-red.log"
+                  "url": "qa/runs/49139029534/evidencias/231-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1494,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-3439c-eja-el-último-orden-elegido-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/232-ui-firefox-screenshot.png",
+                  "bytes": 293992
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/151-red.log"
+                  "url": "qa/runs/49139029534/evidencias/233-ui-firefox-red.log",
+                  "bytes": 741
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1157,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-3439c-eja-el-último-orden-elegido-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/234-ui-webkit-screenshot.png",
+                  "bytes": 713334
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/152-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/235-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/153-red.log"
+                  "url": "qa/runs/49139029534/evidencias/236-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -2251,11 +2638,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 156,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/154-api.json"
+                  "url": "qa/runs/49139029534/evidencias/237-api-api.json",
+                  "bytes": 68011
                 }
               ]
             }
@@ -2272,22 +2662,28 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 275,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/155-api.json"
+                  "url": "qa/runs/49139029534/evidencias/238-api-api.json",
+                  "bytes": 11627
                 }
               ]
             },
             {
               "project": "api",
               "status": "passed",
+              "duration": 90,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/156-api.json"
+                  "url": "qa/runs/49139029534/evidencias/239-api-api.json",
+                  "bytes": 21522
                 }
               ]
             }
@@ -2304,22 +2700,28 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 71,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/157-api.json"
+                  "url": "qa/runs/49139029534/evidencias/240-api-api.json",
+                  "bytes": 2600
                 }
               ]
             },
             {
               "project": "api",
               "status": "passed",
+              "duration": 132,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/158-api.json"
+                  "url": "qa/runs/49139029534/evidencias/241-api-api.json",
+                  "bytes": 309
                 }
               ]
             }
@@ -2336,22 +2738,28 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 115,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/159-api.json"
+                  "url": "qa/runs/49139029534/evidencias/242-api-api.json",
+                  "bytes": 56229
                 }
               ]
             },
             {
               "project": "api",
               "status": "passed",
+              "duration": 131,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/160-api.json"
+                  "url": "qa/runs/49139029534/evidencias/243-api-api.json",
+                  "bytes": 12552
                 }
               ]
             }
@@ -2368,11 +2776,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 133,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/161-api.json"
+                  "url": "qa/runs/49139029534/evidencias/244-api-api.json",
+                  "bytes": 204
                 }
               ]
             }
@@ -2389,11 +2800,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 144,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/162-api.json"
+                  "url": "qa/runs/49139029534/evidencias/245-api-api.json",
+                  "bytes": 535
                 }
               ]
             }
@@ -2410,11 +2824,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 113,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/163-api.json"
+                  "url": "qa/runs/49139029534/evidencias/246-api-api.json",
+                  "bytes": 300
                 }
               ]
             }
@@ -2430,7 +2847,8 @@
           "runs": [
             {
               "project": "k6",
-              "status": "passed"
+              "status": "passed",
+              "attachments": []
             }
           ]
         }
@@ -2483,58 +2901,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 965,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--6be8d--y-descripción-del-producto-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/247-ui-chromium-screenshot.png",
+                  "bytes": 260596
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/164-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/248-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/165-red.log"
+                  "url": "qa/runs/49139029534/evidencias/249-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1604,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--6be8d--y-descripción-del-producto-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/250-ui-firefox-screenshot.png",
+                  "bytes": 321708
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/166-red.log"
+                  "url": "qa/runs/49139029534/evidencias/251-ui-firefox-red.log",
+                  "bytes": 865
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1332,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--6be8d--y-descripción-del-producto-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/252-ui-webkit-screenshot.png",
+                  "bytes": 755476
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/167-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/253-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/168-red.log"
+                  "url": "qa/runs/49139029534/evidencias/254-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -2551,58 +2983,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1065,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--f5c97-atálogo-conserva-el-carrito-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/255-ui-chromium-screenshot.png",
+                  "bytes": 239794
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/169-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/256-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/170-red.log"
+                  "url": "qa/runs/49139029534/evidencias/257-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1764,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--f5c97-atálogo-conserva-el-carrito-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/258-ui-firefox-screenshot.png",
+                  "bytes": 287243
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/171-red.log"
+                  "url": "qa/runs/49139029534/evidencias/259-ui-firefox-red.log",
+                  "bytes": 613
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1464,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--f5c97-atálogo-conserva-el-carrito-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/260-ui-webkit-screenshot.png",
+                  "bytes": 726150
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/172-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/261-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/173-red.log"
+                  "url": "qa/runs/49139029534/evidencias/262-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -2619,58 +3065,72 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 873,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--04169-r-un-producto-que-no-existe-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/263-ui-chromium-screenshot.png",
+                  "bytes": 285732
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/174-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/264-ui-chromium-consola.log",
+                  "bytes": 308
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/175-red.log"
+                  "url": "qa/runs/49139029534/evidencias/265-ui-chromium-red.log",
+                  "bytes": 366
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 1589,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--04169-r-un-producto-que-no-existe-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/266-ui-firefox-screenshot.png",
+                  "bytes": 367496
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/176-red.log"
+                  "url": "qa/runs/49139029534/evidencias/267-ui-firefox-red.log",
+                  "bytes": 1076
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 1305,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-11-detalle--04169-r-un-producto-que-no-existe-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/268-ui-webkit-screenshot.png",
+                  "bytes": 894726
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/177-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/269-ui-webkit-consola.log",
+                  "bytes": 226
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/178-red.log"
+                  "url": "qa/runs/49139029534/evidencias/270-ui-webkit-red.log",
+                  "bytes": 352
                 }
               ]
             }
@@ -2687,116 +3147,144 @@
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1134,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/271-ui-chromium-screenshot.png",
+                  "bytes": 239794
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/179-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/272-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/180-red.log"
+                  "url": "qa/runs/49139029534/evidencias/273-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-chromium",
               "status": "passed",
+              "duration": 1248,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-chromium/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/274-ui-chromium-screenshot.png",
+                  "bytes": 205922
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/181-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/275-ui-chromium-consola.log",
+                  "bytes": 332
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/182-red.log"
+                  "url": "qa/runs/49139029534/evidencias/276-ui-chromium-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 3159,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/277-ui-firefox-screenshot.png",
+                  "bytes": 287243
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/183-red.log"
+                  "url": "qa/runs/49139029534/evidencias/278-ui-firefox-red.log",
+                  "bytes": 613
                 }
               ]
             },
             {
               "project": "ui-firefox",
               "status": "passed",
+              "duration": 3147,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-firefox/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/279-ui-firefox-screenshot.png",
+                  "bytes": 249602
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/184-red.log"
+                  "url": "qa/runs/49139029534/evidencias/280-ui-firefox-red.log",
+                  "bytes": 613
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 2503,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/281-ui-webkit-screenshot.png",
+                  "bytes": 726150
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/185-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/282-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/186-red.log"
+                  "url": "qa/runs/49139029534/evidencias/283-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             },
             {
               "project": "ui-webkit",
               "status": "passed",
+              "duration": 2654,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-webkit/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/284-ui-webkit-screenshot.png",
+                  "bytes": 557329
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/187-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/285-ui-webkit-consola.log",
+                  "bytes": 229
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/188-red.log"
+                  "url": "qa/runs/49139029534/evidencias/286-ui-webkit-red.log",
+                  "bytes": 237
                 }
               ]
             }
@@ -2865,11 +3353,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 104,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/189-api.json"
+                  "url": "qa/runs/49139029534/evidencias/287-api-api.json",
+                  "bytes": 51203
                 }
               ]
             }
@@ -2886,11 +3377,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 87,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/190-api.json"
+                  "url": "qa/runs/49139029534/evidencias/288-api-api.json",
+                  "bytes": 1665
                 }
               ]
             }
@@ -2907,11 +3401,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 81,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/191-api.json"
+                  "url": "qa/runs/49139029534/evidencias/289-api-api.json",
+                  "bytes": 197
                 }
               ]
             }
@@ -2928,11 +3425,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 70,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/192-api.json"
+                  "url": "qa/runs/49139029534/evidencias/290-api-api.json",
+                  "bytes": 191
                 }
               ]
             }
@@ -2949,11 +3449,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 118,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/193-api.json"
+                  "url": "qa/runs/49139029534/evidencias/291-api-api.json",
+                  "bytes": 3962
                 }
               ]
             }
@@ -2970,11 +3473,14 @@
             {
               "project": "api",
               "status": "skipped",
+              "duration": 182,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/194-api.json"
+                  "url": "qa/runs/49139029534/evidencias/292-api-api.json",
+                  "bytes": 361937
                 }
               ]
             }
@@ -2991,11 +3497,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 82,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/195-api.json"
+                  "url": "qa/runs/49139029534/evidencias/293-api-api.json",
+                  "bytes": 1231
                 }
               ]
             }
@@ -3012,11 +3521,14 @@
             {
               "project": "api",
               "status": "passed",
+              "duration": 93,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/196-api.json"
+                  "url": "qa/runs/49139029534/evidencias/294-api-api.json",
+                  "bytes": 300
                 }
               ]
             }
@@ -3032,7 +3544,8 @@
           "runs": [
             {
               "project": "k6",
-              "status": "passed"
+              "status": "passed",
+              "attachments": []
             }
           ]
         }
@@ -3092,11 +3605,14 @@
             {
               "project": "security",
               "status": "passed",
+              "duration": 272,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/197-api.json"
+                  "url": "qa/runs/49139029534/evidencias/295-security-api.json",
+                  "bytes": 186
                 }
               ]
             }
@@ -3113,11 +3629,14 @@
             {
               "project": "security",
               "status": "passed",
+              "duration": 305,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/198-api.json"
+                  "url": "qa/runs/49139029534/evidencias/296-security-api.json",
+                  "bytes": 184
                 }
               ]
             }
@@ -3134,22 +3653,28 @@
             {
               "project": "security",
               "status": "passed",
+              "duration": 196,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/199-api.json"
+                  "url": "qa/runs/49139029534/evidencias/297-security-api.json",
+                  "bytes": 288
                 }
               ]
             },
             {
               "project": "security",
               "status": "passed",
+              "duration": 216,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/200-api.json"
+                  "url": "qa/runs/49139029534/evidencias/298-security-api.json",
+                  "bytes": 301
                 }
               ]
             }
@@ -3166,11 +3691,14 @@
             {
               "project": "security",
               "status": "passed",
+              "duration": 403,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/201-api.json"
+                  "url": "qa/runs/49139029534/evidencias/299-security-api.json",
+                  "bytes": 2723
                 }
               ]
             }
@@ -3187,21 +3715,26 @@
             {
               "project": "security",
               "status": "passed",
+              "duration": 504,
+              "retries": 0,
               "attachments": [
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-58-segurida-400f4-n-lleva-al-inicio-de-sesión-security/test-finished-1.png"
+                  "url": "qa/runs/49139029534/evidencias/300-security-screenshot.png",
+                  "bytes": 33500
                 },
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/202-consola.log"
+                  "url": "qa/runs/49139029534/evidencias/301-security-consola.log",
+                  "bytes": 205
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/203-red.log"
+                  "url": "qa/runs/49139029534/evidencias/302-security-red.log",
+                  "bytes": 75
                 }
               ]
             }
@@ -3209,5 +3742,6 @@
         }
       ]
     }
-  ]
+  ],
+  "runId": "49139029534"
 }
