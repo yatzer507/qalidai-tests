@@ -26,6 +26,7 @@
     "jira:pull": "tsx tools/jira/pull.ts",
     "jira:publish": "tsx tools/jira/publish.ts",
     "jira:sync": "tsx tools/jira/sync.ts",
+    "jira:exploracion": "tsx tools/jira/exploratory.ts",
     "coverage": "tsx tools/quality/coverage.ts",
     "results": "tsx tools/quality/results.ts",
     "lint": "eslint . && npm run lint:gherkin && npm run lint:k6 && npm run lint:md",

@@ -19,6 +19,8 @@ export interface ScenarioContext {
   /** Productos del catálogo antes de una acción (para verificar que no se pierde ninguno). */
   catalog?: string[];
   response?: APIResponse;
+  /** Usuario con el que se inició sesión en la API (SCRUM-58). */
+  apiUser?: string;
   request?: {
     limit?: number;
     skip?: number;

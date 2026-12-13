@@ -17,7 +17,7 @@ export interface Discovery {
 }
 
 /** Tipos de prueba que se piden con etiquetas <prefijo><tipo> en la historia (qa-ui, qa-api...). */
-export const TEST_TYPES = ['ui', 'api', 'a11y', 'visual', 'perf', 'mobile'] as const;
+export const TEST_TYPES = ['ui', 'api', 'a11y', 'visual', 'perf', 'mobile', 'security'] as const;
 
 /** Nombres habituales de cada estado, en español e inglés (Jira Cloud en cualquier idioma). */
 export const STATUS_CANDIDATES = {

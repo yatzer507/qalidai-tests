@@ -128,11 +128,23 @@ motivos). Corre en cada ejecución del CI y el dashboard lo muestra en "Salida".
 | Web y mobile | `playwright-test-planner`, `playwright-test-generator`, `qa-step-implementer`, `playwright-test-healer` | MCP `playwright-test`                                    |
 | API          | `qa-api-tester`                                                                                         | `npm run api:probe`, zod, `request` de Playwright        |
 | Rendimiento  | `qa-perf-engineer`                                                                                      | MCP `k6`, skills de k6, `npm run perf:compare`           |
+| Seguridad    | `qa-security-tester`                                                                                    | proyecto `security`, job ZAP baseline                    |
+| Exploratoria | `qa-exploratory`                                                                                        | MCP `playwright-test`, `npm run jira:exploracion`        |
 | Fallos       | `qa-failure-triager`                                                                                    | `npm run triage`, traces, healer                         |
 | Salida       | `qa-release-gate`                                                                                       | `npm run release:gate`, `npm run release:publish`        |
 | Revisión     | `qa-reviewer`                                                                                           | `gh pr diff`, `gh pr comment` (workflow `qa-review.yml`) |
 
 Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.feature`, `perf/SCRUM-40-carritos.k6.js`).
+
+## Seguridad y pruebas exploratorias
+
+- **Seguridad funcional:** los escenarios `@security` corren en el proyecto `security` de Playwright
+  (`npx playwright test --project=security`). Ejemplo: SCRUM-58 (`features/SCRUM-58-seguridad-autenticacion.feature`).
+- **ZAP baseline:** el job `seguridad` del CI hace un escaneo pasivo (no ataca) de `baseUrl` del ambiente con OWASP ZAP.
+  El informe queda en el artefacto `results-zap` y la tabla de alertas en el resumen del job. Solo las alertas altas fallan.
+- **Exploratorias:** `qa-exploratory` escribe cartas desde los criterios y el riesgo, explora en sesiones de 30 minutos y
+  deja la nota en `reports/exploratorio/`. Con `npm run jira:exploracion -- SCRUM-n --sesion <nota.md>` la nota queda como
+  subtarea `[Exploración]` de la historia. Los hallazgos van como viñetas `- Bug:`, `- Pregunta:` o `- Idea:` bajo `## Hallazgos`.
 
 ## Límites y salvaguardas
 

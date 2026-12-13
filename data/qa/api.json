@@ -7,6 +7,10 @@
     "invalido": {
       "username": "usuario_inexistente",
       "password": "clave_incorrecta"
+    },
+    "clave_incorrecta": {
+      "username": "${API_USER:-emilys}",
+      "password": "clave_que_no_es"
     }
   },
   "productos": {
@@ -64,5 +68,15 @@
       }
     },
     "toleranciaTotales": 0.01
+  },
+  "seguridad": {
+    "$comment": "SCRUM-58: tokens no válidos y mensajes esperados de la API de autenticación.",
+    "tokens": {
+      "mal_formado": "token-que-no-es-un-jwt"
+    },
+    "mensajes": {
+      "sinToken": "Access Token is required",
+      "credencialesInvalidas": "Invalid credentials"
+    }
   }
 }

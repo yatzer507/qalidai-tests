@@ -16,7 +16,7 @@ on:
         type: choice
         options: [qa, dev, staging]
       projects:
-        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, perf) o "all"
+        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, security, perf) o "all"
         default: all
       grep:
         description: Filtro por tags o título (ej. @SCRUM-8, @smoke, @risk-high)
@@ -95,7 +95,7 @@ jobs:
         env:
           PROJECTS: ${{ inputs.projects || 'all' }}
         run: |
-          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api"]'
+          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api","security"]'
           if [ "$PROJECTS" = "all" ]; then sel="$all"; perf=true
           else
             sel=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim()).filter(p=>p&&p!=="perf");console.log(JSON.stringify(a))' "$PROJECTS")
@@ -200,6 +200,43 @@ jobs:
         with:
           name: results-perf
           path: reports/k6/
+          if-no-files-found: ignore
+
+  seguridad:
+    name: Seguridad (OWASP ZAP baseline)
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Escaneo pasivo con ZAP baseline
+        run: |
+          mkdir -p reports/zap
+          chmod 777 reports/zap
+          target="${BASE_URL:-$(jq -r .baseUrl "config/environments/$TEST_ENV.json")}"
+          echo "Objetivo: $target"
+          docker run --rm -v "$PWD/reports/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t "$target" -J zap.json -r zap.html -I
+      - name: Resumen y umbral (solo alertas altas fallan)
+        if: ${{ !cancelled() }}
+        run: |
+          f=reports/zap/zap.json
+          if [ ! -f "$f" ]; then echo "ZAP no generó informe" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          {
+            echo "## Seguridad (ZAP baseline)"
+            echo ""
+            echo "| Riesgo | Alerta | Instancias |"
+            echo "| --- | --- | --- |"
+            jq -r '[.site[].alerts[]] | sort_by(-(.riskcode|tonumber))[]
+              | "| \(.riskdesc) | \(.alert) | \(.count // (.instances|length)) |"' "$f"
+          } >> "$GITHUB_STEP_SUMMARY"
+          altas=$(jq '[.site[].alerts[] | select(.riskcode == "3")] | length' "$f")
+          echo "Alertas altas: $altas"
+          if [ "$altas" -gt 0 ]; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: results-zap
+          path: reports/zap/
           if-no-files-found: ignore
 
   report:
