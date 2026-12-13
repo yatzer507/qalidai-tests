@@ -11,3 +11,6 @@ playwright/.cache/
 .DS_Store
 .stryker-tmp/
 .dashboard-data/
+
+# k6 x agent init y Claude Code escriben aquí la configuración personal
+.claude/settings.local.json

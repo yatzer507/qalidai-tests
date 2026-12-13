@@ -1,12 +1,13 @@
 {
   "mcpServers": {
-    "playwright-test": {
-      "command": "npx",
-      "args": ["playwright", "run-test-mcp-server"]
-    },
     "k6": {
+      "args": ["x", "mcp"],
       "command": "k6",
-      "args": ["x", "mcp"]
+      "type": "stdio"
+    },
+    "playwright-test": {
+      "args": ["playwright", "run-test-mcp-server"],
+      "command": "npx"
     }
   }
 }
