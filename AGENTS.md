@@ -52,6 +52,8 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 - Evidencia: captura siempre; video y trace al fallar (`EVIDENCE_LEVEL=completa` los deja siempre). El fixture `evidence` adjunta consola,
   red, intercambios de API (con secretos enmascarados), snapshot de la BD simulada (`db`) y la copia en el S3 simulado (`EVIDENCE_S3=mock`).
   `npm run jira:sync` sube a cada `[Caso]` la evidencia de su última ejecución y abre bugs con plantilla ISTQB.
+- Inestables: `npm run estabilidad` usa el historial del dashboard; un escenario inestable lleva `@flaky` (cuarentena: fuera de
+  los PR, dentro de la regresión nocturna) hasta que se repare. Nunca borres un escenario por inestable.
 - Todo helper de `tools/` y `src/support` o `src/data` lleva pruebas unitarias en `unit/*.test.ts` (`npm run test:unit`).
   Las de los helpers con lógica de decisión se miden con mutation testing (`npm run test:mutation`, Stryker, umbral 65 %):
   si agregas uno, súmalo a `mutate` en `stryker.config.mjs`.
@@ -69,8 +71,13 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 - `qa-api-tester`: escenarios `@api` (contrato zod, errores 4xx, límites, autenticación); sondea con `npm run api:probe`.
 - `qa-perf-engineer`: k6 desde los criterios (modelo de carga, thresholds, `handleSummary`) y `npm run perf:compare` contra
   `perf/baselines/`. Usa el servidor MCP `k6` (`k6 x mcp`) y las skills de `k6 x agent init claude-code`.
+- `qa-security-tester`: escenarios `@security` (sin token, token inválido, credenciales, páginas protegidas, datos de más)
+  y clasificación de las alertas del job ZAP baseline del CI. Solo las alertas altas rompen el CI.
+- `qa-exploratory`: sesiones exploratorias con carta y tiempo fijo usando el navegador del MCP; notas en
+  `reports/exploratorio/` y subtarea `[Exploración]` con `npm run jira:exploracion`.
 - `qa-failure-triager`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
   las pruebas rotas con el healer. Solo el producto abre bugs en Jira.
 - `qa-data-steward`: datos de prueba coherentes entre ambientes, alias nuevos realistas, huérfanos y secretos (`npm run data:check`).
+- `qa-release-gate`: semáforo de salida por historia y sprint (`npm run release:gate`, `npm run release:publish`); no cambia pruebas.
 - `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven. Nunca aprueba ni fusiona.
 - Servidores MCP: `.mcp.json`.

@@ -32,6 +32,8 @@ export interface QaRules {
     executionPrefix: string;
     testCaseLabel: string;
     executionLabel: string;
+    explorationPrefix: string;
+    explorationLabel: string;
     status: { pending: string; failed: string; passed: string };
     maxEvidenceBytes: number;
   };
@@ -44,6 +46,7 @@ export interface QaRules {
     linkType: string;
   };
   triage: { noBugFor: string[]; signatureLabel: string };
+  stability: { window: number; minFlips: number; minFlaky: number };
 }
 
 export type RiskLevel = 'high' | 'medium' | 'low';

@@ -1,6 +1,7 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../lib/rules';
+import { scenarioKey } from '../lib/stability';
 
 /**
  * Copia cobertura y resultados a la rama dashboard-data (carpeta qa/) para el dashboard de qe-framework:
@@ -20,6 +21,14 @@ for (const f of ['coverage.json', 'results.json']) {
 // Casos, ejecuciones y bugs sincronizados con Jira (npm run jira:sync): pestaña "Historias de Jira".
 const jiraSummary = path.join(ROOT, 'reports', 'jira', 'jira.json');
 if (existsSync(jiraSummary)) copyFileSync(jiraSummary, path.join(out, 'jira.json'));
+// Cuarentena de inestables (npm run estabilidad) y semáforo de salida (npm run release:gate).
+for (const [dir, f] of [
+  ['estabilidad', 'estabilidad.json'],
+  ['release', 'release.json'],
+] as const) {
+  const file = path.join(ROOT, 'reports', dir, f);
+  if (existsSync(file)) copyFileSync(file, path.join(out, f));
+}
 for (const f of ['coverage.md', 'manual-cases.md', 'traceability.csv']) {
   if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, 'runs', runId, f));
 }
@@ -30,7 +39,7 @@ interface Results {
     key: string;
     status: string;
     riskMitigatedPct: number;
-    scenarios: { runs: { status: string }[] }[];
+    scenarios: { name: string; status: string; runs: { status: string }[] }[];
   }[];
 }
 interface Coverage {
@@ -49,6 +58,20 @@ const jira = existsSync(jiraSummary)
   ? (JSON.parse(readFileSync(jiraSummary, 'utf8')) as JiraSummary)
   : undefined;
 const jiraCases = jira?.stories.flatMap((s) => s.cases) ?? [];
+
+// p95 por historia (resúmenes de k6) para la tendencia de rendimiento del dashboard.
+const k6Dir = path.join(ROOT, 'reports', 'k6');
+const perf = existsSync(k6Dir)
+  ? Object.fromEntries(
+      readdirSync(k6Dir)
+        .filter((f) => /^[A-Z][A-Z0-9]+-\d+\.json$/.test(f))
+        .map(
+          (f) => JSON.parse(readFileSync(path.join(k6Dir, f), 'utf8')) as { story: string; p95Ms?: number },
+        )
+        .filter((p) => typeof p.p95Ms === 'number')
+        .map((p) => [p.story, Math.round(p.p95Ms ?? 0)]),
+    )
+  : {};
 
 const entry = {
   id: runId,
@@ -80,6 +103,11 @@ const entry = {
   stories:
     results?.stories.map((s) => ({ key: s.key, status: s.status, riskMitigatedPct: s.riskMitigatedPct })) ??
     [],
+  // Estado por escenario ("<HISTORIA>::<nombre>"): base de npm run estabilidad.
+  scenarios: Object.fromEntries(
+    results?.stories.flatMap((s) => s.scenarios.map((sc) => [scenarioKey(s.key, sc.name), sc.status])) ?? [],
+  ),
+  perf,
 };
 
 const historyFile = path.join(out, 'history.json');

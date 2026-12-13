@@ -26,6 +26,7 @@
     "jira:pull": "tsx tools/jira/pull.ts",
     "jira:publish": "tsx tools/jira/publish.ts",
     "jira:sync": "tsx tools/jira/sync.ts",
+    "jira:exploracion": "tsx tools/jira/exploratory.ts",
     "coverage": "tsx tools/quality/coverage.ts",
     "afectadas": "tsx tools/quality/affected.ts",
     "data:check": "tsx tools/quality/data-check.ts",
@@ -49,7 +50,10 @@
     "audit": "npm audit --audit-level=critical",
     "api:probe": "tsx tools/api/probe.ts",
     "perf:compare": "tsx tools/perf/compare.ts",
-    "triage": "tsx tools/quality/triage.ts"
+    "triage": "tsx tools/quality/triage.ts",
+    "estabilidad": "tsx tools/quality/stability.ts",
+    "release:gate": "tsx tools/release/gate.ts",
+    "release:publish": "tsx tools/release/publish.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

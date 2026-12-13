@@ -39,6 +39,8 @@ export default defineConfig({
   snapshotPathTemplate: 'snapshots/{platform}/{projectName}/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: env.isCI,
+  // Cuarentena: los escenarios @flaky (npm run estabilidad) no bloquean los PR; la regresión nocturna los incluye.
+  grepInvert: process.env.QA_CUARENTENA === 'incluir' ? undefined : /@flaky\b/,
   retries: env.isCI ? env.retries.ci : env.retries.local,
   workers: env.isCI ? 2 : undefined,
   outputDir: 'test-results',
@@ -73,6 +75,8 @@ export default defineConfig({
     { name: 'a11y', grep: /@a11y\b/, use: desktop },
     { name: 'visual', grep: /@visual\b/, use: desktop },
     { name: 'api', grep: /@api\b/ },
+    // Seguridad: API y UI en el mismo proyecto (navegador de escritorio); el análisis pasivo de ZAP va en el CI.
+    { name: 'security', grep: /@security\b/, use: desktop },
     // Prueba semilla de los agentes de Playwright (planner/generator/healer): ver tests/seed.spec.ts
     { name: 'seed', testDir: './tests', testMatch: /seed\.spec\.ts/, use: desktop },
   ],

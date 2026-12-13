@@ -18,7 +18,7 @@
     },
     "atLeastOne": {
       "suite": ["@smoke", "@regression"],
-      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile"],
+      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile", "@security"],
       "tecnica": [
         "@equivalence",
         "@boundary",
@@ -84,6 +84,12 @@
     "noBugFor": ["prueba", "ambiente", "inestable"],
     "signatureLabel": "qalidai-firma"
   },
+  "stability": {
+    "$comment": "npm run estabilidad: un escenario es inestable si en las últimas <window> ejecuciones tuvo <minFlaky> resultados flaky o <minFlips> cambios pasa/falla. Los inestables van a cuarentena con @flaky (fuera de los PR, dentro de la regresión nocturna).",
+    "window": 10,
+    "minFlips": 2,
+    "minFlaky": 2
+  },
   "subtasks": {
     "$comment": "Casos de prueba y ejecuciones como subtareas de la historia (npm run jira:sync). Un caso = un escenario del .feature (se reconoce por la etiqueta qalidai-tc-<hash de clave + nombre>). Los estados deben existir en el flujo del proyecto.",
     "issueType": "Subtask",
@@ -91,6 +97,8 @@
     "executionPrefix": "[Ejecución]",
     "testCaseLabel": "qalidai-tc",
     "executionLabel": "qalidai-exec",
+    "explorationPrefix": "[Exploración]",
+    "explorationLabel": "qalidai-exploracion",
     "status": {
       "pending": "Por hacer",
       "failed": "En curso",

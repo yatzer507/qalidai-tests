@@ -20,6 +20,11 @@ export class AuthApi extends ApiClient {
   login(username: string, password: string): Promise<APIResponse> {
     return this.post('/auth/login', { username, password, expiresInMins: 30 });
   }
+
+  /** Usuario de la sesión actual (usa el token de setToken, si hay). */
+  me(): Promise<APIResponse> {
+    return this.get('/auth/me');
+  }
 }
 
 /** Endpoints de carritos (SCRUM-40). */

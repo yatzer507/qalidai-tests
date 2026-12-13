@@ -103,6 +103,24 @@ La regresión programada del CI (`ci.yml`, días hábiles 5:00 hora de Panamá) 
 
 Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal`.
 
+## Inestables y cuarentena
+
+En cada ejecución, `npm run estabilidad` compara el resultado de cada escenario con las últimas 10 ejecuciones del
+historial del dashboard (`qa/history.json`). Un escenario que alterna pasa y falla 2 veces, o que pasa al reintentar
+2 veces, es inestable (umbrales en `config/qa-rules.json`, bloque `stability`).
+
+1. El escenario recibe `@flaky`: deja de bloquear los PR (`grepInvert` en `playwright.config.ts`) y sigue en la regresión
+   nocturna (`QA_CUARENTENA=incluir`), así no se pierde de vista.
+2. `qa-failure-triager` busca la causa y lo repara; al repararlo se quita `@flaky`.
+3. El dashboard lo lista en "Inestables" y el semáforo de salida lo cuenta como amarillo.
+
+## Semáforo de salida
+
+`npm run release:gate` responde "¿podemos salir?" por historia y para el conjunto (rojo, amarillo o verde, con los
+motivos). Corre en cada ejecución del CI y el dashboard lo muestra en "Salida". Al cerrar el sprint, el agente
+`qa-release-gate` lo arma con datos frescos, escribe `reports/agent/salida.md` y lo publica en la épica de Jira
+(`npm run release:publish`).
+
 ## Agentes por tipo de prueba
 
 | Tipo         | Agente                                                                                                  | Herramientas                                             |
@@ -110,7 +128,10 @@ Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal
 | Web y mobile | `playwright-test-planner`, `playwright-test-generator`, `qa-step-implementer`, `playwright-test-healer` | MCP `playwright-test`                                    |
 | API          | `qa-api-tester`                                                                                         | `npm run api:probe`, zod, `request` de Playwright        |
 | Rendimiento  | `qa-perf-engineer`                                                                                      | MCP `k6`, skills de k6, `npm run perf:compare`           |
+| Seguridad    | `qa-security-tester`                                                                                    | proyecto `security`, job ZAP baseline                    |
+| Exploratoria | `qa-exploratory`                                                                                        | MCP `playwright-test`, `npm run jira:exploracion`        |
 | Fallos       | `qa-failure-triager`                                                                                    | `npm run triage`, traces, healer                         |
+| Salida       | `qa-release-gate`                                                                                       | `npm run release:gate`, `npm run release:publish`        |
 | Revisión     | `qa-reviewer`                                                                                           | `gh pr diff`, `gh pr comment` (workflow `qa-review.yml`) |
 
 Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.feature`, `perf/SCRUM-40-carritos.k6.js`).
@@ -126,6 +147,16 @@ Ejemplo de API y k6 de punta a punta: SCRUM-40 (`features/SCRUM-40-api-carritos.
 - **Mutation testing:** `npm run test:mutation` (Stryker) cambia la lógica de los helpers y comprueba que las unitarias lo
   detecten. Corre los lunes en `mutation.yml` (o a pedido); informe en el artefacto `mutation` y tabla en el resumen.
   Puntaje inicial 75 %; el job falla por debajo de 65 %.
+
+## Seguridad y pruebas exploratorias
+
+- **Seguridad funcional:** los escenarios `@security` corren en el proyecto `security` de Playwright
+  (`npx playwright test --project=security`). Ejemplo: SCRUM-58 (`features/SCRUM-58-seguridad-autenticacion.feature`).
+- **ZAP baseline:** el job `seguridad` del CI hace un escaneo pasivo (no ataca) de `baseUrl` del ambiente con OWASP ZAP.
+  El informe queda en el artefacto `results-zap` y la tabla de alertas en el resumen del job. Solo las alertas altas fallan.
+- **Exploratorias:** `qa-exploratory` escribe cartas desde los criterios y el riesgo, explora en sesiones de 30 minutos y
+  deja la nota en `reports/exploratorio/`. Con `npm run jira:exploracion -- SCRUM-n --sesion <nota.md>` la nota queda como
+  subtarea `[Exploración]` de la historia. Los hallazgos van como viñetas `- Bug:`, `- Pregunta:` o `- Idea:` bajo `## Hallazgos`.
 
 ## Límites y salvaguardas
 

@@ -3,7 +3,8 @@
     "credencialesInvalidas": "Username and password do not match any user in this service",
     "usuarioBloqueado": "Sorry, this user has been locked out.",
     "usuarioRequerido": "Username is required",
-    "claveRequerida": "Password is required"
+    "claveRequerida": "Password is required",
+    "sesionRequerida": "You can only access '/inventory.html' when you are logged in."
   },
   "checkout": {
     "nombreRequerido": "First Name is required",

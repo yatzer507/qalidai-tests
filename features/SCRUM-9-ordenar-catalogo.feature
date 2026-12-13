@@ -44,3 +44,22 @@ Característica: Ordenar el catálogo de productos
   Escenario: El catálogo ordenado por precio mantiene su diseño aprobado
     Cuando ordena el catálogo por "Price (low to high)"
     Entonces la página coincide con la línea base visual "catalogo-precio-ascendente"
+
+  @AC3 @AC4 @happy @regression @non-critical @automated @ui @boundary @risk-low
+  Esquema del escenario: Los extremos de precio quedan en los bordes al ordenar <sentido>
+    Dado que el cliente ve el catálogo en su orden inicial
+    Cuando ordena el catálogo por "<opcion>"
+    Entonces el primer precio es el <primero> y el último el <ultimo> del catálogo
+    Y el catálogo conserva los mismos productos
+
+    Ejemplos:
+      | opcion              | sentido     | primero | ultimo  |
+      | Price (low to high) | ascendente  | mínimo  | máximo  |
+      | Price (high to low) | descendente | máximo  | mínimo  |
+
+  @AC1 @AC4 @unhappy @regression @non-critical @automated @ui @error-guessing @risk-low
+  Escenario: Cambiar el orden dos veces seguidas deja el último orden elegido
+    Dado que el cliente ve el catálogo en su orden inicial
+    Cuando cambia el orden del catálogo por "Name (Z to A)" y enseguida por "Price (high to low)"
+    Entonces los productos quedan ordenados por precio descendente
+    Y el catálogo conserva los mismos productos

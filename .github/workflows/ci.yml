@@ -16,7 +16,7 @@ on:
         type: choice
         options: [qa, dev, staging]
       projects:
-        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, perf) o "all"
+        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, security, perf) o "all"
         default: all
       grep:
         description: Filtro por tags o título (ej. @SCRUM-8, @smoke, @risk-high)
@@ -58,6 +58,8 @@ env:
   SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
   API_USER: ${{ secrets.API_USER }}
   API_PASSWORD: ${{ secrets.API_PASSWORD }}
+  # La regresión programada también corre los escenarios en cuarentena (@flaky).
+  QA_CUARENTENA: ${{ github.event_name == 'schedule' && 'incluir' || '' }}
 
 jobs:
   quality:
@@ -106,7 +108,7 @@ jobs:
           AFFECTED_MODE: ${{ steps.afectadas.outputs.mode }}
           AFFECTED_PERF: ${{ steps.afectadas.outputs.perf }}
         run: |
-          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api"]'
+          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api","security"]'
           if [ "$PROJECTS" = "all" ]; then sel="$all"; perf=true
           else
             sel=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim()).filter(p=>p&&p!=="perf");console.log(JSON.stringify(a))' "$PROJECTS")
@@ -205,12 +207,52 @@ jobs:
         if: ${{ !cancelled() }}
       - name: Comparar con la línea base (perf/baselines)
         if: ${{ !cancelled() }}
-        run: npm run -s perf:compare | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          npm run -s perf:compare | tee -a "$GITHUB_STEP_SUMMARY"
+          # Resumen crudo para crear o revisar perf/baselines (npm run perf:compare -- --update).
+          cat reports/k6/[A-Z]*-[0-9]*.json 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: results-perf
           path: reports/k6/
+          if-no-files-found: ignore
+
+  seguridad:
+    name: Seguridad (OWASP ZAP baseline)
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Escaneo pasivo con ZAP baseline
+        run: |
+          mkdir -p reports/zap
+          chmod 777 reports/zap
+          target="${BASE_URL:-$(jq -r .baseUrl "config/environments/$TEST_ENV.json")}"
+          echo "Objetivo: $target"
+          docker run --rm -v "$PWD/reports/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t "$target" -J zap.json -r zap.html -I
+      - name: Resumen y umbral (solo alertas altas fallan)
+        if: ${{ !cancelled() }}
+        run: |
+          f=reports/zap/zap.json
+          if [ ! -f "$f" ]; then echo "ZAP no generó informe" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          {
+            echo "## Seguridad (ZAP baseline)"
+            echo ""
+            echo "| Riesgo | Alerta | Instancias |"
+            echo "| --- | --- | --- |"
+            jq -r '[.site[].alerts[]] | sort_by(-(.riskcode|tonumber))[]
+              | "| \(.riskdesc) | \(.alert) | \(.count // (.instances|length)) |"' "$f"
+          } >> "$GITHUB_STEP_SUMMARY"
+          altas=$(jq '[.site[].alerts[] | select(.riskcode == "3")] | length' "$f")
+          echo "Alertas altas: $altas"
+          if [ "$altas" -gt 0 ]; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: results-zap
+          path: reports/zap/
           if-no-files-found: ignore
 
   report:
@@ -251,6 +293,16 @@ jobs:
           npm run -s triage | tee -a "$GITHUB_STEP_SUMMARY"
           heal=$(jq '[.items[]? | select(.category == "prueba")] | length' reports/triage/triage.json 2>/dev/null || echo 0)
           echo "heal=$([ "${heal:-0}" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Estabilidad (cuarentena) y semáforo de salida
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .dashboard-data/qa
+          gh api "repos/${GITHUB_REPOSITORY}/contents/qa/history.json?ref=dashboard-data" \
+            -H "Accept: application/vnd.github.raw" > .dashboard-data/qa/history.json 2>/dev/null \
+            || echo '[]' > .dashboard-data/qa/history.json
+          npm run -s estabilidad | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run -s release:gate | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Reporte Allure
         run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
       - uses: actions/upload-artifact@v4
@@ -259,6 +311,8 @@ jobs:
           path: |
             reports/coverage/
             reports/triage/
+            reports/estabilidad/
+            reports/release/
             reports/allure/
           retention-days: 30
       - name: Publicar en Jira
@@ -304,6 +358,7 @@ jobs:
             else
               git init --quiet -b dashboard-data site && git -C site remote add origin "$remote"
             fi
+            npm run -s release:gate > /dev/null
             npx tsx tools/quality/publish-dashboard.ts site
             git -C site config user.name "github-actions[bot]"
             git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"

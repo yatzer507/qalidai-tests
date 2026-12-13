@@ -8,8 +8,11 @@ export default {
   mutate: [
     'tools/lib/affected.ts',
     'tools/lib/data-check.ts',
+    'tools/lib/exploration.ts',
     'tools/lib/jira-format.ts',
     'tools/lib/perf-baseline.ts',
+    'tools/lib/release-gate.ts',
+    'tools/lib/stability.ts',
     'tools/lib/triage.ts',
     'src/support/carts.ts',
   ],
