@@ -1,11 +1,23 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
+import { evidenceToPrune, planEvidence, type ResultsLike } from '../lib/evidence-publish';
 import { ROOT } from '../lib/rules';
 import { scenarioKey } from '../lib/stability';
 
 /**
  * Copia cobertura y resultados a la rama dashboard-data (carpeta qa/) para el dashboard de qe-framework:
- *   qa/coverage.json  qa/results.json  qa/jira.json  qa/history.json  qa/runs/<id>/{coverage.md,manual-cases.md,traceability.csv}
+ *   qa/coverage.json  qa/results.json  qa/jira.json  qa/history.json  qa/triage.json
+ *   qa/runs/<id>/{coverage.md,manual-cases.md,traceability.csv,results.json}
+ *   qa/runs/<id>/evidencias/*  (captura, video, trace y logs de cada escenario; se guardan las últimas 10 ejecuciones)
  * Uso: tsx tools/quality/publish-dashboard.ts <carpeta-del-clon>
  */
 const site = process.argv[2];
@@ -15,9 +27,27 @@ const out = path.join(site, 'qa');
 const runId = process.env.GITHUB_RUN_ID ?? `local-${String(Date.now())}`;
 mkdirSync(path.join(out, 'runs', runId), { recursive: true });
 
-for (const f of ['coverage.json', 'results.json']) {
-  if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, f));
+if (existsSync(path.join(src, 'coverage.json')))
+  copyFileSync(path.join(src, 'coverage.json'), path.join(out, 'coverage.json'));
+
+// Resultados con su evidencia: los adjuntos se copian a qa/runs/<id>/evidencias/ y results.json queda con URLs
+// relativas a la rama (el dashboard los muestra: captura, video, trace en trace.playwright.dev y logs).
+if (existsSync(path.join(src, 'results.json'))) {
+  const raw = JSON.parse(readFileSync(path.join(src, 'results.json'), 'utf8')) as ResultsLike;
+  const size = (file: string) => (existsSync(file) ? statSync(file).size : undefined);
+  const plan = planEvidence(raw, runId, size);
+  for (const c of plan.copies) {
+    mkdirSync(path.dirname(path.join(site, c.to)), { recursive: true });
+    copyFileSync(c.from, path.join(site, c.to));
+  }
+  const text = `${JSON.stringify({ ...plan.results, runId }, null, 2)}\n`;
+  writeFileSync(path.join(out, 'results.json'), text);
+  writeFileSync(path.join(out, 'runs', runId, 'results.json'), text);
+  console.log(`Dashboard: ${String(plan.copies.length)} archivo(s) de evidencia publicados`);
 }
+// Clasificación de fallos (npm run triage): producto, prueba, ambiente o inestable.
+const triage = path.join(ROOT, 'reports', 'triage', 'triage.json');
+if (existsSync(triage)) copyFileSync(triage, path.join(out, 'triage.json'));
 // Casos, ejecuciones y bugs sincronizados con Jira (npm run jira:sync): pestaña "Historias de Jira".
 const jiraSummary = path.join(ROOT, 'reports', 'jira', 'jira.json');
 if (existsSync(jiraSummary)) copyFileSync(jiraSummary, path.join(out, 'jira.json'));
@@ -112,5 +142,14 @@ const entry = {
 
 const historyFile = path.join(out, 'history.json');
 const history = existsSync(historyFile) ? (JSON.parse(readFileSync(historyFile, 'utf8')) as unknown[]) : [];
-writeFileSync(historyFile, `${JSON.stringify([entry, ...history].slice(0, 200), null, 2)}\n`);
+const nextHistory = [entry, ...history].slice(0, 200);
+writeFileSync(historyFile, `${JSON.stringify(nextHistory, null, 2)}\n`);
+
+// La evidencia pesa: solo se conserva la de las 10 ejecuciones más nuevas (el resto sigue en Actions 30 días).
+const runsDir = path.join(out, 'runs');
+const withEvidence = readdirSync(runsDir).filter((d) => existsSync(path.join(runsDir, d, 'evidencias')));
+const ids = nextHistory.map((h) => (h as { id: string }).id);
+for (const id of evidenceToPrune(ids, withEvidence)) {
+  rmSync(path.join(runsDir, id, 'evidencias'), { recursive: true, force: true });
+}
 console.log(`Dashboard: ejecución ${runId} publicada en qa/`);

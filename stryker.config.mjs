@@ -8,6 +8,7 @@ export default {
   mutate: [
     'tools/lib/affected.ts',
     'tools/lib/data-check.ts',
+    'tools/lib/evidence-publish.ts',
     'tools/lib/exploration.ts',
     'tools/lib/jira-format.ts',
     'tools/lib/perf-baseline.ts',
