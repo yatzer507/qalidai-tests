@@ -44,6 +44,7 @@ export interface QaRules {
     linkType: string;
   };
   triage: { noBugFor: string[]; signatureLabel: string };
+  stability: { window: number; minFlips: number; minFlaky: number };
 }
 
 export type RiskLevel = 'high' | 'medium' | 'low';
