@@ -1,5 +1,154 @@
 [
   {
+    "id": "49119263064",
+    "date": "2026-12-13T14:11:53.455Z",
+    "event": "push",
+    "environment": "qa",
+    "projects": "all",
+    "grep": "",
+    "sha": "7f5e551",
+    "url": "https://github.com/yatzer507/qalidai-tests/actions/runs/49119263064",
+    "totals": {
+      "passed": 128,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 1
+    },
+    "coverage": {
+      "stories": 8,
+      "errors": 0,
+      "warnings": 0,
+      "acTotal": 44,
+      "acCovered": 44,
+      "acAutomated": 43,
+      "coveragePct": 100,
+      "automationPct": 97.7,
+      "riskCoveredPct": 100,
+      "riskAutomatedPct": 99.3,
+      "happy": 32,
+      "unhappy": 19,
+      "boundary": 10,
+      "techniques": {
+        "equivalence": 18,
+        "boundary": 10,
+        "decision-table": 2,
+        "state-transition": 6,
+        "use-case": 4,
+        "error-guessing": 4,
+        "checklist": 6,
+        "exploratory": 1
+      },
+      "automatedScenarios": 50,
+      "manualScenarios": 1,
+      "automatedCases": 63
+    },
+    "jira": {
+      "cases": 51,
+      "manual": 1,
+      "manualPending": 1,
+      "bugs": 0
+    },
+    "stories": [
+      {
+        "key": "SCRUM-6",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-7",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-8",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-9",
+        "status": "passed",
+        "riskMitigatedPct": 80
+      },
+      {
+        "key": "SCRUM-10",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-11",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-40",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-58",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      }
+    ],
+    "scenarios": {
+      "SCRUM-6::Iniciar sesión con credenciales válidas": "passed",
+      "SCRUM-6::Rechazar una contraseña incorrecta": "passed",
+      "SCRUM-6::El usuario distingue mayúsculas y minúsculas": "passed",
+      "SCRUM-6::Impedir el acceso a un usuario bloqueado": "passed",
+      "SCRUM-6::Indicar el campo obligatorio vacío: <caso>": "passed",
+      "SCRUM-6::Cerrar sesión y no volver al catálogo con el botón atrás": "passed",
+      "SCRUM-6::La página de inicio de sesión cumple WCAG 2.1 AA": "passed",
+      "SCRUM-6::La página de inicio de sesión mantiene su diseño aprobado": "passed",
+      "SCRUM-7::Agregar todos los productos del catálogo": "passed",
+      "SCRUM-7::Quitar un producto del carrito": "passed",
+      "SCRUM-7::Ver nombre, cantidad y precio de cada producto": "passed",
+      "SCRUM-7::El carrito se mantiene al navegar": "passed",
+      "SCRUM-7::Sin productos no se muestra contador": "passed",
+      "SCRUM-7::Agregar un producto al carrito desde el <origen>": "passed",
+      "SCRUM-8::Pasar al resumen con datos válidos": "passed",
+      "SCRUM-8::Exigir los datos obligatorios: <caso>": "passed",
+      "SCRUM-8::Calcular subtotal, impuesto y total": "passed",
+      "SCRUM-8::Finalizar la compra": "passed",
+      "SCRUM-8::Cancelar en el resumen conserva el carrito": "passed",
+      "SCRUM-8::El formulario de checkout cumple WCAG 2.1 AA": "passed",
+      "SCRUM-9::Ordenar por <criterio> <sentido>": "passed",
+      "SCRUM-9::Revisar la experiencia de ordenamiento en móviles": "manual",
+      "SCRUM-9::El catálogo ordenado por precio mantiene su diseño aprobado": "passed",
+      "SCRUM-9::Los extremos de precio quedan en los bordes al ordenar <sentido>": "passed",
+      "SCRUM-9::Cambiar el orden dos veces seguidas deja el último orden elegido": "passed",
+      "SCRUM-10::Listar productos con el contrato acordado": "passed",
+      "SCRUM-10::Respetar la paginación: página <pagina>": "passed",
+      "SCRUM-10::Paginación en los valores límite: <pagina>": "passed",
+      "SCRUM-10::Buscar productos por texto: <termino>": "passed",
+      "SCRUM-10::Pedir un producto inexistente": "passed",
+      "SCRUM-10::Obtener un token con credenciales válidas": "passed",
+      "SCRUM-10::Rechazar credenciales inválidas en la API": "passed",
+      "SCRUM-10::Mantener el p95 bajo carga": "passed",
+      "SCRUM-11::Ver nombre, precio y descripción del producto": "passed",
+      "SCRUM-11::Volver al catálogo conserva el carrito": "passed",
+      "SCRUM-11::Abrir un producto que no existe": "passed",
+      "SCRUM-11::Agregar un producto al carrito desde el <origen>": "passed",
+      "SCRUM-40::Listar carritos con el contrato acordado": "passed",
+      "SCRUM-40::Los totales de un carrito existente son consistentes": "passed",
+      "SCRUM-40::Pedir un carrito que no existe": "passed",
+      "SCRUM-40::Pedir un carrito con un id no numérico": "passed",
+      "SCRUM-40::Listar los carritos de un usuario que tiene carritos": "passed",
+      "SCRUM-40::Un usuario sin carritos recibe una lista vacía": "skipped",
+      "SCRUM-40::Crear un carrito con productos válidos": "passed",
+      "SCRUM-40::Rechazar un carrito sin usuario": "passed",
+      "SCRUM-40::Mantener el p95 del detalle de carrito bajo carga": "passed",
+      "SCRUM-58::Consultar el usuario actual sin token se rechaza": "passed",
+      "SCRUM-58::Un token mal formado se rechaza": "passed",
+      "SCRUM-58::El inicio de sesión fallido no revela si el usuario existe (<caso>)": "passed",
+      "SCRUM-58::Con un token válido la API devuelve al mismo usuario": "passed",
+      "SCRUM-58::Abrir el catálogo sin sesión lleva al inicio de sesión": "passed"
+    },
+    "perf": {
+      "SCRUM-10": 131,
+      "SCRUM-40": 134
+    }
+  },
+  {
     "id": "49118814456",
     "date": "2026-12-13T14:08:05.168Z",
     "event": "push",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:06:51.385Z",
+  "generatedAt": "2026-12-13T14:11:04.718Z",
   "environment": "qa",
   "stories": [
     {
@@ -80,6 +80,11 @@
                   "name": "consola.log",
                   "contentType": "text/plain",
                   "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/1-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/2-red.log"
                 }
               ]
             },
@@ -95,7 +100,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/2-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/3-red.log"
                 }
               ]
             },
@@ -111,12 +116,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/3-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/4-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/4-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/5-red.log"
                 }
               ]
             }
@@ -142,7 +147,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/5-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/6-consola.log"
                 }
               ]
             },
@@ -158,7 +163,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/6-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/7-red.log"
                 }
               ]
             },
@@ -174,12 +179,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/7-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/8-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/8-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/9-red.log"
                 }
               ]
             }
@@ -205,7 +210,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/9-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/10-consola.log"
                 }
               ]
             },
@@ -221,7 +226,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/10-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/11-red.log"
                 }
               ]
             },
@@ -237,12 +242,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/11-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/12-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/12-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/13-red.log"
                 }
               ]
             }
@@ -268,7 +273,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/13-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/14-consola.log"
                 }
               ]
             },
@@ -284,7 +289,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/14-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/15-red.log"
                 }
               ]
             },
@@ -300,12 +305,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/15-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/16-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/16-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/17-red.log"
                 }
               ]
             }
@@ -331,7 +336,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/17-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/18-consola.log"
                 }
               ]
             },
@@ -347,7 +352,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/18-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/19-consola.log"
                 }
               ]
             },
@@ -363,7 +368,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/19-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/20-red.log"
                 }
               ]
             },
@@ -379,7 +384,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/20-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/21-red.log"
                 }
               ]
             },
@@ -395,12 +400,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/21-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/22-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/22-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/23-red.log"
                 }
               ]
             },
@@ -416,12 +421,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/23-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/24-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/24-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/25-red.log"
                 }
               ]
             }
@@ -447,12 +452,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/25-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/26-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/26-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/27-red.log"
                 }
               ]
             },
@@ -468,7 +473,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/27-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/28-red.log"
                 }
               ]
             },
@@ -484,12 +489,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/28-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/29-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/29-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/30-red.log"
                 }
               ]
             }
@@ -510,7 +515,7 @@
                 {
                   "name": "axe-results",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/30-axe-results"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/31-axe-results"
                 },
                 {
                   "name": "screenshot",
@@ -520,12 +525,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/31-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/32-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/32-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/33-red.log"
                 }
               ]
             }
@@ -551,12 +556,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/33-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/34-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/34-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/35-red.log"
                 }
               ]
             }
@@ -627,12 +632,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/35-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/36-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/36-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/37-red.log"
                 }
               ]
             },
@@ -648,7 +653,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/37-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/38-red.log"
                 }
               ]
             },
@@ -664,12 +669,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/38-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/39-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/39-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/40-red.log"
                 }
               ]
             }
@@ -695,12 +700,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/40-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/41-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/41-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/42-red.log"
                 }
               ]
             },
@@ -716,7 +721,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/42-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/43-red.log"
                 }
               ]
             },
@@ -732,12 +737,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/43-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/44-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/44-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/45-red.log"
                 }
               ]
             }
@@ -763,12 +768,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/45-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/46-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/46-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/47-red.log"
                 }
               ]
             },
@@ -784,7 +789,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/47-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/48-red.log"
                 }
               ]
             },
@@ -800,12 +805,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/48-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/49-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/49-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/50-red.log"
                 }
               ]
             }
@@ -831,12 +836,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/50-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/51-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/51-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/52-red.log"
                 }
               ]
             },
@@ -852,7 +857,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/52-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/53-red.log"
                 }
               ]
             },
@@ -868,12 +873,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/53-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/54-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/54-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/55-red.log"
                 }
               ]
             }
@@ -899,12 +904,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/55-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/56-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/56-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/57-red.log"
                 }
               ]
             },
@@ -920,7 +925,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/57-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/58-red.log"
                 }
               ]
             },
@@ -936,12 +941,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/58-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/59-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/59-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/60-red.log"
                 }
               ]
             }
@@ -967,12 +972,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/60-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/61-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/61-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/62-red.log"
                 }
               ]
             },
@@ -988,23 +993,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/62-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/63-red.log"
-                }
-              ]
-            },
-            {
-              "project": "ui-firefox",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "screenshot",
-                  "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/63-consola.log"
                 },
                 {
                   "name": "red.log",
@@ -1020,12 +1009,28 @@
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-2bc96-l-carrito-desde-el-catálogo-ui-firefox/test-finished-1.png"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
                   "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/65-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-compartidos-agreg-0e0f4-al-carrito-desde-el-detalle-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/66-red.log"
                 }
               ]
             },
@@ -1041,12 +1046,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/66-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/67-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/67-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/68-red.log"
                 }
               ]
             },
@@ -1062,12 +1067,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/68-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/69-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/69-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/70-red.log"
                 }
               ]
             }
@@ -1145,12 +1150,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/70-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/71-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/71-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/72-red.log"
                 }
               ]
             },
@@ -1166,7 +1171,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/72-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/73-red.log"
                 }
               ]
             },
@@ -1182,12 +1187,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/73-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/74-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/74-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/75-red.log"
                 }
               ]
             }
@@ -1213,12 +1218,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/75-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/76-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/76-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/77-red.log"
                 }
               ]
             },
@@ -1234,12 +1239,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/77-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/78-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/78-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/79-red.log"
                 }
               ]
             },
@@ -1255,23 +1260,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/79-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/80-red.log"
-                }
-              ]
-            },
-            {
-              "project": "ui-firefox",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "screenshot",
-                  "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/80-consola.log"
                 },
                 {
                   "name": "red.log",
@@ -1287,7 +1276,7 @@
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-ae126-tos-obligatorios-sin-nombre-ui-firefox/test-finished-1.png"
                 },
                 {
                   "name": "red.log",
@@ -1303,12 +1292,28 @@
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-6cb1b-s-obligatorios-sin-apellido-ui-firefox/test-finished-1.png"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
                   "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/83-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-8-checkout.-910a2-igatorios-sin-código-postal-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/84-red.log"
                 }
               ]
             },
@@ -1324,12 +1329,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/84-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/85-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/85-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/86-red.log"
                 }
               ]
             },
@@ -1345,12 +1350,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/86-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/87-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/87-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/88-red.log"
                 }
               ]
             },
@@ -1366,12 +1371,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/88-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/89-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/89-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/90-red.log"
                 }
               ]
             }
@@ -1397,12 +1402,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/90-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/91-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/91-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/92-red.log"
                 }
               ]
             },
@@ -1418,7 +1423,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/92-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/93-red.log"
                 }
               ]
             },
@@ -1434,12 +1439,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/93-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/94-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/94-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/95-red.log"
                 }
               ]
             }
@@ -1465,17 +1470,17 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/95-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/96-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/96-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/97-red.log"
                 },
                 {
                   "name": "bd.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/97-bd.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/98-bd.json"
                 }
               ]
             },
@@ -1491,12 +1496,12 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/98-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/99-red.log"
                 },
                 {
                   "name": "bd.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/99-bd.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/100-bd.json"
                 }
               ]
             },
@@ -1512,17 +1517,17 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/100-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/101-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/101-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/102-red.log"
                 },
                 {
                   "name": "bd.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/102-bd.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/103-bd.json"
                 }
               ]
             }
@@ -1548,12 +1553,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/103-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/104-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/104-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/105-red.log"
                 }
               ]
             },
@@ -1569,7 +1574,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/105-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/106-red.log"
                 }
               ]
             },
@@ -1585,12 +1590,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/106-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/107-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/107-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/108-red.log"
                 }
               ]
             }
@@ -1611,7 +1616,7 @@
                 {
                   "name": "axe-results",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/108-axe-results"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/109-axe-results"
                 },
                 {
                   "name": "screenshot",
@@ -1621,12 +1626,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/109-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/110-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/110-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/111-red.log"
                 }
               ]
             }
@@ -1700,7 +1705,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/111-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/112-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/113-red.log"
                 }
               ]
             },
@@ -1716,7 +1726,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/112-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/114-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/115-red.log"
                 }
               ]
             },
@@ -1732,12 +1747,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/113-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/116-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/114-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/117-red.log"
                 }
               ]
             },
@@ -1753,55 +1768,7 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/115-consola.log"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/116-red.log"
-                }
-              ]
-            },
-            {
-              "project": "ui-firefox",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "screenshot",
-                  "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-firefox/test-finished-1.png"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/117-red.log"
-                }
-              ]
-            },
-            {
-              "project": "ui-firefox",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "screenshot",
-                  "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-firefox/test-finished-1.png"
-                },
-                {
-                  "name": "red.log",
-                  "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/118-red.log"
-                }
-              ]
-            },
-            {
-              "project": "ui-firefox",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "screenshot",
-                  "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/118-consola.log"
                 },
                 {
                   "name": "red.log",
@@ -1817,12 +1784,60 @@
                 {
                   "name": "screenshot",
                   "contentType": "image/png",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-firefox/test-finished-1.png"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-26739-denar-por-nombre-ascendente-ui-firefox/test-finished-1.png"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
                   "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/120-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-085d4-enar-por-nombre-descendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/121-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-2aac6-denar-por-precio-ascendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/122-red.log"
+                }
+              ]
+            },
+            {
+              "project": "ui-firefox",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "screenshot",
+                  "contentType": "image/png",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/test-results/features-SCRUM-9-ordenar-c-05567-enar-por-precio-descendente-ui-firefox/test-finished-1.png"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/123-red.log"
                 }
               ]
             },
@@ -1838,12 +1853,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/121-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/124-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/122-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/125-red.log"
                 }
               ]
             },
@@ -1859,12 +1874,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/123-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/126-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/124-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/127-red.log"
                 }
               ]
             },
@@ -1880,12 +1895,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/125-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/128-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/126-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/129-red.log"
                 }
               ]
             },
@@ -1901,12 +1916,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/127-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/130-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/128-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/131-red.log"
                 }
               ]
             }
@@ -1941,12 +1956,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/129-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/132-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/130-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/133-red.log"
                 }
               ]
             }
@@ -1973,7 +1988,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/131-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/134-consola.log"
+                },
+                {
+                  "name": "red.log",
+                  "contentType": "text/plain",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/135-red.log"
                 }
               ]
             },
@@ -1989,12 +2009,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/132-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/136-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/133-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/137-red.log"
                 }
               ]
             },
@@ -2010,7 +2030,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/134-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/138-red.log"
                 }
               ]
             },
@@ -2026,7 +2046,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/135-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/139-red.log"
                 }
               ]
             },
@@ -2042,12 +2062,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/136-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/140-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/137-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/141-red.log"
                 }
               ]
             },
@@ -2063,12 +2083,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/138-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/142-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/139-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/143-red.log"
                 }
               ]
             }
@@ -2095,12 +2115,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/140-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/144-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/141-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/145-red.log"
                 }
               ]
             },
@@ -2116,7 +2136,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/142-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/146-red.log"
                 }
               ]
             },
@@ -2132,12 +2152,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/143-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/147-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/144-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/148-red.log"
                 }
               ]
             }
@@ -2210,7 +2230,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/145-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/149-api.json"
                 }
               ]
             }
@@ -2221,70 +2241,6 @@
           "name": "Respetar la paginación: página <pagina>",
           "acs": [
             "AC2"
-          ],
-          "status": "passed",
-          "runs": [
-            {
-              "project": "api",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "api.json",
-                  "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/146-api.json"
-                }
-              ]
-            },
-            {
-              "project": "api",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "api.json",
-                  "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/147-api.json"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "features/SCRUM-10-api-catalogo.feature:26",
-          "name": "Paginación en los valores límite: <pagina>",
-          "acs": [
-            "AC2"
-          ],
-          "status": "passed",
-          "runs": [
-            {
-              "project": "api",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "api.json",
-                  "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/148-api.json"
-                }
-              ]
-            },
-            {
-              "project": "api",
-              "status": "passed",
-              "attachments": [
-                {
-                  "name": "api.json",
-                  "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/149-api.json"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "features/SCRUM-10-api-catalogo.feature:37",
-          "name": "Buscar productos por texto: <termino>",
-          "acs": [
-            "AC3"
           ],
           "status": "passed",
           "runs": [
@@ -2313,6 +2269,70 @@
           ]
         },
         {
+          "id": "features/SCRUM-10-api-catalogo.feature:26",
+          "name": "Paginación en los valores límite: <pagina>",
+          "acs": [
+            "AC2"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/152-api.json"
+                }
+              ]
+            },
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/153-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features/SCRUM-10-api-catalogo.feature:37",
+          "name": "Buscar productos por texto: <termino>",
+          "acs": [
+            "AC3"
+          ],
+          "status": "passed",
+          "runs": [
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/154-api.json"
+                }
+              ]
+            },
+            {
+              "project": "api",
+              "status": "passed",
+              "attachments": [
+                {
+                  "name": "api.json",
+                  "contentType": "application/json",
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/155-api.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "features/SCRUM-10-api-catalogo.feature:48",
           "name": "Pedir un producto inexistente",
           "acs": [
@@ -2327,7 +2347,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/152-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/156-api.json"
                 }
               ]
             }
@@ -2348,7 +2368,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/153-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/157-api.json"
                 }
               ]
             }
@@ -2369,7 +2389,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/154-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/158-api.json"
                 }
               ]
             }
@@ -2447,12 +2467,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/155-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/159-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/156-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/160-red.log"
                 }
               ]
             },
@@ -2468,7 +2488,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/157-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/161-red.log"
                 }
               ]
             },
@@ -2484,12 +2504,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/158-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/162-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/159-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/163-red.log"
                 }
               ]
             }
@@ -2515,12 +2535,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/160-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/164-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/161-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/165-red.log"
                 }
               ]
             },
@@ -2536,7 +2556,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/162-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/166-red.log"
                 }
               ]
             },
@@ -2552,12 +2572,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/163-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/167-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/164-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/168-red.log"
                 }
               ]
             }
@@ -2583,12 +2603,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/165-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/169-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/166-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/170-red.log"
                 }
               ]
             },
@@ -2604,7 +2624,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/167-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/171-red.log"
                 }
               ]
             },
@@ -2620,12 +2640,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/168-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/172-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/169-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/173-red.log"
                 }
               ]
             }
@@ -2651,12 +2671,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/170-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/174-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/171-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/175-red.log"
                 }
               ]
             },
@@ -2672,12 +2692,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/172-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/176-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/173-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/177-red.log"
                 }
               ]
             },
@@ -2693,7 +2713,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/174-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/178-red.log"
                 }
               ]
             },
@@ -2709,7 +2729,7 @@
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/175-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/179-red.log"
                 }
               ]
             },
@@ -2725,12 +2745,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/176-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/180-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/177-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/181-red.log"
                 }
               ]
             },
@@ -2746,12 +2766,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/178-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/182-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/179-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/183-red.log"
                 }
               ]
             }
@@ -2824,7 +2844,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/180-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/184-api.json"
                 }
               ]
             }
@@ -2845,7 +2865,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/181-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/185-api.json"
                 }
               ]
             }
@@ -2866,7 +2886,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/182-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/186-api.json"
                 }
               ]
             }
@@ -2887,7 +2907,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/183-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/187-api.json"
                 }
               ]
             }
@@ -2908,7 +2928,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/184-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/188-api.json"
                 }
               ]
             }
@@ -2929,7 +2949,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/185-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/189-api.json"
                 }
               ]
             }
@@ -2950,7 +2970,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/186-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/190-api.json"
                 }
               ]
             }
@@ -2971,7 +2991,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/187-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/191-api.json"
                 }
               ]
             }
@@ -3051,7 +3071,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/188-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/192-api.json"
                 }
               ]
             }
@@ -3072,7 +3092,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/189-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/193-api.json"
                 }
               ]
             }
@@ -3093,7 +3113,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/190-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/194-api.json"
                 }
               ]
             },
@@ -3104,7 +3124,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/191-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/195-api.json"
                 }
               ]
             }
@@ -3125,7 +3145,7 @@
                 {
                   "name": "api.json",
                   "contentType": "application/json",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/192-api.json"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/196-api.json"
                 }
               ]
             }
@@ -3151,12 +3171,12 @@
                 {
                   "name": "consola.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/193-consola.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/197-consola.log"
                 },
                 {
                   "name": "red.log",
                   "contentType": "text/plain",
-                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/194-red.log"
+                  "path": "/home/runner/work/qalidai-tests/qalidai-tests/reports/evidencias/198-red.log"
                 }
               ]
             }
