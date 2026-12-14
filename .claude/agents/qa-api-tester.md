@@ -41,6 +41,15 @@ métodos HTTP en el Gherkin. Datos por alias en `data/<ambiente>/api.json` (los 
 - Reglas de negocio no triviales (totales, cálculos) como funciones puras en `src/support/` con pruebas en `unit/`.
 - Fixture del servicio en `src/steps/fixtures.ts` con `evidence.addApi` (igual que los existentes).
 
+## Contratos
+
+- Proveedor: valida la respuesta contra la especificación OpenAPI (`contracts/openapi/`, o `QA_OPENAPI_FILE` para la del
+  equipo) con `validateAgainstSpec` (ajv).
+- Consumidor: cada interacción de `contracts/consumers/<consumidor>.json` lista los campos que el consumidor usa; el paso
+  falla si el proveedor deja de enviarlos.
+- Cambios: `npm run contrato:diff -- --base <anterior.json>` falla si quitas rutas, campos o tipos, o exiges algo nuevo
+  (el CI lo corre en cada PR contra main). Escenarios en `features/SCRUM-69-contratos-api.feature`.
+
 ## 4. Ejecutar y validar
 
 `npx bddgen && npx playwright test --project=api --grep @<CLAVE>`. Si falla:

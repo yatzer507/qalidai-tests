@@ -12,11 +12,14 @@ Then('ve el texto {string}', async ({ page }, key: string) => {
   await expect(page.getByText(data.message(group, alias), { exact: false }).first()).toBeVisible();
 });
 
-Then('la página no tiene violaciones de accesibilidad críticas ni serias', async ({ page, $testInfo }) => {
-  const violations = await scanA11y(page, $testInfo);
-  const blocking = violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
-  expect(blocking, summarize(blocking).join('\n')).toEqual([]);
-});
+Then(
+  'la página no tiene violaciones de accesibilidad críticas ni serias',
+  async ({ page, $testInfo, ctx }) => {
+    const violations = await scanA11y(page, $testInfo, ctx.a11yTags ? { tags: ctx.a11yTags } : {});
+    const blocking = violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+    expect(blocking, summarize(blocking).join('\n')).toEqual([]);
+  },
+);
 
 Then('la página coincide con la línea base visual {string}', async ({ page }, name: string) => {
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true });

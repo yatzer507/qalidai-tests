@@ -1,0 +1,39 @@
+{
+  "key": "SCRUM-72",
+  "summary": "[Técnica] Eventos y colas de órdenes",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Medium",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-demo", "qa-events"],
+  "testTypes": ["events"],
+  "narrative": "Como equipo de la tienda queremos que los eventos de órdenes se publiquen y procesen una sola vez y sin bloquear la cola, para que preparación y envío trabajen con datos correctos.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Confirmar una orden publica el evento order.created con el id de la orden, el total y el traceparent."
+    },
+    {
+      "id": "AC2",
+      "text": "Un evento entregado dos veces se procesa una sola vez (consumidor idempotente)."
+    },
+    {
+      "id": "AC3",
+      "text": "Un mensaje que falla 3 veces va a la cola de mensajes muertos sin bloquear los demás mensajes."
+    },
+    {
+      "id": "AC4",
+      "text": "Tras procesar los eventos, el estado de la orden pasa a \"preparando\" dentro del tiempo límite (consistencia eventual)."
+    }
+  ],
+  "risk": {
+    "impact": 4,
+    "probability": 3,
+    "score": 12,
+    "level": "medium",
+    "source": "historia"
+  },
+  "notes": "Se prueba contra el servicio de referencia simulado (conectores en memoria). Con conectores reales (Postgres, AWS, Mailpit, Stripe, Jaeger...) las mismas pruebas corren contra el sistema real: ver docs/CONECTORES.md en qalidai-tests.",
+  "fetchedAt": "2026-12-14T02:20:00.000Z"
+}

@@ -105,4 +105,5 @@ Cómo escala a nivel empresa, chapter de QA y agentes de IA: [docs/EMPRESA.md](d
 Migración a AWS (Bedrock, AgentCore, S3), Bitbucket, CircleCI, GitLab y endurecimiento de seguridad (documentado, no implementado):
 [docs/MIGRACION.md de qe-framework](https://github.com/yatzer507/qe-framework/blob/main/docs/MIGRACION.md).
 Sitios públicos para practicar cada tipo de prueba: [docs/SITIOS-PRUEBA.md](docs/SITIOS-PRUEBA.md).
+Conectores de BD, colas, correo, pagos, AWS, trazas y fallos (mocks en memoria o sistemas reales): [docs/CONECTORES.md](docs/CONECTORES.md).
 Diagrama interactivo del flujo (Archify): [docs/diagramas/flujo-qa.html](docs/diagramas/flujo-qa.html) (fuente editable en `flujo-qa.archify.json`).

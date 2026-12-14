@@ -1,0 +1,35 @@
+{
+  "key": "SCRUM-76",
+  "summary": "[Técnica] Accesibilidad avanzada WCAG 2.2",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Medium",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-a11y", "qa-demo", "qa-ui"],
+  "testTypes": ["a11y", "ui"],
+  "narrative": "Como cliente que usa teclado o lector de pantalla quiero iniciar sesión sin ratón y con un orden de foco lógico, para usar la tienda en igualdad de condiciones.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Se puede iniciar sesión usando solo el teclado (Tab y Enter)."
+    },
+    {
+      "id": "AC2",
+      "text": "El foco en el inicio de sesión sigue el orden lógico: usuario, contraseña y botón."
+    },
+    {
+      "id": "AC3",
+      "text": "La pantalla de inicio de sesión no tiene violaciones críticas ni serias de WCAG 2.2 AA."
+    }
+  ],
+  "risk": {
+    "impact": 4,
+    "probability": 2,
+    "score": 8,
+    "level": "medium",
+    "source": "historia"
+  },
+  "notes": "Pruebas de UI en la tienda web (saucedemo) con teclado y axe-core (etiquetas wcag22aa). El checklist manual con lector de pantalla lo propone el agente qa-a11y-tester.",
+  "fetchedAt": "2026-12-14T02:20:00.000Z"
+}

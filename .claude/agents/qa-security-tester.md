@@ -21,6 +21,14 @@ de acceso que pide la historia se cumplen y lees el escaneo pasivo de ZAP. Lee p
 - Los tokens y credenciales de prueba van como alias en `data/<ambiente>/api.json` (`seguridad.tokens.*`, `auth.*`), nunca
   en el feature ni en el código. Los mensajes esperados, en `seguridad.mensajes`.
 
+### OWASP Top 10:2025 y API Security Top 10:2023 (servicio de referencia, SCRUM-70)
+
+`features/SCRUM-70-seguridad-owasp.feature` cubre, contra el servicio de referencia en memoria o el real (`SHOP_API_URL`):
+BOLA (404 sin revelar la orden), BFLA (403), mass assignment (precio, estado y rol ignorados), cantidades fuera de rango,
+inyección SQL y XSS guardadas como texto y escapadas, JWT (`alg none`, firma alterada, vencido, revocado al cerrar sesión),
+límite de intentos (429), cabeceras de seguridad y errores sin stack. Pasos en `src/steps/seguridad-owasp.steps.ts`.
+`npm run mutacion:sistema` comprueba que esos escenarios detectan el control apagado.
+
 ## 2. Implementar (fase de automatización)
 
 - Pasos en `src/steps/security.steps.ts`; llamadas en `src/api/services.ts`; respuestas válidas con zod. Para un error,

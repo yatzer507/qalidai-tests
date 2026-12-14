@@ -18,7 +18,23 @@
     },
     "atLeastOne": {
       "suite": ["@smoke", "@regression"],
-      "tipo": ["@ui", "@api", "@a11y", "@visual", "@perf", "@mobile", "@security"],
+      "tipo": [
+        "@ui",
+        "@api",
+        "@a11y",
+        "@visual",
+        "@perf",
+        "@mobile",
+        "@security",
+        "@db",
+        "@contract",
+        "@resilience",
+        "@events",
+        "@email",
+        "@payments",
+        "@observability",
+        "@i18n"
+      ],
       "tecnica": [
         "@equivalence",
         "@boundary",

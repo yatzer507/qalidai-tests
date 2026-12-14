@@ -1,0 +1,17 @@
+{
+  "consumer": "ejemplo-roto",
+  "provider": "tienda-api",
+  "description": "Contrato de ejemplo que el proveedor NO cumple: demuestra que la verificación detecta y reporta la interacción rota.",
+  "interactions": [
+    {
+      "description": "listar productos para el catálogo",
+      "request": { "method": "GET", "path": "/products" },
+      "response": { "status": 200, "fields": ["products", "total"] }
+    },
+    {
+      "description": "orden con campo que el proveedor no envía",
+      "request": { "method": "GET", "path": "/products" },
+      "response": { "status": 200, "fields": ["products.0.discount"] }
+    }
+  ]
+}

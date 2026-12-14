@@ -16,6 +16,11 @@ export default {
     'tools/lib/stability.ts',
     'tools/lib/triage.ts',
     'src/support/carts.ts',
+    'src/support/contract-diff.ts',
+    'tools/lib/prompt-guard.ts',
+    'tools/lib/system-mutation.ts',
+    'src/connectors/memory/database.ts',
+    'src/sut/resilience.ts',
   ],
   ignorePatterns: [
     'reports',
