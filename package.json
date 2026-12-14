@@ -71,7 +71,7 @@
     "@playwright/test": "^1.66.0",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "@stryker-mutator/core": "^10.1.1",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "ajv": "^8.20.0",
     "allure": "^3.34.1",
     "allure-playwright": "^3.16.0",
