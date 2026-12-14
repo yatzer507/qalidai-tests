@@ -16,7 +16,7 @@ on:
         type: choice
         options: [qa, dev, staging]
       projects:
-        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, security, perf) o "all"
+        description: Proyectos separados por coma (ui-chromium, ui-firefox, ui-webkit, mobile, a11y, visual, api, security, integracion, perf) o "all"
         default: all
       grep:
         description: Filtro por tags o título (ej. @SCRUM-8, @smoke, @risk-high)
@@ -88,6 +88,20 @@ jobs:
       - name: Dependencias con vulnerabilidades críticas
         # gherkin-lint arrastra avisos altos sin arreglo upstream (solo herramienta de desarrollo): se corta en críticos.
         run: npm audit --audit-level=critical
+      - name: SBOM (CycloneDX) de las dependencias
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          if-no-files-found: ignore
+      - name: Contrato OpenAPI sin cambios que rompan (contra la rama base)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git show "origin/$BASE_REF:contracts/openapi/tienda-ref.json" > /tmp/contrato-base.json 2>/dev/null || rm -f /tmp/contrato-base.json
+          npm run -s contrato:diff -- --base /tmp/contrato-base.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Trazabilidad Jira -> Gherkin y matriz de riesgo
         run: npm run coverage
       - uses: actions/upload-artifact@v4
@@ -108,7 +122,7 @@ jobs:
           AFFECTED_MODE: ${{ steps.afectadas.outputs.mode }}
           AFFECTED_PERF: ${{ steps.afectadas.outputs.perf }}
         run: |
-          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api","security"]'
+          all='["ui-chromium","ui-firefox","ui-webkit","mobile","a11y","visual","api","security","integracion"]'
           if [ "$PROJECTS" = "all" ]; then sel="$all"; perf=true
           else
             sel=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim()).filter(p=>p&&p!=="perf");console.log(JSON.stringify(a))' "$PROJECTS")
@@ -137,7 +151,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - uses: ./.github/actions/setup
       - name: Navegador
-        if: ${{ matrix.project != 'api' }}
+        # api e integracion no abren navegador (integracion usa los conectores en memoria o los reales por variables)
+        if: ${{ matrix.project != 'api' && matrix.project != 'integracion' }}
         run: |
           case "${{ matrix.project }}" in
             ui-firefox) b=firefox;; ui-webkit) b=webkit;; *) b=chromium;;
@@ -146,9 +161,12 @@ jobs:
       - name: Ejecutar
         env:
           GREP: ${{ inputs.grep || needs.quality.outputs.grep }}
+          # Burn-in: en un PR, los escenarios afectados corren 3 veces para detectar inestables antes de fusionar.
+          BURN_IN: ${{ github.event_name == 'pull_request' && needs.quality.outputs.grep != '' && '3' || '' }}
         run: |
           args=(--project=${{ matrix.project }})
           [ -n "$GREP" ] && args+=(--grep "$GREP")
+          [ -n "$BURN_IN" ] && args+=(--repeat-each="$BURN_IN")
           # Visual: crea las líneas base que falten (solo Linux) y compara las existentes
           [ "${{ matrix.project }}" = "visual" ] && args+=(--update-snapshots=missing)
           # Sin pruebas para el filtro (ej. @SCRUM-10 en ui-firefox) no es un error

@@ -4,18 +4,66 @@
   "type": "object",
   "required": ["name", "baseUrl", "apiBaseUrl", "timeouts"],
   "properties": {
-    "name": { "type": "string" },
-    "baseUrl": { "type": "string", "format": "uri" },
-    "apiBaseUrl": { "type": "string", "format": "uri" },
+    "name": {
+      "type": "string"
+    },
+    "baseUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "apiBaseUrl": {
+      "type": "string",
+      "format": "uri"
+    },
     "timeouts": {
       "type": "object",
       "properties": {
-        "test": { "type": "integer" },
-        "expect": { "type": "integer" },
-        "action": { "type": "integer" },
-        "navigation": { "type": "integer" }
+        "test": {
+          "type": "integer"
+        },
+        "expect": {
+          "type": "integer"
+        },
+        "action": {
+          "type": "integer"
+        },
+        "navigation": {
+          "type": "integer"
+        }
       }
     },
-    "retries": { "type": "object" }
+    "retries": {
+      "type": "object"
+    },
+    "connectors": {
+      "type": "object",
+      "description": "Driver de cada conector (memory por defecto). Se sobrescribe con QA_CONNECTOR_<NOMBRE>. Ver docs/CONECTORES.md.",
+      "properties": {
+        "sut": {
+          "enum": ["memory", "http"]
+        },
+        "db": {
+          "enum": ["memory", "postgres"]
+        },
+        "queue": {
+          "enum": ["memory", "sqs"]
+        },
+        "mail": {
+          "enum": ["memory", "mailpit"]
+        },
+        "payments": {
+          "enum": ["memory", "stripe"]
+        },
+        "storage": {
+          "enum": ["memory", "s3"]
+        },
+        "telemetry": {
+          "enum": ["memory", "otel"]
+        },
+        "faults": {
+          "enum": ["memory", "toxiproxy"]
+        }
+      }
+    }
   }
 }

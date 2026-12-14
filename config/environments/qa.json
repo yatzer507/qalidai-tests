@@ -4,5 +4,15 @@
   "baseUrl": "https://www.saucedemo.com",
   "apiBaseUrl": "https://dummyjson.com",
   "timeouts": { "test": 30000, "expect": 5000, "action": 10000, "navigation": 20000 },
-  "retries": { "ci": 2, "local": 0 }
+  "retries": { "ci": 2, "local": 0 },
+  "connectors": {
+    "sut": "memory",
+    "db": "memory",
+    "queue": "memory",
+    "mail": "memory",
+    "payments": "memory",
+    "storage": "memory",
+    "telemetry": "memory",
+    "faults": "memory"
+  }
 }

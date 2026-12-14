@@ -1,0 +1,51 @@
+{
+  "key": "SCRUM-68",
+  "summary": "[Técnica] Integridad y consistencia de la base de datos",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "Medium",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-db", "qa-demo"],
+  "testTypes": ["db"],
+  "narrative": "Como responsable de la tienda quiero que la base de datos guarde las órdenes completas y coherentes aunque haya fallos o compras simultáneas, para no perder ventas ni vender stock que no existe.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Al confirmar una orden por la API, la base de datos guarda la orden con el mismo usuario, total, estado y líneas que devolvió la API."
+    },
+    {
+      "id": "AC2",
+      "text": "La base de datos rechaza datos inválidos: correo de usuario duplicado, línea con producto inexistente, cantidad menor que 1 y campos obligatorios vacíos."
+    },
+    {
+      "id": "AC3",
+      "text": "Si el cobro falla durante la orden, la transacción se revierte: no queda la orden ni se descuenta el stock."
+    },
+    {
+      "id": "AC4",
+      "text": "Si dos clientes compran a la vez la última unidad, solo una orden se confirma y el stock nunca queda negativo."
+    },
+    {
+      "id": "AC5",
+      "text": "Las migraciones se aplican y se revierten sin perder los datos existentes, y aplicarlas dos veces no cambia nada."
+    },
+    {
+      "id": "AC6",
+      "text": "Al restaurar un respaldo, la base contiene exactamente las órdenes que había al momento del respaldo."
+    },
+    {
+      "id": "AC7",
+      "text": "Las contraseñas se guardan con hash y de la tarjeta solo se guardan los últimos 4 dígitos."
+    }
+  ],
+  "risk": {
+    "impact": 5,
+    "probability": 3,
+    "score": 15,
+    "level": "high",
+    "source": "historia"
+  },
+  "notes": "Se prueba contra el servicio de referencia simulado (conectores en memoria). Con conectores reales (Postgres, AWS, Mailpit, Stripe, Jaeger...) las mismas pruebas corren contra el sistema real: ver docs/CONECTORES.md en qalidai-tests.",
+  "fetchedAt": "2026-12-14T02:20:00.000Z"
+}

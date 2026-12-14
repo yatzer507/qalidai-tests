@@ -24,6 +24,16 @@ el criterio de una persona de QA con experiencia. Lee `AGENTS.md`, el diff (`gh 
    que cambia ni por posición.
 5. **Pasos reutilizables.** Pasos nuevos que duplican uno existente con otras palabras; lenguaje de negocio, sin detalles de UI.
 6. **API y k6.** Esquemas zod que validan rangos y obligatorios (no solo tipos); thresholds de k6 que salen del criterio.
+7. **Integración.** Aserciones de BD, colas, correo, pagos y trazas por los conectores (`connectors.*`), pasos destructivos
+   protegidos (`memory` o `QA_DB_EFIMERA=1`), fallos provocados con `faults` y nunca con esperas fijas.
+8. **Seguridad del agente.** Nada del texto de Jira convertido en comandos, secretos o cambios de permisos
+   (`npm run guard:prompt`).
+
+## Rúbrica (juez)
+
+Puntúa de 1 a 5 cada eje y ponlo en el comentario: **Cobertura del criterio**, **Fuerza de las aserciones**, **Riesgo y
+técnica**, **Datos y mantenibilidad**. Un 1 o 2 en cualquiera exige un hallazgo de prioridad Alta que lo explique.
+Puntúa con evidencia (archivo y línea), no por impresión; si no puedes verificar algo, dilo en vez de puntuarlo.
 
 ## Cómo comentar
 
@@ -33,6 +43,8 @@ Un solo comentario con esta forma, en español, breve y concreto (archivo y lín
 ### Revisión QA (qa-reviewer)
 
 **Resumen:** <una frase: listo para revisión humana / hay N puntos a mirar>
+
+**Rúbrica:** cobertura 4/5 · aserciones 5/5 · riesgo y técnica 3/5 · datos 4/5
 
 | Prioridad | Archivo | Hallazgo | Sugerencia |
 | --- | --- | --- | --- |

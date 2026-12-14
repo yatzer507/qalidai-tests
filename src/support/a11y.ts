@@ -4,6 +4,9 @@ import type { Page, TestInfo } from '@playwright/test';
 /** Etiquetas WCAG que se auditan por defecto (WCAG 2.1 nivel A y AA). */
 export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+/** WCAG 2.2 A y AA (tamaño de objetivo, foco no oculto, etc.) sobre las anteriores (SCRUM-76). */
+export const WCAG22_TAGS = [...WCAG_TAGS, 'wcag22a', 'wcag22aa'];
+
 /**
  * Corre axe sobre la página, adjunta el resultado al reporte y devuelve las violaciones.
  * `exclude` sirve para dejar fuera zonas de terceros que no controlamos.
@@ -11,9 +14,9 @@ export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 export async function scanA11y(
   page: Page,
   testInfo: TestInfo,
-  options: { include?: string; exclude?: string[]; disableRules?: string[] } = {},
+  options: { include?: string; exclude?: string[]; disableRules?: string[]; tags?: string[] } = {},
 ) {
-  let builder = new AxeBuilder({ page }).withTags(WCAG_TAGS);
+  let builder = new AxeBuilder({ page }).withTags(options.tags ?? WCAG_TAGS);
   if (options.include) builder = builder.include(options.include);
   for (const selector of options.exclude ?? []) builder = builder.exclude(selector);
   if (options.disableRules?.length) builder = builder.disableRules(options.disableRules);

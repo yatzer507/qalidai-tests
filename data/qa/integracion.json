@@ -1,0 +1,162 @@
+{
+  "clientes": {
+    "ana": {
+      "email": "ana@tienda.test",
+      "name": "Ana Pérez",
+      "password": "${QA_CLIENTE_PASSWORD:-Clave.Segura.2026}",
+      "role": "customer",
+      "locale": "es-PA",
+      "timezone": "America/Panama"
+    },
+    "bob": {
+      "email": "bob@tienda.test",
+      "name": "Bob Smith",
+      "password": "${QA_CLIENTE_PASSWORD:-Clave.Segura.2026}",
+      "role": "customer",
+      "locale": "en-US",
+      "timezone": "America/New_York"
+    },
+    "lucia": {
+      "email": "lucia@tienda.test",
+      "name": "Lucía Gómez",
+      "password": "${QA_CLIENTE_PASSWORD:-Clave.Segura.2026}",
+      "role": "customer",
+      "locale": "es-ES",
+      "timezone": "Europe/Madrid"
+    },
+    "admin": {
+      "email": "admin@tienda.test",
+      "name": "Administración",
+      "password": "${QA_ADMIN_PASSWORD:-Admin.Segura.2026}",
+      "role": "admin",
+      "locale": "es-PA",
+      "timezone": "America/Panama"
+    },
+    "joao": {
+      "email": "joao@tienda.test",
+      "name": "João Silva",
+      "password": "${QA_CLIENTE_PASSWORD:-Clave.Segura.2026}",
+      "role": "customer",
+      "locale": "pt-BR",
+      "timezone": "America/Sao_Paulo"
+    }
+  },
+  "productos": {
+    "camiseta": {
+      "sku": "CAM-001",
+      "name": "Camiseta básica",
+      "price": 15.99,
+      "stock": 50
+    },
+    "taza": {
+      "sku": "TAZ-002",
+      "name": "Taza térmica",
+      "price": 9.5,
+      "stock": 30
+    },
+    "ultima_unidad": {
+      "sku": "GOR-003",
+      "name": "Gorra edición limitada",
+      "price": 25,
+      "stock": 1
+    },
+    "zapato": {
+      "sku": "ZAP-004",
+      "name": "Zapato",
+      "price": 40,
+      "stock": 5
+    },
+    "angulo": {
+      "sku": "ANG-005",
+      "name": "Ángulo",
+      "price": 3,
+      "stock": 5
+    },
+    "arbol": {
+      "sku": "ARB-006",
+      "name": "Árbol",
+      "price": 3,
+      "stock": 5
+    },
+    "naranja": {
+      "sku": "NAR-007",
+      "name": "Naranja",
+      "price": 3,
+      "stock": 5
+    },
+    "nube": {
+      "sku": "NUB-008",
+      "name": "Nube",
+      "price": 3,
+      "stock": 5
+    },
+    "nandu": {
+      "sku": "NAN-009",
+      "name": "Ñandú",
+      "price": 3,
+      "stock": 5
+    },
+    "reloj": {
+      "sku": "REL-010",
+      "name": "Reloj",
+      "price": 123.45,
+      "stock": 20
+    }
+  },
+  "tarjetas": {
+    "aprobada": "4242424242424242",
+    "rechazada": "4000000000000002",
+    "sin_fondos": "4000000000009995",
+    "requiere_3ds": "4000002500003155"
+  },
+  "entradas": {
+    "inyeccion_sql": "' OR 1=1; DROP TABLE orders; --",
+    "xss_script": "<script>alert('xss')</script>",
+    "xss_imagen": "<img src=x onerror=alert(1)>",
+    "nombre_tildes": "José Ángel Núñez",
+    "nombre_emoji": "Lucía 🌟 Peña",
+    "nombre_compuesto": "María-José O'Connor Ñúñez",
+    "clave_incorrecta": "Clave.Equivocada.2026"
+  },
+  "formatos": {
+    "montos": {
+      "es-PA": "USD 1,234.50",
+      "en-US": "$1,234.50"
+    },
+    "fechas": {
+      "ana": "12/13/2026, 10:30 p. m.",
+      "bob": "Dec 13, 2026, 10:30 PM",
+      "lucia": "14 dic 2026, 4:30"
+    },
+    "fechaOrdenUtc": "2026-12-14T03:30:00.000Z",
+    "ordenAlfabetico": [
+      "Ángulo",
+      "Árbol",
+      "Camiseta básica",
+      "Gorra edición limitada",
+      "Naranja",
+      "Nube",
+      "Ñandú",
+      "Reloj",
+      "Taza térmica",
+      "Zapato"
+    ],
+    "asuntoCorreo": {
+      "es": "Confirmación de tu orden",
+      "en": "is confirmed"
+    }
+  },
+  "reglas": {
+    "moneda": "USD",
+    "cantidadMaxima": 10,
+    "intentosLoginPorMinuto": 5,
+    "otpVigenciaSegundos": 300,
+    "circuito": {
+      "fallos": 3,
+      "enfriamientoSegundos": 30
+    },
+    "umbralAlertaErrores": 0.05,
+    "tiempoMaximoConsistenciaMs": 2000
+  },
+  "seguimiento": "${QA_TRACKING_BASE_URL:-https://tienda.test/seguimiento}"
+}

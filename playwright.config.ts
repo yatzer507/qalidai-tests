@@ -77,6 +77,12 @@ export default defineConfig({
     { name: 'api', grep: /@api\b/ },
     // Seguridad: API y UI en el mismo proyecto (navegador de escritorio); el análisis pasivo de ZAP va en el CI.
     { name: 'security', grep: /@security\b/, use: desktop },
+    // Integración sin navegador: BD, contratos, resiliencia, eventos, correo, pagos, trazas e i18n (SCRUM-68..75).
+    // Usan los conectores de src/connectors: en memoria por defecto, reales según config/environments (docs/CONECTORES.md).
+    {
+      name: 'integracion',
+      grep: /@(db|contract|resilience|events|email|payments|observability|i18n)\b/,
+    },
     // Prueba semilla de los agentes de Playwright (planner/generator/healer): ver tests/seed.spec.ts
     { name: 'seed', testDir: './tests', testMatch: /seed\.spec\.ts/, use: desktop },
   ],

@@ -31,6 +31,19 @@ const EnvironmentSchema = z.object({
     navigation: z.number().int().positive(),
   }),
   retries: z.object({ ci: z.number().int().min(0), local: z.number().int().min(0) }),
+  /** Driver de cada conector (src/connectors). Por defecto todo en memoria; ver docs/CONECTORES.md. */
+  connectors: z
+    .object({
+      sut: z.enum(['memory', 'http']).default('memory'),
+      db: z.enum(['memory', 'postgres']).default('memory'),
+      queue: z.enum(['memory', 'sqs']).default('memory'),
+      mail: z.enum(['memory', 'mailpit']).default('memory'),
+      payments: z.enum(['memory', 'stripe']).default('memory'),
+      storage: z.enum(['memory', 's3']).default('memory'),
+      telemetry: z.enum(['memory', 'otel']).default('memory'),
+      faults: z.enum(['memory', 'toxiproxy']).default('memory'),
+    })
+    .prefault({}),
 });
 
 export type Environment = z.infer<typeof EnvironmentSchema> & { isCI: boolean; dataDir: string };

@@ -1,4 +1,4 @@
-name: Mutation testing (Stryker)
+name: Mutation testing (Stryker y mutación de sistema)
 
 # Mide si las unitarias de los helpers detectan cambios en la lógica (mutantes). Semanal y a pedido: tarda ~5 minutos.
 on:
@@ -39,4 +39,21 @@ jobs:
         with:
           name: mutation
           path: reports/mutation/
+          if-no-files-found: ignore
+
+  system:
+    name: Mutación de sistema (controles apagados en el servicio y usuarios con fallos de saucedemo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: npx playwright install --with-deps chromium
+      - name: Mutación de sistema
+        run: npm run -s mutacion:sistema -- --ui | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: mutacion-sistema
+          path: reports/mutation-sistema/
           if-no-files-found: ignore

@@ -38,6 +38,53 @@ const ApiSchema = z.object({
   }),
 });
 
+const Cliente = z.object({
+  email: z.email(),
+  name: z.string().min(1),
+  password: z.string().min(8),
+  role: z.enum(['customer', 'admin']),
+  locale: z.string().min(2),
+  timezone: z.string().min(1),
+});
+const Producto = z.object({
+  sku: z.string().min(1),
+  name: z.string().min(1),
+  price: z.number().min(0),
+  stock: z.number().int().min(0),
+});
+/** Datos del servicio de referencia y de las pruebas de integración (SCRUM-68..75). */
+const IntegracionSchema = z.object({
+  clientes: z.record(z.string(), Cliente),
+  productos: z.record(z.string(), Producto),
+  tarjetas: z.record(z.string(), z.string().regex(/^\d{16}$/)),
+  entradas: z.record(z.string(), z.string().min(1)),
+  formatos: z.object({
+    montos: z.record(z.string(), z.string()),
+    fechas: z.record(z.string(), z.string()),
+    fechaOrdenUtc: z.iso.datetime(),
+    ordenAlfabetico: z.array(z.string()),
+    /** Texto que identifica el idioma del asunto del correo de confirmación. */
+    asuntoCorreo: z.record(z.string(), z.string().min(1)),
+  }),
+  reglas: z.object({
+    moneda: z.string().length(3),
+    cantidadMaxima: z.number().int().positive(),
+    intentosLoginPorMinuto: z.number().int().positive(),
+    otpVigenciaSegundos: z.number().int().positive(),
+    circuito: z.object({
+      fallos: z.number().int().positive(),
+      enfriamientoSegundos: z.number().int().positive(),
+    }),
+    umbralAlertaErrores: z.number().min(0).max(1),
+    tiempoMaximoConsistenciaMs: z.number().int().positive(),
+  }),
+  seguimiento: z.url(),
+});
+
+export type Cliente = z.infer<typeof Cliente>;
+export type Producto = z.infer<typeof Producto>;
+export type Integracion = z.infer<typeof IntegracionSchema>;
+
 const CatalogSchema = z.object({ productoInexistenteId: z.number().int() });
 
 export type Credentials = z.infer<typeof Credentials>;
@@ -52,4 +99,13 @@ export const data = {
   taxRate: () => loadData('checkout', CheckoutSchema).taxRate,
   api: () => loadData('api', ApiSchema),
   catalog: () => loadData('catalog', CatalogSchema),
+  integracion: () => loadData('integracion', IntegracionSchema),
+  cliente: (alias: string) =>
+    pick(loadData('integracion', IntegracionSchema).clientes, alias, 'integracion.clientes'),
+  producto: (alias: string) =>
+    pick(loadData('integracion', IntegracionSchema).productos, alias, 'integracion.productos'),
+  tarjeta: (alias: string) =>
+    pick(loadData('integracion', IntegracionSchema).tarjetas, alias, 'integracion.tarjetas'),
+  entrada: (alias: string) =>
+    pick(loadData('integracion', IntegracionSchema).entradas, alias, 'integracion.entradas'),
 };

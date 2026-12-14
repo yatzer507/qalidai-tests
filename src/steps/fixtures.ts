@@ -2,6 +2,7 @@ import type { APIResponse } from '@playwright/test';
 import { test as base, createBdd } from 'playwright-bdd';
 import { AuthApi, CartsApi, ProductsApi } from '../api/services';
 import { env } from '../config/env';
+import { createConnectors, drivers, type Connectors } from '../connectors';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { InventoryPage } from '../pages/InventoryPage';
@@ -10,6 +11,23 @@ import { ProductDetailPage } from '../pages/ProductDetailPage';
 import { EvidenceLog } from '../support/evidence';
 import { MockDatabase } from '../support/mocks/db';
 import { MockS3 } from '../support/mocks/s3';
+import { createShopApi, type ShopApi } from '../sut/shop-api';
+import type { ShopResponse } from '../sut/shop-service';
+
+/** Estado de los escenarios de integración (SCRUM-68..76): respuestas, órdenes y valores intermedios. */
+export interface IntegrationContext {
+  last?: ShopResponse;
+  responses: ShopResponse[];
+  /** Cliente (alias) y token de la sesión principal del escenario. */
+  client?: string;
+  token?: string;
+  /** Tokens de otros clientes que también iniciaron sesión. */
+  tokens: Record<string, string>;
+  orderId?: number;
+  /** Órdenes por cliente (alias), para los casos de autorización. */
+  orders: Record<string, number>;
+  values: Record<string, unknown>;
+}
 
 /** Estado compartido entre los pasos de un mismo escenario (se crea limpio en cada escenario). */
 export interface ScenarioContext {
@@ -19,6 +37,10 @@ export interface ScenarioContext {
   /** Productos del catálogo antes de una acción (para verificar que no se pierde ninguno). */
   catalog?: string[];
   response?: APIResponse;
+  /** Etiquetas WCAG del escaneo de axe (SCRUM-76 usa WCAG 2.2); por defecto WCAG 2.1 AA. */
+  a11yTags?: string[];
+  /** Orden en que los campos recibieron el foco con Tab (SCRUM-76). */
+  focusOrder?: string[];
   /** Usuario con el que se inició sesión en la API (SCRUM-58). */
   apiUser?: string;
   request?: {
@@ -44,6 +66,11 @@ interface Fixtures {
   db: MockDatabase;
   /** Evidencia automática de cada caso (consola, red, API, BD y copia en S3 simulado). */
   evidence: EvidenceLog;
+  /** Conectores (BD, cola, correo, pagos, almacenamiento, telemetría, fallos): memoria o reales según el ambiente. */
+  connectors: Connectors;
+  /** Tienda bajo prueba: servicio de referencia en memoria o la API real (driver http). */
+  shop: ShopApi;
+  integ: IntegrationContext;
 }
 
 export const test = base.extend<Fixtures>({
@@ -66,6 +93,38 @@ export const test = base.extend<Fixtures>({
   },
   ctx: async ({}, use) => {
     await use({ products: [] });
+  },
+  integ: async ({}, use) => {
+    await use({ responses: [], tokens: {}, orders: {}, values: {} });
+  },
+  connectors: async ({}, use, testInfo) => {
+    const connectors = await createConnectors();
+    await use(connectors);
+    // Evidencia de integración: lo que quedó en BD, correos, cola, logs y la configuración de drivers.
+    await testInfo.attach('conectores.json', {
+      body: JSON.stringify(
+        {
+          drivers: drivers(),
+          bd: await connectors.db.snapshot().catch(() => ({})),
+          logs: await connectors.telemetry.rawLogs().catch(() => []),
+        },
+        null,
+        2,
+      ),
+      contentType: 'application/json',
+    });
+    await connectors.db.close();
+  },
+  shop: async ({ connectors, playwright, evidence }, use) => {
+    const shop = await createShopApi(
+      connectors,
+      (baseURL) => playwright.request.newContext({ baseURL }),
+      (e) => {
+        evidence.addApi(e);
+      },
+    );
+    await use(shop);
+    await shop.dispose();
   },
   db: async ({}, use) => {
     await use(new MockDatabase());

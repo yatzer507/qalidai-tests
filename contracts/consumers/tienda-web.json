@@ -1,0 +1,39 @@
+{
+  "consumer": "tienda-web",
+  "provider": "tienda-api",
+  "description": "Lo que la tienda web necesita de la API. Si el proveedor deja de cumplir una interacción, la tienda web se rompe.",
+  "interactions": [
+    {
+      "description": "listar productos para el catálogo",
+      "request": { "method": "GET", "path": "/products" },
+      "response": {
+        "status": 200,
+        "fields": ["products", "total", "products.0.name", "products.0.price", "products.0.stock"]
+      }
+    },
+    {
+      "description": "crear una orden con una tarjeta aprobada",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "as": "ana",
+        "body": { "lines": [{ "sku": "CAM-001", "quantity": 1 }], "card": "4242424242424242" }
+      },
+      "response": { "status": 201, "fields": ["id", "status", "total", "currency", "lines.0.quantity"] }
+    },
+    {
+      "description": "consultar una orden que no existe",
+      "request": { "method": "GET", "path": "/orders/999999", "as": "ana" },
+      "response": { "status": 404, "fields": ["error", "message"] }
+    },
+    {
+      "description": "iniciar sesión con una contraseña incorrecta",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": { "email": "ana@tienda.test", "password": "incorrecta" }
+      },
+      "response": { "status": 401, "fields": ["error", "message"] }
+    }
+  ]
+}
