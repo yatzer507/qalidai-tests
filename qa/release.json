@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:20:22.207Z",
+  "generatedAt": "2026-12-14T02:56:56.387Z",
   "environment": "qa",
   "overall": "amarillo",
   "stories": [
@@ -63,6 +63,78 @@
     {
       "key": "SCRUM-58",
       "summary": "[Técnica] Seguridad básica de autenticación",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-68",
+      "summary": "[Técnica] Integridad y consistencia de la base de datos",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-69",
+      "summary": "[Técnica] Contratos de API con OpenAPI y consumidor",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-70",
+      "summary": "[Técnica] Seguridad OWASP: autorización, inyección y sesión",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-71",
+      "summary": "[Técnica] Resiliencia ante fallos de dependencias",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-72",
+      "summary": "[Técnica] Eventos y colas de órdenes",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-73",
+      "summary": "[Técnica] Correos de confirmación y pagos",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-74",
+      "summary": "[Técnica] Trazas, logs y alertas",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-75",
+      "summary": "[Técnica] Internacionalización de la tienda",
+      "light": "verde",
+      "reasons": [
+        "cubierta, automatizada y en verde"
+      ]
+    },
+    {
+      "key": "SCRUM-76",
+      "summary": "[Técnica] Accesibilidad avanzada WCAG 2.2",
       "light": "verde",
       "reasons": [
         "cubierta, automatizada y en verde"

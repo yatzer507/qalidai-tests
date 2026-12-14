@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:20:20.086Z",
+  "generatedAt": "2026-12-14T02:56:53.374Z",
   "stories": [
     {
       "story": "SCRUM-6",
@@ -60,7 +60,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -89,7 +88,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -118,7 +116,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
@@ -150,9 +147,7 @@
             "ui-webkit-screenshot.png",
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-chromium-consola.log",
-            "ui-chromium-red.log",
             "ui-firefox-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
@@ -1452,6 +1447,1734 @@
             "security-screenshot.png",
             "security-consola.log",
             "security-red.log"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-68",
+      "summary": "[Técnica] Integridad y consistencia de la base de datos",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-68",
+      "cases": [
+        {
+          "key": "SCRUM-77",
+          "name": "La orden confirmada por la API queda igual en la base de datos",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-78",
+          "name": "La base de datos rechaza un registro inválido: <caso>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-79",
+          "name": "La base de datos acepta una línea con la cantidad mínima de 1",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-80",
+          "name": "Si la pasarela de pago falla durante la orden no queda nada a medias",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-81",
+          "name": "Dos compras simultáneas de la última unidad confirman solo una",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-82",
+          "name": "Revertir y volver a aplicar la última migración conserva las órdenes",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-83",
+          "name": "Aplicar las migraciones dos veces no cambia nada",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-84",
+          "name": "Restaurar un respaldo deja exactamente las órdenes del momento del respaldo",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC6"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-85",
+          "name": "La contraseña se guarda con hash y de la tarjeta solo los últimos 4 dígitos",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC7"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "db"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-69",
+      "summary": "[Técnica] Contratos de API con OpenAPI y consumidor",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-69",
+      "cases": [
+        {
+          "key": "SCRUM-86",
+          "name": "La respuesta de <operacion> cumple la especificación OpenAPI",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-87",
+          "name": "Una orden con la cantidad máxima permitida cumple el contrato",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-88",
+          "name": "El error de <operacion> también cumple la especificación",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-89",
+          "name": "Un cambio que rompe el contrato se detecta: <cambio>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "decision-table"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": []
+        },
+        {
+          "key": "SCRUM-90",
+          "name": "Agregar un campo opcional a la respuesta no rompe el contrato",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "decision-table"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": []
+        },
+        {
+          "key": "SCRUM-91",
+          "name": "El proveedor cumple todas las interacciones que espera la tienda web",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-92",
+          "name": "Una interacción que el proveedor no cumple se reporta como fallida",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "contract"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-70",
+      "summary": "[Técnica] Seguridad OWASP: autorización, inyección y sesión",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-70",
+      "cases": [
+        {
+          "key": "SCRUM-93",
+          "name": "Un cliente no puede ver la orden de otro cliente",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-94",
+          "name": "Un cliente no puede cancelar la orden de otro cliente",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-95",
+          "name": "El dueño sí puede ver su propia orden",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-96",
+          "name": "Un cliente recibe 403 en la lista de usuarios de administración",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-97",
+          "name": "Un administrador sí puede ver la lista de usuarios",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-98",
+          "name": "La API ignora precio, estado y rol enviados por el cliente",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-99",
+          "name": "Se rechaza una cantidad fuera de rango: <cantidad>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-100",
+          "name": "Se acepta la cantidad en el límite del rango: <cantidad>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-101",
+          "name": "Una entrada maliciosa se guarda como texto y vuelve escapada: <entrada>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-102",
+          "name": "Un token inválido se rechaza: <token>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-103",
+          "name": "Límite de intentos de inicio de sesión: intento <intento>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC6"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json",
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-104",
+          "name": "Las respuestas llevan las cabeceras de seguridad",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC7"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-105",
+          "name": "Un error no expone trazas internas",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC7"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "security"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "security-conectores.json",
+            "security-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-71",
+      "summary": "[Técnica] Resiliencia ante fallos de dependencias",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-71",
+      "cases": [
+        {
+          "key": "SCRUM-106",
+          "name": "Un timeout de la pasarela se reintenta y se cobra una sola vez",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-107",
+          "name": "Tras 3 fallos seguidos el circuito se abre y responde 503 de inmediato",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-108",
+          "name": "Con 2 fallos seguidos el circuito sigue cerrado",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-109",
+          "name": "Pasado el enfriamiento el circuito deja pasar la compra",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-110",
+          "name": "Si falla el correo la orden se confirma y el correo queda pendiente",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-111",
+          "name": "Al recuperarse el correo el pendiente llega al cliente",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-112",
+          "name": "Con la base de datos caída la API responde 503 con un mensaje amable",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "resilience"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-72",
+      "summary": "[Técnica] Eventos y colas de órdenes",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-72",
+      "cases": [
+        {
+          "key": "SCRUM-113",
+          "name": "Confirmar una orden publica el evento order.created",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "events"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-114",
+          "name": "Un evento entregado dos veces se procesa una sola vez",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "events"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-115",
+          "name": "Un mensaje inválido va a la cola de mensajes muertos sin bloquear a los demás",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "events"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-116",
+          "name": "Un evento que falla 2 veces y luego funciona no va a la cola de mensajes muertos",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "events"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-117",
+          "name": "La orden pasa a preparando dentro del tiempo límite",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "events"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-118",
+          "name": "Antes de procesar los eventos la orden sigue pagada",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "events"
+          ],
+          "risk": "medium",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-73",
+      "summary": "[Técnica] Correos de confirmación y pagos",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-73",
+      "cases": [
+        {
+          "key": "SCRUM-119",
+          "name": "El cliente recibe la confirmación con número, total y seguimiento, sin datos de tarjeta",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-120",
+          "name": "El código de verificación funciona justo antes de vencer",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-121",
+          "name": "El código de verificación vencido se rechaza",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-122",
+          "name": "El código de verificación no se puede usar dos veces",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-123",
+          "name": "Resultado del pago con la tarjeta <tarjeta>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "decision-table"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-124",
+          "name": "Pago rechazado con la tarjeta <tarjeta>",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "decision-table"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-125",
+          "name": "Reembolso válido: <caso>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-126",
+          "name": "No se puede reembolsar más de lo cobrado",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-127",
+          "name": "Un webhook de pago con firma inválida se rechaza",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-128",
+          "name": "Un webhook repetido no cambia la orden dos veces",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "email",
+            "payments"
+          ],
+          "risk": "high",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-74",
+      "summary": "[Técnica] Trazas, logs y alertas",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-74",
+      "cases": [
+        {
+          "key": "SCRUM-129",
+          "name": "Una orden deja una traza con API, base de datos, pago y cola bajo el mismo trace id",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "observability"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-130",
+          "name": "Un traceparent mal formado no se propaga y se crea una traza nueva",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "observability"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-131",
+          "name": "Los logs son JSON con nivel, trace id y evento",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "observability"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-132",
+          "name": "Los logs no contienen datos personales",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "observability"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-133",
+          "name": "Un pago fallido queda registrado con nivel error y el trace id de la orden",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "observability"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-134",
+          "name": "Alerta de tasa de errores con <errores> errores en 100 peticiones",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "observability"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-75",
+      "summary": "[Técnica] Internacionalización de la tienda",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-75",
+      "cases": [
+        {
+          "key": "SCRUM-135",
+          "name": "El total del recibo usa el formato regional de <cliente>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "i18n"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-136",
+          "name": "La fecha del recibo está en la zona horaria de <cliente>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "i18n"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-137",
+          "name": "Un nombre con caracteres especiales se guarda sin alterar: <nombre>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "i18n"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-138",
+          "name": "Ordenar por nombre respeta acentos y la Ñ",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC4"
+          ],
+          "techniques": [
+            "boundary"
+          ],
+          "types": [
+            "i18n"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-139",
+          "name": "El correo de confirmación llega en el idioma de <cliente>",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "equivalence"
+          ],
+          "types": [
+            "i18n"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json",
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        },
+        {
+          "key": "SCRUM-140",
+          "name": "Un cliente con un idioma sin traducción recibe el correo en español",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC5"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "i18n"
+          ],
+          "risk": "low",
+          "critical": false,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "integracion-conectores.json",
+            "integracion-api.json"
+          ]
+        }
+      ]
+    },
+    {
+      "story": "SCRUM-76",
+      "summary": "[Técnica] Accesibilidad avanzada WCAG 2.2",
+      "fase": "ejecucion",
+      "environment": "qa",
+      "url": "https://francoyatzeryajat.atlassian.net/browse/SCRUM-76",
+      "cases": [
+        {
+          "key": "SCRUM-141",
+          "name": "Iniciar sesión usando solo el teclado",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "use-case"
+          ],
+          "types": [
+            "ui",
+            "a11y"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "a11y-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "a11y-consola.log",
+            "a11y-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-142",
+          "name": "Con el teclado y una contraseña incorrecta se muestra el error",
+          "execution": "automated",
+          "path": "unhappy",
+          "acs": [
+            "AC1"
+          ],
+          "techniques": [
+            "error-guessing"
+          ],
+          "types": [
+            "ui",
+            "a11y"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "a11y-screenshot.png",
+            "ui-chromium-screenshot.png",
+            "ui-firefox-screenshot.png",
+            "ui-webkit-screenshot.png",
+            "a11y-consola.log",
+            "a11y-red.log",
+            "ui-chromium-consola.log",
+            "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-webkit-consola.log",
+            "ui-webkit-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-143",
+          "name": "El foco sigue el orden usuario, contraseña y botón",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC2"
+          ],
+          "techniques": [
+            "state-transition"
+          ],
+          "types": [
+            "a11y"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "a11y-screenshot.png",
+            "a11y-consola.log",
+            "a11y-red.log"
+          ]
+        },
+        {
+          "key": "SCRUM-144",
+          "name": "La pantalla de inicio de sesión cumple WCAG 2.2 AA",
+          "execution": "automated",
+          "path": "happy",
+          "acs": [
+            "AC3"
+          ],
+          "techniques": [
+            "checklist"
+          ],
+          "types": [
+            "a11y"
+          ],
+          "risk": "medium",
+          "critical": true,
+          "sharedWith": [],
+          "status": "passed",
+          "evidences": [
+            "a11y-screenshot.png",
+            "a11y-axe-results",
+            "a11y-consola.log",
+            "a11y-red.log"
           ]
         }
       ]

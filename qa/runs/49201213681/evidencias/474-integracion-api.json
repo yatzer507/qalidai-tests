@@ -1,0 +1,43 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/users",
+    "request": {
+      "email": "i18n-f5589c4e-8c7b-4ff2-a0b6-eb247f24e0e3@tienda.test",
+      "name": "María-José O'Connor Ñúñez",
+      "password": "***"
+    },
+    "status": 201,
+    "durationMs": 32,
+    "response": {
+      "id": 6,
+      "name": "María-José O'Connor Ñúñez",
+      "email": "i18n-f5589c4e-8c7b-4ff2-a0b6-eb247f24e0e3@tienda.test"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "i18n-f5589c4e-8c7b-4ff2-a0b6-eb247f24e0e3@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 32,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/users/me",
+    "status": 200,
+    "durationMs": 1,
+    "response": {
+      "id": 6,
+      "name": "María-José O'Connor Ñúñez",
+      "email": "i18n-f5589c4e-8c7b-4ff2-a0b6-eb247f24e0e3@tienda.test",
+      "role": "customer"
+    }
+  }
+]

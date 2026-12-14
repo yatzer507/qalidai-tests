@@ -1,0 +1,11 @@
+[
+  {
+    "method": "GET",
+    "url": "https://dummyjson.com/carts/999999",
+    "status": 404,
+    "durationMs": 222,
+    "response": {
+      "message": "Cart with id '999999' not found"
+    }
+  }
+]
