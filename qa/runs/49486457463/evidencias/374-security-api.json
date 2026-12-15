@@ -1,0 +1,25 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 28,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/users/me",
+    "status": 401,
+    "durationMs": 0,
+    "response": {
+      "error": "no_autenticado",
+      "message": "Sesión inválida o vencida"
+    }
+  }
+]

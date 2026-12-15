@@ -1,0 +1,26 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 32,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": "{\"lines\": [",
+    "status": 400,
+    "durationMs": 0,
+    "response": {
+      "error": "json_invalido",
+      "message": "El cuerpo de la petición no es JSON válido"
+    }
+  }
+]

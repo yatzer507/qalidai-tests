@@ -1,0 +1,63 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 28,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "admin@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 29,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/admin/users",
+    "status": 200,
+    "durationMs": 1,
+    "response": {
+      "users": [
+        {
+          "id": 1,
+          "email": "ana@tienda.test",
+          "role": "customer"
+        },
+        {
+          "id": 2,
+          "email": "bob@tienda.test",
+          "role": "customer"
+        },
+        {
+          "id": 3,
+          "email": "lucia@tienda.test",
+          "role": "customer"
+        },
+        {
+          "id": 4,
+          "email": "admin@tienda.test",
+          "role": "admin"
+        },
+        {
+          "id": 5,
+          "email": "joao@tienda.test",
+          "role": "customer"
+        }
+      ]
+    }
+  }
+]

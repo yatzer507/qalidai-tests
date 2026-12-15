@@ -1,0 +1,15 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 36,
+    "response": {
+      "token": "***"
+    }
+  }
+]
