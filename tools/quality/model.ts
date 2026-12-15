@@ -403,7 +403,7 @@ export function buildModel(): CoverageModel {
         message: `${req.key} no tiene escenarios @unhappy (caminos de error)`,
       });
     }
-    const functional = list.filter((s) => s.types.some((t) => ['ui', 'api', 'mobile'].includes(t)));
+    const functional = list.filter((s) => s.types.some((t) => ['ui', 'api', 'mobile', 'native'].includes(t)));
     if (functional.length && !functional.some((s) => s.techniques.includes('boundary'))) {
       findings.push({
         level: 'warning',

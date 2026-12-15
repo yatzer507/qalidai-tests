@@ -17,6 +17,7 @@ export default {
     'tools/lib/triage.ts',
     'src/support/carts.ts',
     'src/support/contract-diff.ts',
+    'src/support/native-results.ts',
     'tools/lib/prompt-guard.ts',
     'tools/lib/system-mutation.ts',
     'src/connectors/memory/database.ts',

@@ -1,0 +1,43 @@
+{
+  "key": "SCRUM-145",
+  "summary": "[Técnica] App móvil nativa: inicio de sesión, registro y formularios",
+  "issueType": "Historia",
+  "status": "Por hacer",
+  "priority": "High",
+  "technical": true,
+  "epic": "SCRUM-5",
+  "labels": ["historia-tecnica", "qa-demo", "qa-native"],
+  "testTypes": ["native"],
+  "narrative": "Como cliente que usa la app móvil (Android o iOS) quiero iniciar sesión, registrarme y completar formularios con validaciones claras, para usar la app sin errores ni pérdida de datos.",
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "text": "Con un correo válido y una clave de al menos 8 caracteres, la app confirma el inicio de sesión."
+    },
+    {
+      "id": "AC2",
+      "text": "Si el correo no tiene un formato válido, la app lo indica y no inicia sesión."
+    },
+    {
+      "id": "AC3",
+      "text": "La clave debe tener al menos 8 caracteres: con 7 se rechaza y con 8 se acepta."
+    },
+    {
+      "id": "AC4",
+      "text": "El registro exige repetir la misma clave; si no coincide, la app lo indica."
+    },
+    {
+      "id": "AC5",
+      "text": "Lo escrito en un formulario se conserva al enviar la app a segundo plano y volver."
+    }
+  ],
+  "risk": {
+    "impact": 4,
+    "probability": 3,
+    "score": 12,
+    "level": "medium",
+    "source": "historia"
+  },
+  "notes": "Pruebas de app nativa con WebdriverIO + Appium (escenarios @native) sobre la app de demostración de WebdriverIO (native-demo-app v2.2.0) hasta tener la app propia (.apk/.ipa). Corren en emulador Android en el CI y en dispositivos reales de BrowserStack App Automate cuando haya cuenta.",
+  "fetchedAt": "2026-12-15T01:28:10.000Z"
+}

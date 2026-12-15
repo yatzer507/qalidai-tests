@@ -1,6 +1,6 @@
 ---
 description: Lee historias de Jira y genera, implementa y ejecuta sus pruebas (Gherkin + Playwright + k6)
-argument-hint: <CLAVES separadas por espacio> [tipos: ui,api,a11y,visual,perf,mobile] [--fase diseno|automatizacion]
+argument-hint: <CLAVES separadas por espacio> [tipos: ui,api,a11y,visual,perf,mobile,native] [--fase diseno|automatizacion]
 ---
 
 Historias: $ARGUMENTS

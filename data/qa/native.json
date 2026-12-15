@@ -1,0 +1,21 @@
+{
+  "usuarios": {
+    "estandar": {
+      "email": "${NATIVE_USER_EMAIL:-cliente.demo@example.com}",
+      "password": "${NATIVE_USER_PASSWORD:-Clave2026!}"
+    },
+    "correo_invalido": { "email": "cliente.demo", "password": "Clave2026!" },
+    "clave_7_caracteres": { "email": "cliente.demo@example.com", "password": "Clave26" },
+    "clave_8_caracteres": { "email": "cliente.demo@example.com", "password": "Clave26!" }
+  },
+  "textos": {
+    "Prueba de formulario": "Hola desde Appium"
+  },
+  "mensajes": {
+    "inicioCorrecto": "You are logged in!",
+    "registroCorrecto": "You successfully signed up!",
+    "correoInvalido": "Please enter a valid email address",
+    "claveCorta": "Please enter at least 8 characters",
+    "clavesDistintas": "Please enter the same password"
+  }
+}

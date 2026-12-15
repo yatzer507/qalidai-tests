@@ -22,7 +22,7 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 
 - En español (`# language: es`), un archivo por historia: `features/<CLAVE>-<tema>.feature` con el tag `@<CLAVE>` en la Característica.
 - Cada escenario lleva: `@ACn` (uno o más), `@happy|@unhappy`, `@smoke` y/o `@regression`, `@critical-path|@non-critical`,
-  `@automated|@manual`, tipo (`@ui @api @a11y @visual @perf @mobile @security @db @contract @resilience @events @email
+  `@automated|@manual`, tipo (`@ui @api @a11y @visual @perf @mobile @native @security @db @contract @resilience @events @email
 @payments @observability @i18n`) y `@risk-high|@risk-medium|@risk-low`.
 - Riesgo = impacto x probabilidad de la historia; `@critical-path` sube el impacto 1, `@non-critical` lo baja 1. Alto >= 15, medio >= 8.
   El tag `@risk-*` debe coincidir con el cálculo (coverage lo verifica).
@@ -43,6 +43,15 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
   `data/<ambiente>/*.json`. Secretos con `${VARIABLE}` o `${VARIABLE:-defecto}` dentro de esos JSON.
 - URLs solo en `config/environments/<ambiente>.json` o en `BASE_URL` / `API_BASE_URL`. ESLint falla con URLs escritas en código.
 - Agrega cada dato nuevo a los tres ambientes (dev, qa, staging). `npm run data:check` (en `npm run check`) lo verifica.
+
+## App nativa (`@native`)
+
+- `@mobile` es web en navegador móvil (Playwright). `@native` es la app instalada (`.apk`, `.ipa`): la ejecuta
+  WebdriverIO + Appium con Cucumber sobre los mismos `.feature`; Playwright excluye `@native` en `playwright.config.ts`.
+- Pasos en `native/steps/`, selectores solo en `native/screens/` (preferir accessibility id `~id`), datos en
+  `data/<ambiente>/native.json`. Resultados en `reports/json/native-*` con el formato de Playwright (results, Jira, dashboard).
+- Emulador Android en cada PR; dispositivos reales con `npm run test:native:browserstack` (BrowserStack App Automate).
+  Guía: `docs/NATIVO.md`.
 
 ## Conectores (BD, colas, correo, pagos, almacenamiento, trazas, fallos)
 
@@ -91,6 +100,8 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 - `qa-release-gate`: semáforo de salida por historia y sprint (`npm run release:gate`, `npm run release:publish`); no cambia pruebas.
 - `qa-integration-tester`: BD, colas y eventos, correos, pagos, trazas y resiliencia por los conectores (`@db @events
 @email @payments @observability @resilience @contract`); mutación de sistema con `npm run mutacion:sistema`.
+- `qa-mobile-tester`: escenarios `@mobile` (web móvil) y `@native` (app nativa con WebdriverIO + Appium): elige
+  dispositivos, escribe pantallas y pasos, y corre en emulador o en BrowserStack.
 - `qa-a11y-tester`: WCAG 2.2 AA, teclado, foco, aria snapshot, reflow y checklist manual de lector de pantalla.
 - `qa-adversary`: abogado del diablo; busca lo que no se prueba (lógica de negocio, autorización, carreras, pruebas
   tramposas, prompt injection) y propone escenarios. No edita el repo.
