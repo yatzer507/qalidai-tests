@@ -28,7 +28,10 @@ async function saveEvidence(name: string, passed: boolean): Promise<NativeScenar
     writeFileSync(`${base}.png`, Buffer.from(await driver.takeScreenshot(), 'base64'));
     files.push({ name: 'captura', contentType: 'image/png', path: `${base}.png` });
     if (!passed) {
-      writeFileSync(`${base}.xml`, await driver.getPageSource());
+      const source = await driver.getPageSource();
+      writeFileSync(`${base}.xml`, source);
+      // En el CI el árbol también va al log del job, para reparar selectores sin descargar artefactos.
+      if (process.env.CI) console.log(`--- pantalla al fallar ---\n${source.slice(0, 15_000)}`);
       files.push({ name: 'pantalla.xml', contentType: 'application/xml', path: `${base}.xml` });
     }
   } catch (error) {

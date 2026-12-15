@@ -27,8 +27,7 @@ When('se registra en la app como {string} repitiendo otra clave', async (alias: 
 });
 
 Then('la app confirma con el mensaje {string}', async (alias: string) => {
-  const alert = await NativeAlert.text();
-  expect(alert.message).toBe(data.nativo.mensaje(alias));
+  await expect(NativeAlert.withText(data.nativo.mensaje(alias))).toBeDisplayed();
   await NativeAlert.accept();
 });
 
