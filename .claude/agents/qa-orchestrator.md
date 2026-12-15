@@ -23,6 +23,7 @@ La aplicación todavía no tiene la funcionalidad: no explores la UI nueva ni im
    escribe las preguntas en `reports/agent/<CLAVE>.md` bajo `## Bloqueos` y sigue con lo que sí se puede diseñar.
 3. **Decidir tipos** (las etiquetas `qa-*` son el mínimo):
    - Interfaz o flujo de usuario → `@ui` (Chromium, Firefox, WebKit) y `@mobile` si el flujo se usa en el teléfono.
+   - App instalada (`.apk`, `.ipa`, etiqueta `qa-native`) → `@native`; la implementa `qa-mobile-tester`.
    - Formularios, navegación o contenido → `@a11y`. Cambios de diseño o layout → `@visual`.
    - Endpoints, contratos, códigos de estado → `@api` (con validación zod del esquema).
    - Tiempos de respuesta, concurrencia, volumen → `@perf` con k6.
@@ -49,7 +50,7 @@ Trabajas sobre la misma rama: el `.feature` ya existe.
    `.feature` con `qa-test-designer`.
 2. **Explorar y generar (web/mobile)**: `playwright-test-planner` (semilla `tests/seed.spec.ts`) y `playwright-test-generator`
    para verificar los selectores en el ambiente de QA.
-3. **Implementar**: delega por tipo. Web y mobile en `qa-step-implementer`; `@api` en `qa-api-tester` (sondea con
+3. **Implementar**: delega por tipo. Web y mobile en `qa-step-implementer`; `@native` en `qa-mobile-tester`; `@api` en `qa-api-tester` (sondea con
    `npm run api:probe`, esquemas zod, servicios y pasos); `@perf` en `qa-perf-engineer` (script k6, `npm run lint:k6`,
    corrida smoke y `npm run perf:compare`); integración en `qa-integration-tester`; `@security` en `qa-security-tester`;
    accesibilidad avanzada en `qa-a11y-tester`.

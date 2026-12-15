@@ -15,7 +15,8 @@ const testDir = defineBddConfig({
   steps: 'src/steps/**/*.ts',
   language: 'es',
   // @pendiente: casos ya diseñados (fase de diseño) cuyos pasos aún no se implementan; el agente lo quita en la fase de QA.
-  tags: 'not @manual and not @perf and not @pendiente',
+  // @native: app nativa con WebdriverIO + Appium (native/), no Playwright.
+  tags: 'not @manual and not @perf and not @pendiente and not @native',
   missingSteps: 'fail-on-gen',
   // Adjunta en el reporte un prompt listo para que un agente de IA proponga el arreglo
   aiFix: { promptAttachment: true },

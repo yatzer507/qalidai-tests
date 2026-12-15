@@ -1,7 +1,7 @@
 # qalidai-tests
 
 Pruebas generadas desde las historias de Jira del tablero **qalidai** (proyecto `SCRUM`), escritas en Gherkin,
-ejecutadas con Playwright (UI, API, accesibilidad, visual, mobile) y k6 (rendimiento), en cualquier ambiente y con los datos fuera del código.
+ejecutadas con Playwright (UI, API, accesibilidad, visual, mobile), WebdriverIO + Appium (app nativa, `@native`) y k6 (rendimiento), en cualquier ambiente y con los datos fuera del código.
 El dashboard de [qe-framework](https://github.com/yatzer507/qe-framework) muestra la cobertura, el riesgo y los resultados de este repo.
 
 ```text
@@ -63,20 +63,20 @@ Como ... quiero ... para ...
 ...
 ```
 
-Etiquetas: `qa-ui`, `qa-api`, `qa-a11y`, `qa-visual`, `qa-perf`, `qa-mobile` indican los tipos de prueba; `historia-tecnica` marca historias técnicas.
+Etiquetas: `qa-ui`, `qa-api`, `qa-a11y`, `qa-visual`, `qa-perf`, `qa-mobile`, `qa-native` indican los tipos de prueba; `historia-tecnica` marca historias técnicas.
 Sin sección de riesgo se usa la prioridad de Jira (`config/qa-rules.json`).
 
 ## Tags y decisiones
 
-| Categoría    | Tags                                   | Regla                                                                                |
-| ------------ | -------------------------------------- | ------------------------------------------------------------------------------------ |
-| Trazabilidad | `@SCRUM-n`, `@ACn`                     | todo escenario apunta a su historia y a uno o más criterios                          |
-| Camino       | `@happy` / `@unhappy`                  | exactamente uno                                                                      |
-| Suite        | `@smoke`, `@regression`                | todo automatizado está en regression; los happy del camino crítico, también en smoke |
-| Criticidad   | `@critical-path` / `@non-critical`     | ajusta el impacto (+1 / -1)                                                          |
-| Ejecución    | `@automated` / `@manual`               | manual solo con `@exploratory` o `@usability`                                        |
-| Tipo         | `@ui @api @a11y @visual @perf @mobile` | define qué proyecto lo ejecuta                                                       |
-| Riesgo       | `@risk-high/medium/low`                | impacto x probabilidad (alto ≥ 15, medio ≥ 8); debe coincidir con el cálculo         |
+| Categoría    | Tags                                           | Regla                                                                                |
+| ------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Trazabilidad | `@SCRUM-n`, `@ACn`                             | todo escenario apunta a su historia y a uno o más criterios                          |
+| Camino       | `@happy` / `@unhappy`                          | exactamente uno                                                                      |
+| Suite        | `@smoke`, `@regression`                        | todo automatizado está en regression; los happy del camino crítico, también en smoke |
+| Criticidad   | `@critical-path` / `@non-critical`             | ajusta el impacto (+1 / -1)                                                          |
+| Ejecución    | `@automated` / `@manual`                       | manual solo con `@exploratory` o `@usability`                                        |
+| Tipo         | `@ui @api @a11y @visual @perf @mobile @native` | define qué proyecto lo ejecuta                                                       |
+| Riesgo       | `@risk-high/medium/low`                        | impacto x probabilidad (alto ≥ 15, medio ≥ 8); debe coincidir con el cálculo         |
 
 `npm run coverage` falla si un criterio no tiene escenario, si falta un tipo pedido en Jira, si un tag no cuadra con el riesgo
 o si un criterio de riesgo alto no tiene ningún caso automatizado. Genera `reports/coverage/` con la matriz de trazabilidad,

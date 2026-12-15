@@ -85,6 +85,13 @@ export type Cliente = z.infer<typeof Cliente>;
 export type Producto = z.infer<typeof Producto>;
 export type Integracion = z.infer<typeof IntegracionSchema>;
 
+/** App nativa (escenarios @native, WebdriverIO + Appium): usuarios, textos y mensajes que muestra la app. */
+const NativeSchema = z.object({
+  usuarios: z.record(z.string(), z.object({ email: z.string().min(1), password: z.string().min(1) })),
+  textos: z.record(z.string(), z.string().min(1)),
+  mensajes: z.record(z.string(), z.string().min(1)),
+});
+
 const CatalogSchema = z.object({ productoInexistenteId: z.number().int() });
 
 export type Credentials = z.infer<typeof Credentials>;
@@ -106,6 +113,11 @@ export const data = {
     pick(loadData('integracion', IntegracionSchema).productos, alias, 'integracion.productos'),
   tarjeta: (alias: string) =>
     pick(loadData('integracion', IntegracionSchema).tarjetas, alias, 'integracion.tarjetas'),
+  nativo: {
+    usuario: (alias: string) => pick(loadData('native', NativeSchema).usuarios, alias, 'native.usuarios'),
+    texto: (alias: string) => pick(loadData('native', NativeSchema).textos, alias, 'native.textos'),
+    mensaje: (alias: string) => pick(loadData('native', NativeSchema).mensajes, alias, 'native.mensajes'),
+  },
   entrada: (alias: string) =>
     pick(loadData('integracion', IntegracionSchema).entradas, alias, 'integracion.entradas'),
 };
