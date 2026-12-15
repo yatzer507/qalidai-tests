@@ -61,6 +61,14 @@ tools/native/upload.mjs                # sube tu app a BrowserStack (npm run nat
 Referencias: [WebdriverIO en App Automate](https://www.browserstack.com/docs/app-automate/appium/getting-started/nodejs/webdriverio/integrate-your-tests),
 [simular red](https://www.browserstack.com/docs/app-automate/appium/test-real-user-conditions/simulate-network-conditions).
 
+## Problemas conocidos
+
+- Emulador Android recién encendido: puede mostrar "X no responde" encima de la app. `TabBar.open` lo cierra con
+  "Esperar" (`NativeAlert.dismissSystemDialogs`).
+- Acentos y eñes: UiAutomator2 no los escribe de forma fiable en un campo de React Native del emulador. Usa datos
+  ASCII en los campos o pruébalos en dispositivos reales de BrowserStack.
+- Al fallar un escenario se guarda captura y árbol de la pantalla; en el CI el árbol sale también en el log.
+
 ## CI
 
 - `ci.yml`, job **native-android (emulador)**: en cada PR y en la regresión diaria, emulador Android 14 con la
