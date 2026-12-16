@@ -1,0 +1,4 @@
+[2026-12-16T03:05:45.790Z] FALLÓ GET https://www.saucedemo.com/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg NS_BINDING_ABORTED
+[2026-12-16T03:05:45.882Z] FALLÓ POST https://events.backtrace.io/api/summed-events/submit?universe=UNIVERSE&token=TOKEN NS_BINDING_ABORTED
+[2026-12-16T03:05:45.884Z] FALLÓ POST https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN NS_BINDING_ABORTED
+[2026-12-16T03:05:45.990Z] 404 GET https://www.saucedemo.com/inventory-item.html?id=9999
