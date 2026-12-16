@@ -88,12 +88,16 @@
     "warnManualFrom": "medium"
   },
   "bugs": {
-    "$comment": "Bug automático por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Usa el primer tipo de issueTypes que exista en el proyecto; si ninguno existe, fallbackIssueType.",
+    "$comment": "Bug por escenario automatizado que falla (sin duplicar: se reutiliza el abierto con la misma etiqueta). Usa el primer tipo de issueTypes que exista en el proyecto; si ninguno existe, fallbackIssueType. draftFirst: el bug nuevo queda como borrador (reports/bugs/borradores.json, con capa y evidencia) hasta que una persona lo apruebe con npm run bugs:aprobar. retest*: npm run retest vuelve a probar los bugs que el desarrollo dejó en retestStatus.",
     "enabled": true,
     "issueTypes": ["Bug", "Error"],
     "fallbackIssueType": "Tarea",
     "label": "qalidai-bug",
-    "linkType": "Relates"
+    "linkType": "Relates",
+    "draftFirst": true,
+    "retestStatus": "Control de calidad",
+    "retestPassedStatus": "Finalizado",
+    "retestFailedStatus": "En curso"
   },
   "triage": {
     "$comment": "npm run triage clasifica cada fallo (producto, prueba, ambiente, inestable, desconocido) en reports/triage/triage.json. jira:sync no abre bugs para las clases de noBugFor, y agrupa bugs con la misma causa por la firma del error (etiqueta <signatureLabel>-<hash>).",

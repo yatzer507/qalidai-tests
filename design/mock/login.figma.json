@@ -1,0 +1,86 @@
+{
+  "$comment": "Mock con la forma de GET /v1/files/:key/nodes de Figma. Armado a partir de la línea base visual de login (snapshots/linux/visual/login.png): colores medidos sobre la captura y textos visibles. Reemplázalo por el frame real cuando el equipo diseñe en Figma.",
+  "name": "Login",
+  "document": {
+    "type": "FRAME",
+    "name": "Login",
+    "fills": [{ "type": "SOLID", "color": { "r": 0.9333, "g": 0.9882, "b": 0.9647 } }],
+    "children": [
+      {
+        "type": "TEXT",
+        "name": "Heading/Logo",
+        "characters": "Swag Labs",
+        "fills": [{ "type": "SOLID", "color": { "r": 0.0745, "g": 0.1373, "b": 0.1333 } }],
+        "style": { "fontFamily": "DM Mono", "fontSize": 24, "fontWeight": 400 }
+      },
+      {
+        "type": "FRAME",
+        "name": "Card",
+        "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 1, "b": 1 } }],
+        "children": [
+          {
+            "type": "INSTANCE",
+            "name": "Input/Username",
+            "children": [
+              {
+                "type": "TEXT",
+                "name": "Placeholder",
+                "characters": "Username",
+                "visible": false,
+                "style": { "fontFamily": "DM Sans", "fontSize": 14, "fontWeight": 400 }
+              }
+            ]
+          },
+          {
+            "type": "INSTANCE",
+            "name": "Input/Password",
+            "children": [
+              {
+                "type": "TEXT",
+                "name": "Placeholder",
+                "characters": "Password",
+                "visible": false,
+                "style": { "fontFamily": "DM Sans", "fontSize": 14, "fontWeight": 400 }
+              }
+            ]
+          },
+          {
+            "type": "INSTANCE",
+            "name": "Button/Primary",
+            "fills": [{ "type": "SOLID", "color": { "r": 0.2392, "g": 0.8627, "b": 0.5686 } }],
+            "children": [
+              {
+                "type": "TEXT",
+                "name": "Label",
+                "characters": "Login",
+                "fills": [{ "type": "SOLID", "color": { "r": 0.0745, "g": 0.1373, "b": 0.1333 } }],
+                "style": { "fontFamily": "DM Sans", "fontSize": 16, "fontWeight": 500 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "FRAME",
+        "name": "Credentials panel",
+        "fills": [{ "type": "SOLID", "color": { "r": 0.0745, "g": 0.1373, "b": 0.1333 } }],
+        "children": [
+          {
+            "type": "TEXT",
+            "name": "Heading/Usuarios",
+            "characters": "Accepted usernames are:",
+            "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 1, "b": 1 } }],
+            "style": { "fontFamily": "DM Mono", "fontSize": 16, "fontWeight": 700 }
+          },
+          {
+            "type": "TEXT",
+            "name": "Heading/Password",
+            "characters": "Password for all users:",
+            "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 1, "b": 1 } }],
+            "style": { "fontFamily": "DM Mono", "fontSize": 16, "fontWeight": 700 }
+          }
+        ]
+      }
+    ]
+  }
+}

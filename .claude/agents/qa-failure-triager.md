@@ -24,7 +24,12 @@ Para cada elemento de `items`, mira la evidencia del caso: `reports/coverage/res
 | `desconocido` | Nada de lo anterior | Decide con la evidencia; si no alcanza, déjalo como `producto` para que lo vea una persona |
 
 Si cambias la clase, edita el elemento en `reports/triage/triage.json` (`category`, `reason` con la evidencia en una frase y
-`confirmed: true`). Así `npm run jira:sync` abre bugs solo de lo que es del producto.
+`confirmed: true`). Así `npm run jira:sync` propone bugs solo de lo que es del producto.
+
+Confirma también la **capa que falla** (`layer`: app, web, backend, datos, diseno, rendimiento). El bug va a la capa del
+defecto, no a la que lo mostró: si la pantalla falló porque la API respondió 5xx o rompió el contrato (míralo en `red.log` o
+`api.json`), es `backend`. Los bugs nuevos quedan como borrador (`reports/bugs/borradores.md`, skill `qa-bug-report`) hasta
+que una persona los apruebe con `npm run bugs:aprobar`.
 
 ## 2. Reparar las pruebas rotas
 
@@ -41,7 +46,7 @@ Escribe `reports/agent/triage.md`:
 
 - Tabla final: historia, escenario, clase (y si la cambiaste), evidencia en una línea, qué hiciste.
 - Pruebas reparadas y el cambio en una frase cada una (selector nuevo, dato actualizado).
-- Bugs del producto que quedan para Jira, agrupados si comparten la misma causa (`signature`).
+- Bugs del producto en borrador, con su capa, agrupados si comparten la misma causa (`signature`).
 - Problemas de ambiente para avisar al equipo de infraestructura.
 
 No hagas commit, push ni publiques en Jira: el workflow abre el PR con tus arreglos y sincroniza Jira.

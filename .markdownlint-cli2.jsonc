@@ -20,6 +20,6 @@
     "allure-results/**",
     ".features-gen/**",
     ".claude/agents/playwright-test-*.md",
-    ".claude/skills/**",
+    ".claude/skills/k6-*/**",
   ],
 }

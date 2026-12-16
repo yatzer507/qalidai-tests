@@ -8,3 +8,7 @@ package-lock.json
 requirements/*.md
 .claude
 docs/diagramas/
+# Generados por los scripts del agente (qa:estado, conocimiento:actualizar, design:ingest)
+estado/
+conocimiento/linea-base.json
+design/digests/

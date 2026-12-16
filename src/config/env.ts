@@ -42,6 +42,7 @@ const EnvironmentSchema = z.object({
       storage: z.enum(['memory', 's3']).default('memory'),
       telemetry: z.enum(['memory', 'otel']).default('memory'),
       faults: z.enum(['memory', 'toxiproxy']).default('memory'),
+      design: z.enum(['memory', 'figma']).default('memory'),
     })
     .prefault({}),
 });

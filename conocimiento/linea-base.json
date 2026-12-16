@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T02:45:53.111Z",
+  "entries": [
+    {
+      "id": "codigo:GET /admin/users",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "GET",
+        "path": "/admin/users"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:GET /orders/{p}",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "GET",
+        "path": "/orders/{p}"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:GET /orders/{p}/receipt",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "GET",
+        "path": "/orders/{p}/receipt"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:GET /products",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "GET",
+        "path": "/products"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:GET /users/me",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "GET",
+        "path": "/users/me"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /auth/login",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/auth/login"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /auth/logout",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/auth/logout"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /auth/otp",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/auth/otp"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /auth/otp/verify",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/auth/otp/verify"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /orders",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/orders"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /orders/{p}/cancel",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/orders/{p}/cancel"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /orders/{p}/refunds",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/orders/{p}/refunds"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /users",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/users"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "codigo:POST /webhooks/payments",
+      "kind": "endpoint",
+      "origin": "codigo",
+      "source": "src/sut/shop-service.ts",
+      "data": {
+        "method": "POST",
+        "path": "/webhooks/payments"
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "diseno:login",
+      "kind": "pantalla",
+      "origin": "diseno",
+      "source": "mock design/mock/login.figma.json",
+      "data": {
+        "route": "/",
+        "content": {
+          "texts": [
+            "Swag Labs",
+            "Login",
+            "Accepted usernames are:",
+            "Password for all users:"
+          ]
+        },
+        "tokens": {
+          "colors": [
+            "#132322",
+            "#3ddc91",
+            "#eefcf6",
+            "#ffffff"
+          ],
+          "typography": [
+            {
+              "family": "DM Mono",
+              "size": 24,
+              "weight": 400
+            },
+            {
+              "family": "DM Sans",
+              "size": 16,
+              "weight": 500
+            },
+            {
+              "family": "DM Mono",
+              "size": 16,
+              "weight": 700
+            }
+          ]
+        },
+        "structure": {
+          "components": [
+            {
+              "type": "campo",
+              "name": "Username"
+            },
+            {
+              "type": "campo",
+              "name": "Password"
+            },
+            {
+              "type": "boton",
+              "name": "Login"
+            }
+          ]
+        }
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "endpoint:GET /orders/{p}",
+      "kind": "endpoint",
+      "origin": "documentado",
+      "source": "contracts/openapi/tienda-ref.json",
+      "data": {
+        "method": "GET",
+        "path": "/orders/{p}",
+        "responses": [
+          "200",
+          "401",
+          "404"
+        ]
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "endpoint:GET /products",
+      "kind": "endpoint",
+      "origin": "documentado",
+      "source": "contracts/openapi/tienda-ref.json",
+      "data": {
+        "method": "GET",
+        "path": "/products",
+        "responses": [
+          "200",
+          "503"
+        ]
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "endpoint:POST /auth/login",
+      "kind": "endpoint",
+      "origin": "documentado",
+      "source": "contracts/openapi/tienda-ref.json",
+      "data": {
+        "method": "POST",
+        "path": "/auth/login",
+        "responses": [
+          "200",
+          "401",
+          "429"
+        ]
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    },
+    {
+      "id": "endpoint:POST /orders",
+      "kind": "endpoint",
+      "origin": "documentado",
+      "source": "contracts/openapi/tienda-ref.json",
+      "data": {
+        "method": "POST",
+        "path": "/orders",
+        "responses": [
+          "200",
+          "201",
+          "400",
+          "401",
+          "402",
+          "409",
+          "503"
+        ]
+      },
+      "firstSeen": "2026-12-16T02:45:53.111Z",
+      "lastSeen": "2026-12-16T02:45:53.111Z",
+      "confirmations": 1
+    }
+  ]
+}

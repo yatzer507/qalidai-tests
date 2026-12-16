@@ -9,6 +9,9 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
+import { flowHtml, flowModel } from '../flow/generate';
+import { mergeDraftFiles, type DraftFile } from '../lib/bug-draft';
+import { DRAFTS_FILE } from '../lib/drafts-io';
 import { evidenceToPrune, planEvidence, type ResultsLike } from '../lib/evidence-publish';
 import { ROOT } from '../lib/rules';
 import { scenarioKey } from '../lib/stability';
@@ -18,6 +21,8 @@ import { scenarioKey } from '../lib/stability';
  *   qa/coverage.json  qa/results.json  qa/jira.json  qa/history.json  qa/triage.json
  *   qa/runs/<id>/{coverage.md,manual-cases.md,traceability.csv,results.json}
  *   qa/runs/<id>/evidencias/*  (captura, video, trace y logs de cada escenario; se guardan las últimas 10 ejecuciones)
+ *   qa/flujo.html  qa/flujo.json  (flujo del agente de QA generado desde el repo: vista "Flujo QA")
+ *   qa/bugs-borrador.json  (bugs que esperan aprobación humana, unidos con los ya publicados)
  * Uso: tsx tools/quality/publish-dashboard.ts <carpeta-del-clon>
  */
 const site = process.argv[2];
@@ -58,6 +63,20 @@ for (const [dir, f] of [
 ] as const) {
   const file = path.join(ROOT, 'reports', dir, f);
   if (existsSync(file)) copyFileSync(file, path.join(out, f));
+}
+// Flujo del agente (config/flujo-qa.json + agentes, skills y scripts del repo): siempre refleja lo último de main.
+const flow = flowModel();
+writeFileSync(path.join(out, 'flujo.json'), `${JSON.stringify(flow, null, 2)}\n`);
+writeFileSync(path.join(out, 'flujo.html'), flowHtml(flow));
+// Bugs en borrador: se unen con los ya publicados para no perder aprobados ni descartados.
+if (existsSync(DRAFTS_FILE)) {
+  const publishedFile = path.join(out, 'bugs-borrador.json');
+  const readDrafts = (f: string) => JSON.parse(readFileSync(f, 'utf8')) as DraftFile;
+  const merged = mergeDraftFiles(
+    existsSync(publishedFile) ? readDrafts(publishedFile) : undefined,
+    readDrafts(DRAFTS_FILE),
+  );
+  writeFileSync(publishedFile, `${JSON.stringify(merged, null, 2)}\n`);
 }
 for (const f of ['coverage.md', 'manual-cases.md', 'traceability.csv']) {
   if (existsSync(path.join(src, f))) copyFileSync(path.join(src, f), path.join(out, 'runs', runId, f));

@@ -1,0 +1,66 @@
+name: Flujo del agente de QA
+
+# Regenera la vista del flujo (config/flujo-qa.json + .claude/agents + .claude/skills + package.json) y la publica en
+# la rama dashboard-data (qa/flujo.html y qa/flujo.json). El dashboard la muestra en "Flujo QA" al momento.
+on:
+  push:
+    branches: [main]
+    paths:
+      - config/flujo-qa.json
+      - .claude/agents/**
+      - .claude/skills/**
+      - package.json
+      - tools/flow/**
+      - tools/lib/flow.ts
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-data-flujo
+  cancel-in-progress: false
+
+jobs:
+  flujo:
+    name: Generar y publicar el flujo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Validar y generar
+        run: |
+          npm run -s flujo:check
+          npm run -s flujo:generar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flujo
+          path: reports/flujo/
+          retention-days: 30
+      - name: Publicar en dashboard-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf site
+            if git ls-remote --exit-code --heads "$remote" dashboard-data > /dev/null; then
+              git clone --quiet --depth 1 --branch dashboard-data "$remote" site
+            else
+              git init --quiet -b dashboard-data site && git -C site remote add origin "$remote"
+            fi
+            mkdir -p site/qa
+            cp reports/flujo/flujo.html reports/flujo/flujo.json site/qa/
+            git -C site config user.name "github-actions[bot]"
+            git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C site add -A
+            git -C site commit --quiet -m "qa: flujo ${GITHUB_SHA::7}" || exit 0
+            git -C site push --quiet origin dashboard-data && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1

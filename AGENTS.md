@@ -97,3 +97,31 @@ Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 - `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven, con rúbrica de 1 a 5.
   Nunca aprueba ni fusiona.
 - Servidores MCP: `.mcp.json`.
+
+## Skills del flujo (`.claude/skills/qa-*`)
+
+El flujo completo (17 pasos, qué agente, skill y script implementa cada uno) está en `config/flujo-qa.json`;
+`npm run flujo:generar` crea la vista interactiva (`reports/flujo/flujo.html`, también en el dashboard, vista "Flujo QA").
+Si agregas un agente o una skill `qa-*`, ubícalo en ese archivo: `npm run flujo:check` (en `npm run check`) lo exige.
+
+- `qa-resume`: al empezar, `npm run qa:retomar` (lo corre el hook de inicio de `.claude/settings.json`); al terminar,
+  `npm run qa:estado -- --resumen "..." --siguiente "..."`. El estado vive en `estado/STATE.json` y `estado/HANDOFF.md`.
+- `qa-intake` y `qa-prd-review`: historia → `requirements/` → preguntas (`npm run prd:revisar`) antes de diseñar.
+- `qa-bug-report`: bugs como borrador con severidad, capa y evidencia (`reports/bugs/borradores.md`); se crean en Jira
+  solo con `npm run bugs:aprobar` (o el workflow "Aprobar bugs").
+- `qa-design-ingest` y `qa-design-check`: Figma (conector `design`, mock por defecto) → `design/digests/` → comparación
+  de la pantalla real (`npm run design:ingest`, `npm run design:check`).
+- `qa-baseline-crawl`, `qa-baseline-code-api` y `qa-knowledge-update`: línea base de conocimiento
+  (`conocimiento/linea-base.json`) desde recorridos por rol, contratos y código del backend en solo lectura.
+- `qa-regression-impact`, `qa-tracker` (incluye `npm run retest`) y `qa-ship`.
+
+## Reglas duras
+
+1. **Evidencia antes de pasar.** Nada se da por probado sin ejecución con captura (trace y video si falla).
+2. **Borrador primero, una persona confirma.** Bugs (`rules.bugs.draftFirst`), comentarios de Jira (`prd:revisar`
+   sin `--publicar`) y conflictos de la línea base salen como borrador.
+3. **El bug va a la capa que falla** (app, web, backend, datos, diseño, rendimiento), no a la que lo mostró: una
+   pantalla que falla por un 5xx de la API es de backend.
+4. **Solo una persona firma.** El agente no aprueba, no fusiona y no libera.
+5. Lo observado que contradice lo documentado nunca entra a la línea base: es un borrador de bug.
+6. Al empezar una sesión, `npm run qa:retomar`; nunca confíes en la sesión anterior sin revalidar.

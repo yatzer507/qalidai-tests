@@ -1,0 +1,56 @@
+{
+  "screen": "login",
+  "route": "/",
+  "source": "mock design/mock/login.figma.json",
+  "layers": {
+    "content": {
+      "texts": [
+        "Swag Labs",
+        "Login",
+        "Accepted usernames are:",
+        "Password for all users:"
+      ]
+    },
+    "tokens": {
+      "colors": [
+        "#132322",
+        "#3ddc91",
+        "#eefcf6",
+        "#ffffff"
+      ],
+      "typography": [
+        {
+          "family": "DM Mono",
+          "size": 24,
+          "weight": 400
+        },
+        {
+          "family": "DM Sans",
+          "size": 16,
+          "weight": 500
+        },
+        {
+          "family": "DM Mono",
+          "size": 16,
+          "weight": 700
+        }
+      ]
+    },
+    "structure": {
+      "components": [
+        {
+          "type": "campo",
+          "name": "Username"
+        },
+        {
+          "type": "campo",
+          "name": "Password"
+        },
+        {
+          "type": "boton",
+          "name": "Login"
+        }
+      ]
+    }
+  }
+}

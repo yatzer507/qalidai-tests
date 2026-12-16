@@ -62,6 +62,9 @@
         },
         "faults": {
           "enum": ["memory", "toxiproxy"]
+        },
+        "design": {
+          "enum": ["memory", "figma"]
         }
       }
     }
