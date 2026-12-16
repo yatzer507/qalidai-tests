@@ -40,8 +40,23 @@
     skills: new Map(m.skills.map((s) => [s.name, s])),
   });
 
+  const person = (id) => ({ nombre: id, rol: '', ...((state.model.equipo || {})[id] || {}) });
+  const layerOf = (id) => (state.model.capas || []).find((c) => c.id === id.split('-')[1]);
+  const squadOf = layerOf;
+  const layerMembers = (c) => Object.keys(state.model.equipo || {}).filter((id) => layerOf(id) === c);
+  const nodeOf = (id) => state.model.nodos.find((n) => (n.agentes || []).concat(n.skills || []).includes(id));
+
   function haystack(n) {
-    return [n.id, n.titulo, n.descripcion, ...(n.agentes || []), ...(n.skills || []), ...(n.scripts || [])]
+    const team = (n.agentes || []).concat(n.skills || []);
+    return [
+      n.id,
+      n.titulo,
+      n.descripcion,
+      ...team,
+      ...team.map((x) => person(x).nombre),
+      ...team.map((x) => (squadOf(x) || {}).nombre || ''),
+      ...(n.scripts || []),
+    ]
       .join(' ')
       .toLowerCase();
   }
@@ -58,9 +73,9 @@
   function nodeCard(n, d) {
     const tags = [];
     for (const a of n.agentes || [])
-      tags.push(el('span', { class: d.agentes.has(a) ? 'tag' : 'tag falta', text: `agente ${a}` }));
+      tags.push(el('span', { class: d.agentes.has(a) ? 'tag' : 'tag falta', text: person(a).nombre }));
     for (const s of n.skills || [])
-      tags.push(el('span', { class: d.skills.has(s) ? 'tag' : 'tag falta', text: `skill ${s}` }));
+      tags.push(el('span', { class: d.skills.has(s) ? 'tag skill' : 'tag falta', text: person(s).nombre }));
     if ((n.scripts || []).length)
       tags.push(el('span', { class: 'tag', text: `${n.scripts.length} script(s)` }));
     const isDecision = n.tipo === 'decision';
@@ -100,6 +115,7 @@
     stats.replaceChildren(
       ...[
         [m.stats.pasos, 'pasos'],
+        [(m.capas || []).length, 'capas'],
         [m.stats.agentes, 'agentes'],
         [m.stats.skills, 'skills'],
         [m.stats.scripts, 'scripts npm'],
@@ -107,6 +123,7 @@
       ].map(([v, t]) => el('span', { class: 'stat' }, [el('b', { text: String(v) }), t])),
     );
     renderIssues(m);
+    renderSquads(m);
     const board = document.getElementById('board');
     const svg = board.querySelector('svg.edges');
     board.replaceChildren(svg);
@@ -137,6 +154,35 @@
       'config/flujo-qa.json, .claude/agents, .claude/skills y package.json. Se regenera en cada push a main.';
     applyFilter();
     requestAnimationFrame(drawEdges);
+  }
+
+  function renderSquads(m) {
+    const box = document.getElementById('capas');
+    if (!box) return;
+    box.replaceChildren(
+      ...(m.capas || []).map((q) =>
+        el('section', { class: 'squad', style: `--c:${PHASE_COLOR[q.color] || 'var(--ink)'}` }, [
+          el('h3', { text: q.nombre }),
+          el('p', { text: q.lema }),
+          el(
+            'div',
+            { class: 'members' },
+            layerMembers(q).map((id) => {
+              const who = person(id);
+              const real = Boolean(nodeOf(id));
+              return el('button', {
+                type: 'button',
+                class: `member${(m.equipo[id] || {}).tipo === 'skill' ? ' skill' : ''}`,
+                title: `${who.rol} (${id})`,
+                disabled: !real,
+                onclick: () => real && open(nodeOf(id).id),
+                text: who.nombre,
+              });
+            }),
+          ),
+        ]),
+      ),
+    );
   }
 
   function renderIssues(m) {
@@ -270,8 +316,12 @@
 
   function defItem(kind, name, def) {
     const href = def && link(def.file);
+    const who = person(name);
+    const squad = squadOf(name);
     return el('li', {}, [
-      el('strong', { class: 'mono', text: name }),
+      el('strong', { text: who.nombre }),
+      el('small', { class: 'mono', text: `${kind}${squad ? ` · capa ${squad.nombre}` : ''}` }),
+      who.rol ? el('small', { text: who.rol }) : null,
       def && def.model ? el('small', { text: `modelo ${def.model}` }) : null,
       el('small', { text: def ? def.description : `${kind} no instalado todavía` }),
       href ? el('small', {}, [el('a', { href, target: '_blank', rel: 'noopener', text: def.file })]) : null,

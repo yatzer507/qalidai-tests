@@ -1,6 +1,6 @@
 /**
  * Revisión de la historia (PRD) antes de diseñar pruebas: huecos y ambigüedades se vuelven preguntas, no supuestos.
- * Las reglas son deterministas y dan un piso reproducible; el agente (skill qa-prd-review) agrega su criterio encima
+ * Las reglas son deterministas y dan un piso reproducible; el agente (skill skl-req-prd-analysis) agrega su criterio encima
  * y una persona aprueba el comentario antes de publicarlo en Jira.
  */
 export interface PrdCriterion {

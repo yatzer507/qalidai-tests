@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && [ -d node_modules ] && npm run --silent qa:retomar -- --breve || echo 'qa-resume: instala dependencias (npm ci) y corre npm run qa:retomar'",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && [ -d node_modules ] && npm run --silent qa:retomar -- --breve || echo 'skl-ctl-session-resume: instala dependencias (npm ci) y corre npm run qa:retomar'",
             "timeout": 60
           }
         ]

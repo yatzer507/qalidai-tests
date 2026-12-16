@@ -1,5 +1,5 @@
 /**
- * Pre-clasificación determinista de fallos para el agente qa-failure-triager y para jira:sync.
+ * Pre-clasificación determinista de fallos para el agente agt-dgn-failure-triage y para jira:sync.
  * El agente la confirma o corrige mirando trace, consola y red; las reglas solo dan un punto de partida reproducible.
  */
 export type TriageCategory = 'producto' | 'prueba' | 'ambiente' | 'inestable' | 'desconocido';

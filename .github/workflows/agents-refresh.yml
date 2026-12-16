@@ -24,6 +24,8 @@ jobs:
           # init-agents reescribe el README de la carpeta specs y la semilla: se conservan los nuestros
           cp tests/seed.spec.ts /tmp/seed.spec.ts && cp specs/README.md /tmp/specs-README.md && cp .mcp.json /tmp/mcp.json
           npx playwright init-agents --loop=claude --project=seed
+          # los agentes de fábrica llegan con otro nombre: se vuelven a nombrar según la convención de config/flujo-qa.json
+          node tools/setup/renombrar-agentes.mjs
           cp /tmp/seed.spec.ts tests/seed.spec.ts && cp /tmp/specs-README.md specs/README.md
           node -e 'const f=require("fs");const a=JSON.parse(f.readFileSync("/tmp/mcp.json"));const b=JSON.parse(f.readFileSync(".mcp.json"));b.mcpServers={...a.mcpServers,...b.mcpServers};f.writeFileSync(".mcp.json",JSON.stringify(b,null,2)+"\n")'
           k6 x agent init claude-code

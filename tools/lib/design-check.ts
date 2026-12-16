@@ -1,7 +1,7 @@
 import type { DesignComponent, DesignDigest, DesignTypography } from '../../src/connectors/design';
 
 /**
- * Compara la pantalla real con el digest de diseño en sus tres capas (qa-design-check). Lógica pura: la captura de lo
+ * Compara la pantalla real con el digest de diseño en sus tres capas (skl-dsn-design-conformance). Lógica pura: la captura de lo
  * observado la hace tools/design/check.ts con Playwright.
  */
 export interface ObservedScreen {

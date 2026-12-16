@@ -3,7 +3,7 @@
  * @ac AC6
  * Se ejecuta desde la raíz del repo (el resumen se escribe en reports/k6/).
  * Carga sobre GET /carts/{id}: p95 < umbral y tasa de error < umbral (data/<ambiente>/perf.json).
- * Escrito con el playbook qa-perf-engineer: modelo de carga del criterio, thresholds según riesgo y validación previa.
+ * Escrito con el playbook agt-exe-svc-performance: modelo de carga del criterio, thresholds según riesgo y validación previa.
  *
  *   k6 run perf/SCRUM-40-carritos.k6.js                          (perfil "ci", ambiente qa)
  *   k6 run -e TEST_ENV=staging -e PERF_PROFILE=completo perf/SCRUM-40-carritos.k6.js

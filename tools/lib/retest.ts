@@ -1,5 +1,5 @@
 /**
- * Retest de bugs corregidos (qa-tracker): el desarrollo deja el bug en rules.bugs.retestStatus y QA vuelve a correr
+ * Retest de bugs corregidos (skl-gov-tracker-sync): el desarrollo deja el bug en rules.bugs.retestStatus y QA vuelve a correr
  * los escenarios que lo abrieron. El bug se reconoce por su etiqueta <label>-<hash(historia|escenario)>.
  */
 export interface RetestScenario {

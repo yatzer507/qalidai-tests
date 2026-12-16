@@ -2,7 +2,7 @@
 @SCRUM-76
 Característica: Accesibilidad avanzada WCAG 2.2
   Historia técnica: iniciar sesión solo con teclado, orden de foco lógico y escaneo WCAG 2.2 AA con axe-core.
-  El checklist manual con lector de pantalla lo propone el agente qa-a11y-tester.
+  El checklist manual con lector de pantalla lo propone el agente agt-exe-ui-a11y.
   Historia de Jira: SCRUM-76
 
   Antecedentes:

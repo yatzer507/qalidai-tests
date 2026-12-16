@@ -100,14 +100,14 @@ jobs:
           npm run jira:pull -- $ISSUE_KEYS
           # shellcheck disable=SC2086
           npm run -s guard:prompt -- $ISSUE_KEYS | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Claude Code (qa-orchestrator)
+      - name: Claude Code (agt-ctl-orchestrator)
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
             /jira-a-pruebas ${{ env.ISSUE_KEYS }} ${{ env.TEST_TYPES }} --fase ${{ env.PHASE }}
 
-            Modo autónomo: delega cada historia en el agente qa-orchestrator en la fase "${{ env.PHASE }}" y deja su informe
+            Modo autónomo: delega cada historia en el agente agt-ctl-orchestrator en la fase "${{ env.PHASE }}" y deja su informe
             en reports/agent/<CLAVE>.md. Ambiente: ${{ env.TEST_ENV }}.
             Trabajas en GitHub Actions sobre la rama ${{ steps.branch.outputs.name }}. No hagas commit ni push ni publiques en
             Jira: el workflow lo hace. Termina con el resumen final en español.
@@ -209,7 +209,7 @@ jobs:
           if-no-files-found: ignore
 
   review:
-    name: Revisión del PR (qa-reviewer)
+    name: Revisión del PR (agt-gov-pr-reviewer)
     needs: [agent]
     if: ${{ needs.agent.outputs.pr != '' }}
     permissions:

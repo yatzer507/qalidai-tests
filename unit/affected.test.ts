@@ -65,7 +65,9 @@ describe('affectedTests', () => {
     }
   });
   test('solo documentación no corre pruebas', () => {
-    const r = affectedTests(input(['docs/AGENTE-QA.md', 'README.md', '.claude/agents/qa-reviewer.md']));
+    const r = affectedTests(
+      input(['docs/AGENTE-QA.md', 'README.md', '.claude/agents/agt-gov-pr-reviewer.md']),
+    );
     assert.equal(r.mode, 'none');
     assert.equal(r.perf, false);
   });

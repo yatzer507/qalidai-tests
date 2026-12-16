@@ -1,7 +1,7 @@
 import type { Finding } from './knowledge';
 
 /**
- * Recorrido de pantallas para la línea base (qa-baseline-crawl): un rol a la vez, reanudable. La cola y lo visitado
+ * Recorrido de pantallas para la línea base (skl-kbs-ui-crawl): un rol a la vez, reanudable. La cola y lo visitado
  * se guardan después de cada página, así una sesión cortada sigue donde quedó.
  */
 export interface CrawlState {

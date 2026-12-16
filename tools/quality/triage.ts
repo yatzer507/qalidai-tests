@@ -11,7 +11,7 @@ import { buildModel } from './model';
  *
  *   npm run triage
  *
- * jira:sync lo lee para abrir bugs solo de lo que es del producto (o desconocido), y el agente qa-failure-triager lo
+ * jira:sync lo lee para abrir bugs solo de lo que es del producto (o desconocido), y el agente agt-dgn-failure-triage lo
  * confirma o corrige (puede editar `category` y `reason` y marcar `confirmed: true`) antes de llamar al healer.
  */
 interface Scenario {

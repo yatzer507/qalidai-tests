@@ -22,7 +22,7 @@ import { ROOT, rules } from '../lib/rules';
  *       escriba el agente) en la línea base. Lo observado que contradice lo documentado no se mezcla: queda como
  *       borrador de bug (la línea base nunca aprende un comportamiento incorrecto).
  *   npm run conocimiento:buscar -- <texto>
- *       Qué sabemos de una ruta, endpoint o componente antes de probarlo (lo usa qa-regression-impact).
+ *       Qué sabemos de una ruta, endpoint o componente antes de probarlo (lo usa skl-kbs-regression-impact).
  */
 export const BASE_FILE = path.join(ROOT, 'conocimiento', 'linea-base.json');
 const FINDINGS_DIR = path.join(ROOT, 'reports', 'conocimiento');
@@ -72,7 +72,7 @@ function conflictToDraft(c: Conflict, now: string): void {
       'h3. Observado',
       `Fuente: ${c.observed.source}${c.observed.role ? ` · rol ${c.observed.role}` : ''}`,
       `{code:json}\n${JSON.stringify(c.observed.data, null, 2)}\n{code}`,
-      '_Borrador de qa-knowledge-update: una persona confirma si es bug o si lo documentado está desactualizado._',
+      '_Borrador de skl-kbs-baseline-update: una persona confirma si es bug o si lo documentado está desactualizado._',
     ].join('\n'),
     labels: [rules.bugs.label, id, `capa-${layer}`, 'origen-linea-base'],
     links: /^[A-Z][A-Z0-9]+-\d+/.exec(c.expected.source) ? [c.expected.source.split(' ')[0] ?? ''] : [],

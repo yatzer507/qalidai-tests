@@ -95,6 +95,7 @@ ${css}
       <button type="button" id="tema">Tema oscuro</button>
     </div>
     <div id="issues" class="issues" role="status"></div>
+    <nav class="squads" id="capas" aria-label="Capas de la convención de nombres"></nav>
     <main class="board" id="board"><svg class="edges" aria-hidden="true"></svg></main>
     <div class="rules" id="reglas" aria-label="Reglas duras"></div>
     <footer id="pie"></footer>

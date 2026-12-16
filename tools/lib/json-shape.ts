@@ -1,6 +1,6 @@
 /**
  * Infiere un esquema zod (como código fuente) a partir de una respuesta JSON real. Lo usa `npm run api:probe` para que
- * el agente qa-api-tester parta de la forma verdadera de la API; el esquema final siempre se revisa a mano
+ * el agente agt-exe-svc-api parta de la forma verdadera de la API; el esquema final siempre se revisa a mano
  * (rangos, enums, campos opcionales que la muestra no muestra).
  */
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };

@@ -8,7 +8,7 @@ import { buildModel } from '../quality/model';
 import { JiraClient, jiraConfig } from './client';
 
 /**
- * Retest de bugs corregidos (skill qa-tracker).
+ * Retest de bugs corregidos (skill skl-gov-tracker-sync).
  *
  *   npm run retest                 lista los bugs en rules.bugs.retestStatus y los escenarios que los abrieron
  *   npm run retest -- --ejecutar   los vuelve a correr; si pasan, comenta y mueve el bug a retestPassedStatus; si

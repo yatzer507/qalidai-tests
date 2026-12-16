@@ -99,7 +99,7 @@ export function mergeKnowledge(base: KnowledgeBase, findings: Finding[], now: st
   return { base: { version: 1, updatedAt: now, entries: sorted }, ...result };
 }
 
-/** Entradas relacionadas con un texto (ruta, endpoint o palabra): qa-regression-impact las consulta antes de probar. */
+/** Entradas relacionadas con un texto (ruta, endpoint o palabra): skl-kbs-regression-impact las consulta antes de probar. */
 export function lookup(base: KnowledgeBase, query: string): KnowledgeEntry[] {
   const q = query.toLowerCase();
   return base.entries.filter(

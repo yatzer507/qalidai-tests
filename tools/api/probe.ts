@@ -4,7 +4,7 @@ import { env, ROOT } from '../../src/config/env';
 import { inferZod } from '../lib/json-shape';
 
 /**
- * Sondea un endpoint de la API del ambiente activo y propone su esquema zod. Herramienta del agente qa-api-tester.
+ * Sondea un endpoint de la API del ambiente activo y propone su esquema zod. Herramienta del agente agt-exe-svc-api.
  *
  *   npm run api:probe -- GET /carts/1
  *   npm run api:probe -- POST /carts/add --body '{"userId":1,"products":[{"id":144,"quantity":1}]}'
