@@ -1,7 +1,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../lib/rules';
+import { bugLayer, type BugLayer } from '../lib/bug-draft';
 import { classify, type TriageCategory, type TriageRun } from '../lib/triage';
+import { buildModel } from './model';
 
 /**
  * Clasifica cada escenario que falló en la última ejecución (reports/coverage/results.json, de `npm run results`):
@@ -32,6 +34,9 @@ export interface TriageItem {
   signature: string;
   projects: string[];
   error?: string;
+  /** Capa que falla (app, web, backend, datos, diseño, rendimiento): el bug va a esa capa. */
+  layer?: BugLayer;
+  layerReason?: string;
   confirmed?: boolean;
 }
 
@@ -41,6 +46,9 @@ if (!existsSync(resultsFile)) {
   process.exit(0);
 }
 const results = JSON.parse(readFileSync(resultsFile, 'utf8')) as Results;
+const tagsOf = new Map(
+  buildModel().stories.flatMap((st) => st.scenarios.map((sc) => [`${st.key}|${sc.id}`, sc.tags] as const)),
+);
 
 const items: TriageItem[] = results.stories.flatMap((story) =>
   story.scenarios
@@ -48,6 +56,9 @@ const items: TriageItem[] = results.stories.flatMap((story) =>
     .map((sc) => {
       const { category, reason, signature } = classify(sc.status, sc.runs);
       const failed = sc.runs.filter((r) => r.status === 'failed' || sc.status === 'flaky');
+      const error = failed.find((r) => r.error)?.error;
+      const projects = failed.map((r) => r.project);
+      const capa = bugLayer({ tags: tagsOf.get(`${story.key}|${sc.id}`) ?? [], projects, error });
       return {
         story: story.key,
         scenarioId: sc.id,
@@ -55,8 +66,10 @@ const items: TriageItem[] = results.stories.flatMap((story) =>
         category,
         reason,
         signature,
-        projects: failed.map((r) => r.project),
-        error: failed.find((r) => r.error)?.error?.slice(0, 1500),
+        projects,
+        error: error?.slice(0, 1500),
+        layer: capa.layer,
+        layerReason: capa.reason,
       };
     }),
 );
@@ -73,8 +86,8 @@ writeFileSync(
 );
 
 const next: Record<TriageCategory, string> = {
-  producto: 'bug en Jira',
-  desconocido: 'bug en Jira (revisar)',
+  producto: 'borrador de bug (aprueba QA)',
+  desconocido: 'borrador de bug (revisar)',
   prueba: 'healer abre un PR',
   ambiente: 'reintentar; sin bug',
   inestable: 'vigilar; sin bug',
@@ -83,11 +96,11 @@ const md = [
   `## Triage de fallos (${String(items.length)})`,
   '',
   items.length
-    ? '| Historia | Escenario | Clase | Motivo | Proyectos | Qué sigue |\n| --- | --- | --- | --- | --- | --- |'
+    ? '| Historia | Escenario | Clase | Capa | Motivo | Proyectos | Qué sigue |\n| --- | --- | --- | --- | --- | --- | --- |'
     : 'Sin fallos que clasificar.',
   ...items.map(
     (i) =>
-      `| ${i.story} | ${i.name.replace(/\|/g, '/')} | ${i.category} | ${i.reason} | ${i.projects.join(', ')} | ${next[i.category]} |`,
+      `| ${i.story} | ${i.name.replace(/\|/g, '/')} | ${i.category} | ${i.layer ?? '-'} | ${i.reason} | ${i.projects.join(', ')} | ${next[i.category]} |`,
   ),
   '',
 ].join('\n');

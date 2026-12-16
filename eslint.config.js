@@ -122,6 +122,11 @@ export default tseslint.config(
     rules: { 'no-restricted-syntax': ['error', noHardcodedUrlsInTemplates] },
   },
   {
+    // Vista del flujo (npm run flujo:generar): JS de navegador que se incrusta en reports/flujo/flujo.html.
+    files: ['tools/flow/assets/**/*.js'],
+    languageOptions: { sourceType: 'script', globals: { ...globals.browser } },
+  },
+  {
     files: ['*.config.js', 'eslint.config.js', 'tools/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },

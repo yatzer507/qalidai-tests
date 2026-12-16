@@ -1,0 +1,26 @@
+{
+  "$comment": "Línea base de conocimiento (conocimiento/linea-base.json). crawl: npm run baseline:crawl recorre las pantallas por rol (un rol a la vez, reanudable); los usuarios son alias de data/<ambiente>/users.json. codigo: npm run baseline:codigo lee contratos, colecciones de API y código del backend en solo lectura (BACKEND_DIR suma otra carpeta).",
+  "crawl": {
+    "inicio": "/",
+    "maxPaginas": 25,
+    "excluir": ["logout", "reset", "mailto:", "javascript:"],
+    "roles": {
+      "anonimo": { "rutasExtra": [] },
+      "estandar": {
+        "usuario": "estandar",
+        "rutasExtra": [
+          "/inventory.html",
+          "/inventory-item.html?id=4",
+          "/cart.html",
+          "/checkout-step-one.html"
+        ]
+      }
+    }
+  },
+  "codigo": {
+    "openapi": ["contracts/openapi"],
+    "colecciones": ["contracts"],
+    "fuentes": ["src/sut"],
+    "extensiones": [".ts", ".js", ".mjs", ".py", ".java", ".kt", ".go", ".cs"]
+  }
+}

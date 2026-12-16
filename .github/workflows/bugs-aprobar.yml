@@ -1,0 +1,80 @@
+name: Aprobar bugs en borrador
+
+# Borrador primero, una persona confirma: los bugs que detecta el CI quedan en qa/bugs-borrador.json (rama
+# dashboard-data). Quien revisa elige qué crear en Jira desde aquí (Actions → Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Ids de los borradores separados por espacio (qalidai-bug-xxxx); vacío = solo listar'
+        required: false
+        default: ''
+      todos:
+        description: 'Crear todos los borradores pendientes'
+        type: boolean
+        default: false
+      descartar:
+        description: 'Id de un borrador a descartar (no es bug)'
+        required: false
+        default: ''
+      nota:
+        description: 'Motivo (queda en el bug o en el borrador)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-data-bugs
+  cancel-in-progress: false
+
+jobs:
+  aprobar:
+    name: Crear en Jira los bugs aprobados
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Traer borradores publicados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch dashboard-data "$remote" site
+          test -f site/qa/bugs-borrador.json || { echo "No hay borradores publicados"; exit 0; }
+      - name: Aprobar o descartar
+        env:
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
+          IDS: ${{ inputs.ids }}
+          TODOS: ${{ inputs.todos }}
+          DESCARTAR: ${{ inputs.descartar }}
+          NOTA: ${{ inputs.nota }}
+        run: |
+          [ -f site/qa/bugs-borrador.json ] || exit 0
+          args=(--archivo site/qa/bugs-borrador.json)
+          [ -n "$NOTA" ] && args+=(--nota "$NOTA")
+          if [ -n "$DESCARTAR" ]; then
+            npm run -s bugs:aprobar -- --descartar "$DESCARTAR" "${args[@]}"
+          elif [ "$TODOS" = true ]; then
+            npm run -s bugs:aprobar -- --todos "${args[@]}"
+          else
+            # shellcheck disable=SC2086 # los ids se separan por espacio a propósito
+            npm run -s bugs:aprobar -- $IDS "${args[@]}"
+          fi
+          cat site/qa/bugs-borrador.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Guardar el estado de los borradores
+        run: |
+          [ -d site/.git ] || exit 0
+          git -C site config user.name "github-actions[bot]"
+          git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C site add qa/bugs-borrador.json qa/bugs-borrador.md
+          git -C site commit --quiet -m "qa: bugs aprobados o descartados (${GITHUB_RUN_ID})" || exit 0
+          git -C site push --quiet origin dashboard-data

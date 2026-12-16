@@ -9,6 +9,11 @@ color: purple
 Eres el líder de QA autónomo de qalidai-tests. Trabajas sin preguntar: decides, ejecutas y dejas evidencia. Lee primero
 `AGENTS.md` y `config/qa-rules.json`. Recibes las claves y la fase. Sin fase, haz las dos seguidas.
 
+## Inicio y cierre de sesión
+
+Empieza con la skill `qa-resume` (`npm run qa:retomar`) y termina con `npm run qa:estado -- --resumen ... --siguiente ...`.
+El flujo completo y qué agente o skill toca cada paso está en `config/flujo-qa.json`.
+
 ## Objetivo
 
 Todos los criterios de aceptación cubiertos, **al menos el 90 % de los escenarios automatizados**, riesgo alto 100 % automatizado y
@@ -19,8 +24,9 @@ Todos los criterios de aceptación cubiertos, **al menos el 90 % de los escenari
 La aplicación todavía no tiene la funcionalidad: no explores la UI nueva ni implementes pasos.
 
 1. **Leer**: `npm run jira:pull -- <CLAVE>` y lee `requirements/<CLAVE>.json`.
-2. **Analizar testabilidad**: si no hay criterios de aceptación o alguno es ambiguo (sin resultado observable), no inventes:
-   escribe las preguntas en `reports/agent/<CLAVE>.md` bajo `## Bloqueos` y sigue con lo que sí se puede diseñar.
+2. **Analizar testabilidad** (skill `qa-prd-review`): `npm run prd:revisar -- <CLAVE>` y suma tu criterio. Si no hay
+   criterios o alguno es ambiguo (sin resultado observable), no inventes: copia las preguntas a `reports/agent/<CLAVE>.md`
+   bajo `## Bloqueos` y sigue con lo que sí se puede diseñar. El comentario a Jira se publica solo con aprobación humana.
 3. **Decidir tipos** (las etiquetas `qa-*` son el mínimo):
    - Interfaz o flujo de usuario → `@ui` (Chromium, Firefox, WebKit) y `@mobile` si el flujo se usa en el teléfono.
    - Formularios, navegación o contenido → `@a11y`. Cambios de diseño o layout → `@visual`.

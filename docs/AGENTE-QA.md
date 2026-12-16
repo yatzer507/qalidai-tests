@@ -95,13 +95,31 @@ cada día. Una ejecución manual del CI desde Actions o el dashboard sí crea la
 La regresión programada del CI (`ci.yml`, días hábiles 5:00 hora de Panamá) corre todo y luego:
 
 1. `npm run triage` clasifica cada fallo en producto, prueba, ambiente, inestable o desconocido (`reports/triage/`).
-2. `jira:sync` abre bugs solo de producto y desconocido; los fallos con la misma firma de error en una historia comparten bug.
+2. `jira:sync` prepara bugs solo de producto y desconocido, **como borrador** con su capa (app, web, backend, datos,
+   diseño, rendimiento) en `qa/bugs-borrador.json`; los fallos con la misma firma comparten bug. Una persona los crea en
+   Jira con el workflow **Aprobar bugs** (o `npm run bugs:aprobar`). Comentar un bug ya abierto no necesita aprobación.
 3. Si hay pruebas rotas, el job **Autorreparación** corre `qa-failure-triager`: confirma cada clase con trace, consola y red,
    repara con `playwright-test-healer` y abre un PR `qa/autoreparacion-<ejecución>`. Si reclasifica algo como producto,
    abre ese bug (`--solo-reclasificados`).
 4. `qa-reviewer` comenta el PR antes de que lo revise una persona.
 
 Desde Actions también se puede pedir con "Run workflow" y la casilla `self_heal`.
+
+## Flujo de 17 pasos, línea base y diseño
+
+El flujo completo del agente vive en `config/flujo-qa.json` y se ve en el dashboard (vista **Flujo QA**) o con
+`npm run flujo:generar` (`reports/flujo/flujo.html`). Lo nuevo respecto del flujo base:
+
+| Paso             | Cómo se usa                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Retomar sesión   | `npm run qa:retomar` al empezar (hook de Claude Code) y `npm run qa:estado` al terminar: `estado/STATE.json` y `HANDOFF.md` |
+| Revisión del PRD | `npm run prd:revisar -- <CLAVE>`: preguntas y borrador de comentario; `--publicar` solo con aprobación                      |
+| Bugs en borrador | `reports/bugs/borradores.md`; `npm run bugs:aprobar -- <id>`, `--todos` o `--descartar <id>`                                |
+| Retest           | `npm run retest -- --ejecutar`: vuelve a probar los bugs que el desarrollo dejó en "Control de calidad"                     |
+| Línea base       | `npm run baseline:crawl -- --rol <rol>`, `npm run baseline:codigo` y `npm run conocimiento:actualizar`                      |
+| Diseño           | `npm run design:ingest` y `npm run design:check` (Figma o mock, ver `docs/CONECTORES.md`)                                   |
+
+Para volver a crear los bugs sin borrador, pon `"draftFirst": false` en el bloque `bugs` de `config/qa-rules.json`.
 
 ## Inestables y cuarentena
 

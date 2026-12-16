@@ -1,0 +1,11 @@
+{
+  "$comment": "Pantallas con diseño de referencia. figma.nodo es el id del frame (Figma: Copiar enlace → node-id=1-2 se escribe 1:2). mock es el JSON que usa el driver memory (forma de la API de Figma). npm run design:ingest genera design/digests/<pantalla>.json y npm run design:check compara la pantalla real.",
+  "pantallas": [
+    {
+      "pantalla": "login",
+      "ruta": "/",
+      "figma": { "nodo": "1:2" },
+      "mock": "design/mock/login.figma.json"
+    }
+  ]
+}

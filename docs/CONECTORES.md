@@ -23,6 +23,7 @@ En `config/environments/<ambiente>.json`, bloque `connectors`, o con una variabl
 | `payments`              | `memory`, `stripe`    | `QA_CONNECTOR_PAYMENTS`  | `STRIPE_API_URL`, `STRIPE_API_KEY` (solo `sk_test_`), `STRIPE_WEBHOOK_SECRET`                       |
 | `telemetry`             | `memory`, `otel`      | `QA_CONNECTOR_TELEMETRY` | `JAEGER_URL`; logs con `QA_LOG_SOURCE=cloudwatch` (`QA_CLOUDWATCH_LOG_GROUP`) o `loki` (`LOKI_URL`) |
 | `faults`                | `memory`, `toxiproxy` | `QA_CONNECTOR_FAULTS`    | `TOXIPROXY_URL`, `TOXIPROXY_PROXIES` (`db=postgres,payments=stripe`)                                |
+| `design`                | `memory`, `figma`     | `QA_CONNECTOR_DESIGN`    | `FIGMA_API_URL` (`https://api.figma.com`), `FIGMA_TOKEN` (solo lectura), `FIGMA_FILE_KEY`           |
 
 ```bash
 npm run test:integracion                                   # todo en memoria
@@ -85,6 +86,21 @@ datos, leer logs) puede usar servidores MCP de solo lectura; hay un ejemplo en `
 [aws-api](https://awslabs.github.io/mcp/servers/aws-api-mcp-server) y
 [cloudwatch](https://awslabs.github.io/mcp/servers/cloudwatch-mcp-server)). No están activos por defecto: cópialos a
 `.mcp.json` en tu máquina con credenciales de solo lectura. Las aserciones siempre van por los conectores.
+
+## Diseño (Figma)
+
+El conector `design` (`src/connectors/design.ts`) lee un frame y lo convierte en un digest de texto en tres capas:
+contenido (textos), tokens (colores y tipografías) y estructura (componentes con nombre). Con `memory` lee
+`design/mock/*.figma.json`, que tiene la misma forma que la respuesta de `GET /v1/files/:key/nodes` de Figma, así que el
+mismo código sirve para el mock y para Figma real. Las pantallas se registran en `design/pantallas.json`.
+
+```bash
+npm run design:ingest            # design/digests/<pantalla>.json (va al repo)
+npm run design:check             # compara la pantalla real y deja borradores de bug de diseño
+QA_CONNECTOR_DESIGN=figma FIGMA_API_URL=https://api.figma.com FIGMA_TOKEN=... FIGMA_FILE_KEY=... npm run design:ingest
+```
+
+El token de Figma debe ser personal de solo lectura (`file_content:read`) y va como secreto, nunca en el repo.
 
 ## Agregar un driver
 

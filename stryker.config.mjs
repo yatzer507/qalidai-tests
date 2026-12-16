@@ -21,6 +21,11 @@ export default {
     'tools/lib/system-mutation.ts',
     'src/connectors/memory/database.ts',
     'src/sut/resilience.ts',
+    'tools/lib/bug-draft.ts',
+    'tools/lib/prd-review.ts',
+    'tools/lib/knowledge.ts',
+    'tools/lib/design-check.ts',
+    'tools/lib/retest.ts',
   ],
   ignorePatterns: [
     'reports',

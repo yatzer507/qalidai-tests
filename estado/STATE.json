@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-16T02:46:15.121Z",
+  "git": {
+    "branch": "claude/project-thread-6a9wr5",
+    "commit": "2ec4627",
+    "dirty": 59
+  },
+  "environment": "qa",
+  "stories": [
+    {
+      "key": "SCRUM-6",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "lista"
+    },
+    {
+      "key": "SCRUM-7",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-8",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-9",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-10",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-11",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-40",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-58",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "lista"
+    },
+    {
+      "key": "SCRUM-68",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "lista"
+    },
+    {
+      "key": "SCRUM-69",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-70",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "lista"
+    },
+    {
+      "key": "SCRUM-71",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-72",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-73",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-74",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "lista"
+    },
+    {
+      "key": "SCRUM-75",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    },
+    {
+      "key": "SCRUM-76",
+      "status": "Por hacer",
+      "feature": true,
+      "pending": false,
+      "prd": "con-preguntas"
+    }
+  ],
+  "draftsPending": 0,
+  "knowledgeEntries": 19,
+  "designDigests": [
+    "login"
+  ],
+  "next": [
+    "Revisar y aprobar el PR de brechas",
+    "Con Figma real: QA_CONNECTOR_DESIGN=figma y npm run design:ingest",
+    "Primer recorrido real: npm run baseline:crawl -- --rol estandar"
+  ],
+  "notes": [],
+  "sessions": [
+    {
+      "at": "2026-12-16T02:46:15.121Z",
+      "summary": "Brechas del flujo de 17 pasos: resume, PRD, bugs en borrador por capa, línea base, Figma, retest y vista del flujo"
+    }
+  ]
+}

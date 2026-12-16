@@ -44,6 +44,13 @@ export interface QaRules {
     fallbackIssueType: string;
     label: string;
     linkType: string;
+    /** Bugs nuevos como borrador hasta que una persona los apruebe (npm run bugs:aprobar). */
+    draftFirst: boolean;
+    /** Estado de Jira en que el desarrollo deja un bug corregido para que QA lo vuelva a probar (npm run retest). */
+    retestStatus: string;
+    /** Estados a los que pasa el bug después del retest. */
+    retestPassedStatus: string;
+    retestFailedStatus: string;
   };
   triage: { noBugFor: string[]; signatureLabel: string };
   stability: { window: number; minFlips: number; minFlaky: number };

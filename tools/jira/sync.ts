@@ -10,8 +10,11 @@ import {
   type EvidenceFile,
 } from '../lib/jira-format';
 import { ROOT, rules } from '../lib/rules';
+import { bugLayer } from '../lib/bug-draft';
+import { addDraft } from '../lib/drafts-io';
 import { errorSignature } from '../lib/triage';
 import { buildModel, type ScenarioCoverage, type StoryCoverage } from '../quality/model';
+import { createBug } from './bug-create';
 import { JiraClient, jiraConfig, type JiraIssue } from './client';
 
 /**
@@ -32,6 +35,9 @@ import { JiraClient, jiraConfig, type JiraIssue } from './client';
  *   (prueba rota, ambiente, inestable) y agrupa en un mismo bug los fallos con la misma firma de error.
  *   --solo-reclasificados   bugs solo de los fallos que el agente confirmó como del producto (`confirmed: true`),
  *                           para no volver a comentar los bugs que ya se procesaron en la misma ejecución.
+ *   Bugs nuevos: con rules.bugs.draftFirst (por defecto) quedan como borrador en reports/bugs/borradores.json, con
+ *   severidad, capa que falla y evidencia, hasta que una persona los apruebe (npm run bugs:aprobar). Comentar un bug
+ *   que ya está abierto no necesita aprobación. --sin-borrador los crea directo (comportamiento anterior).
  *   --dry-run     escribe reports/jira/ y no llama a Jira.
  * Sin claves usa todas las historias de requirements/. Sin credenciales de Jira solo escribe reports/jira/.
  */
@@ -57,6 +63,7 @@ interface Evidence {
   filename: string;
   contentType: string;
   data: Buffer;
+  path: string;
 }
 interface Row {
   key: string;
@@ -77,6 +84,8 @@ if (fase !== 'diseno' && fase !== 'ejecucion') {
 const dryRun = args.includes('--dry-run');
 const onlyBugs = args.includes('--solo-bugs');
 const onlyReclassified = args.includes('--solo-reclasificados');
+// Borrador primero (rules.bugs.draftFirst): los bugs nuevos esperan aprobación humana; --sin-borrador los crea directo.
+const draftFirst = rules.bugs.draftFirst && !args.includes('--sin-borrador');
 const keys = args.filter((a) => /^[A-Z][A-Z0-9]+-\d+$/.test(a));
 
 const triageFile = path.join(ROOT, 'reports', 'triage', 'triage.json');
@@ -189,10 +198,9 @@ function evidences(runs: Run[], failed: boolean, budget: number): Evidence[] {
     filename: `${f.name}${path.extname(f.path) && !f.name.endsWith(path.extname(f.path)) ? path.extname(f.path) : ''}`,
     contentType: f.contentType,
     data: readFileSync(f.path),
+    path: f.path,
   }));
 }
-
-let bugIssueType: string | undefined;
 
 /** Etiquetas del bug (por caso y por firma del error) y el bug abierto que ya las tenga, si existe. */
 async function openBugFor(story: StoryCoverage, sc: ScenarioCoverage, res: ScenarioResult) {
@@ -208,6 +216,44 @@ async function openBugFor(story: StoryCoverage, sc: ScenarioCoverage, res: Scena
     : [];
   return { label, firma, existing: open.at(0) };
 }
+
+function bugDescription(
+  story: StoryCoverage,
+  sc: ScenarioCoverage,
+  caseKey: string,
+  res: ScenarioResult,
+  ev: Evidence[],
+) {
+  const severity = severityFor(sc.risk.level, sc.critical);
+  const failing = res.runs.filter((r) => r.status === 'failed').map((r) => r.project);
+  const error = res.runs.find((r) => r.error)?.error ?? 'Sin mensaje de error.';
+  const capa = bugLayer({ tags: sc.tags, projects: failing, error });
+  const { preconditions, actions, expected } = splitSteps(sc.steps);
+  const description = [
+    `h3. Resumen`,
+    `El caso "${sc.name}" de ${story.key} falla en ${env}.`,
+    `h3. Clasificación`,
+    `*Severidad:* ${severity} · *Prioridad:* ${priorityFor(severity)} · *Riesgo:* ${sc.risk.level} (${String(sc.risk.score)}) · *Camino crítico:* ${sc.critical ? 'sí' : 'no'}`,
+    `*Capa que falla:* ${capa.layer} (${capa.reason})`,
+    `h3. Ambiente`,
+    `*Ambiente:* ${env} · *Proyectos que fallan:* ${failing.join(', ')} de ${res.runs.map((r) => r.project).join(', ')}${commit ? ` · *Commit:* ${commit}` : ''}`,
+    `h3. Trazabilidad`,
+    `*Historia:* ${story.key} · *Criterios:* ${sc.acs.join(', ')} · *Caso:* ${caseKey} · *Técnica:* ${sc.techniques.join(', ') || '-'}`,
+    `h3. Precondiciones`,
+    ...(preconditions.length ? preconditions.map((p) => `* ${p}`) : ['* (ninguna)']),
+    `h3. Pasos para reproducir`,
+    ...actions.map((a, i) => `${String(i + 1)}. ${a}`),
+    `h3. Resultado esperado`,
+    ...expected.map((e) => `* ${e}`),
+    `h3. Resultado obtenido`,
+    `{noformat}\n${error}\n{noformat}`,
+    `h3. Evidencia`,
+    `Adjunta: captura${ev.some((e) => e.contentType.includes('zip')) ? ', trace (ábrelo en trace.playwright.dev)' : ''}${ev.some((e) => e.contentType.startsWith('video/')) ? ', video' : ''} y logs.${runUrl ? ` Reporte Allure y HTML: [GitHub Actions|${runUrl}].` : ''}`,
+    '_Creado por qalidai-tests. Se reutiliza mientras siga abierto._',
+  ].join('\n');
+  return { severity, failing, capa, description };
+}
+
 async function ensureBug(
   story: StoryCoverage,
   sc: ScenarioCoverage,
@@ -215,86 +261,63 @@ async function ensureBug(
   res: ScenarioResult,
   ev: Evidence[],
 ) {
-  if (!jira || !rules.bugs.enabled) return undefined;
-  if (!bugIssueType) {
-    const types = await jira.issueTypes(project);
-    bugIssueType = rules.bugs.issueTypes.find((t) => types.includes(t)) ?? rules.bugs.fallbackIssueType;
-  }
+  if (!rules.bugs.enabled) return undefined;
   const { label, firma, existing } = await openBugFor(story, sc, res);
-  const failing = res.runs.filter((r) => r.status === 'failed').map((r) => r.project);
-  if (existing) {
+  const { severity, failing, capa, description } = bugDescription(story, sc, caseKey, res, ev);
+  if (jira && existing) {
     await jira.request('POST', `/rest/api/2/issue/${existing.key}/comment`, {
       body: `Volvió a fallar en *${env}* (${failing.join(', ')}): "${sc.name}"${runUrl ? ` · [ejecución|${runUrl}]` : ''}.`,
     });
     return existing.key;
   }
-  const severity = severityFor(sc.risk.level, sc.critical);
-  const { preconditions, actions, expected } = splitSteps(sc.steps);
-  const error = res.runs.find((r) => r.error)?.error ?? 'Sin mensaje de error.';
-  const fields = {
-    project: { key: project },
-    issuetype: { name: bugIssueType },
-    summary: `[Falla automatizada] ${story.key} · ${sc.name}`.slice(0, 255),
-    labels: [
-      rules.bugs.label,
-      label,
-      ...(firma ? [firma] : []),
-      `env-${env}`,
-      `risk-${sc.risk.level}`,
-      `severidad-${severity.toLowerCase()}`,
-    ],
-    description: [
-      `h3. Resumen`,
-      `El caso "${sc.name}" de ${story.key} falla en ${env}.`,
-      `h3. Clasificación`,
-      `*Severidad:* ${severity} · *Prioridad:* ${priorityFor(severity)} · *Riesgo:* ${sc.risk.level} (${String(sc.risk.score)}) · *Camino crítico:* ${sc.critical ? 'sí' : 'no'}`,
-      `h3. Ambiente`,
-      `*Ambiente:* ${env} · *Proyectos que fallan:* ${failing.join(', ')} de ${res.runs.map((r) => r.project).join(', ')}${commit ? ` · *Commit:* ${commit}` : ''}`,
-      `h3. Trazabilidad`,
-      `*Historia:* ${story.key} · *Criterios:* ${sc.acs.join(', ')} · *Caso:* ${caseKey} · *Técnica:* ${sc.techniques.join(', ') || '-'}`,
-      `h3. Precondiciones`,
-      ...(preconditions.length ? preconditions.map((p) => `* ${p}`) : ['* (ninguna)']),
-      `h3. Pasos para reproducir`,
-      ...actions.map((a, i) => `${String(i + 1)}. ${a}`),
-      `h3. Resultado esperado`,
-      ...expected.map((e) => `* ${e}`),
-      `h3. Resultado obtenido`,
-      `{noformat}\n${error}\n{noformat}`,
-      `h3. Evidencia`,
-      `Adjunta: captura${ev.some((e) => e.contentType.includes('zip')) ? ', trace (ábrelo en trace.playwright.dev)' : ''}${ev.some((e) => e.contentType.startsWith('video/')) ? ', video' : ''} y logs.${runUrl ? ` Reporte Allure y HTML: [GitHub Actions|${runUrl}].` : ''}`,
-      '_Creado automáticamente por qalidai-tests. Se reutiliza mientras siga abierto._',
-    ].join('\n'),
-  };
-  let created: { key: string };
-  try {
-    created = await jira.request<{ key: string }>('POST', '/rest/api/2/issue', {
-      fields: { ...fields, priority: { name: priorityFor(severity) } },
+  const labels = [
+    rules.bugs.label,
+    label,
+    ...(firma ? [firma] : []),
+    `env-${env}`,
+    `risk-${sc.risk.level}`,
+    `severidad-${severity.toLowerCase()}`,
+    `capa-${capa.layer}`,
+  ];
+  const summary = `[Falla automatizada] ${story.key} · ${sc.name}`;
+  // Borrador primero: el bug queda en reports/bugs/borradores.json hasta que una persona lo apruebe.
+  if (draftFirst) {
+    const now = new Date().toISOString();
+    addDraft({
+      id: label,
+      origin: 'ejecucion',
+      status: 'borrador',
+      createdAt: now,
+      updatedAt: now,
+      story: story.key,
+      scenario: sc.name,
+      caseKey,
+      layer: capa.layer,
+      layerReason: capa.reason,
+      severity,
+      priority: priorityFor(severity),
+      summary,
+      description,
+      labels,
+      links: [story.key, caseKey],
+      evidence: ev.map((e) => ({ name: e.filename, path: e.path, contentType: e.contentType })),
+      runUrl,
+      occurrences: 1,
     });
-  } catch {
-    created = await jira.request<{ key: string }>('POST', '/rest/api/2/issue', { fields });
+    console.log(`  Borrador de bug ${label} (${severity}, capa ${capa.layer}): ${sc.name}`);
+    return `borrador:${label}`;
   }
-  for (const other of [story.key, caseKey]) {
-    if (other.startsWith('(')) continue;
-    await jira
-      .request('POST', '/rest/api/2/issueLink', {
-        type: { name: rules.bugs.linkType },
-        inwardIssue: { key: created.key },
-        outwardIssue: { key: other },
-      })
-      .catch((e: unknown) => {
-        console.warn(`No se pudo enlazar ${created.key} con ${other}: ${String(e)}`);
-      });
-  }
-  await jira
-    .attach(
-      created.key,
-      ev.map((e) => ({ name: e.filename, data: e.data, contentType: e.contentType })),
-    )
-    .catch((e: unknown) => {
-      console.warn(`No se pudo adjuntar la evidencia a ${created.key}: ${String(e)}`);
-    });
-  console.log(`  Bug ${created.key} (${severity}) creado: ${sc.name}`);
-  return created.key;
+  if (!jira) return undefined;
+  const key = await createBug(jira, {
+    summary,
+    description,
+    labels,
+    priority: priorityFor(severity),
+    links: [story.key, caseKey],
+    evidence: ev.map((e) => ({ name: e.filename, data: e.data, contentType: e.contentType })),
+  });
+  console.log(`  Bug ${key} (${severity}) creado: ${sc.name}`);
+  return key;
 }
 
 const icon: Record<Status, string> = {
