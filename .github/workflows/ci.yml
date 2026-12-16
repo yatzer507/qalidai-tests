@@ -70,7 +70,7 @@ jobs:
       perf: ${{ steps.matrix.outputs.perf }}
       grep: ${{ steps.afectadas.outputs.grep }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
@@ -146,7 +146,7 @@ jobs:
       matrix:
         project: ${{ fromJSON(needs.quality.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - uses: ./.github/actions/setup
@@ -204,7 +204,7 @@ jobs:
     if: ${{ needs.quality.outputs.perf == 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: grafana/setup-k6-action@v1
         with:
           k6-version: '2.4.0'
@@ -243,7 +243,7 @@ jobs:
     needs: quality
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Escaneo pasivo con ZAP baseline
         run: |
           mkdir -p reports/zap
@@ -285,7 +285,7 @@ jobs:
     outputs:
       heal: ${{ steps.triage.outputs.heal }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v4
         with:
@@ -410,7 +410,7 @@ jobs:
     env:
       BRANCH: qa/autoreparacion-${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup

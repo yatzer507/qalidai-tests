@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Validar entrada
         run: echo "$PR_NUMBER" | grep -qE '^[0-9]+$' || { echo "Número de PR inválido"; exit 1; }
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: refs/pull/${{ env.PR_NUMBER }}/head
           fetch-depth: 0
