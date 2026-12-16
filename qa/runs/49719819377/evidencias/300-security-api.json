@@ -1,0 +1,11 @@
+[
+  {
+    "method": "GET",
+    "url": "https://dummyjson.com/auth/me",
+    "status": 401,
+    "durationMs": 242,
+    "response": {
+      "message": "Access Token is required"
+    }
+  }
+]

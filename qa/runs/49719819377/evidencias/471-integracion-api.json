@@ -1,0 +1,70 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 28,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 28,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 201,
+    "durationMs": 1,
+    "response": {
+      "id": 1,
+      "userId": 2,
+      "status": "pagada",
+      "total": 15.99,
+      "currency": "USD",
+      "cardLast4": "4242",
+      "note": null,
+      "lines": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "unitPrice": 15.99
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/orders/1/receipt",
+    "status": 200,
+    "durationMs": 0,
+    "response": {
+      "orderId": 1,
+      "total": "$15.99",
+      "createdAt": "Dec 13, 2026, 10:30 PM"
+    }
+  }
+]

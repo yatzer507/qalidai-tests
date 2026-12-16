@@ -1,0 +1,61 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 29,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4000002500003155"
+    },
+    "status": 201,
+    "durationMs": 1,
+    "response": {
+      "id": 1,
+      "userId": 1,
+      "status": "pendiente_autenticacion",
+      "total": 15.99,
+      "currency": "USD",
+      "cardLast4": "3155",
+      "note": null,
+      "lines": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "unitPrice": 15.99
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/webhooks/payments",
+    "request": {
+      "eventId": "evt_f7c7fe40-a2fe-4df1-9784-b04acbf9306a",
+      "type": "payment.succeeded",
+      "chargeId": "ch_03a322c5cccd4519"
+    },
+    "status": 401,
+    "durationMs": 0,
+    "response": {
+      "error": "firma_invalida",
+      "message": "Firma del webhook inválida"
+    }
+  }
+]

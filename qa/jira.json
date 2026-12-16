@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T03:34:03.787Z",
+  "generatedAt": "2026-12-16T04:42:36.641Z",
   "stories": [
     {
       "story": "SCRUM-6",
@@ -61,6 +61,7 @@
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
+            "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
           ]
@@ -89,6 +90,7 @@
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
+            "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
           ]
@@ -117,6 +119,7 @@
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
+            "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
           ]
@@ -150,6 +153,8 @@
             "ui-chromium-red.log",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
+            "ui-firefox-red.log",
+            "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log",
             "ui-webkit-consola.log",
@@ -794,7 +799,6 @@
           "status": "passed",
           "evidences": [
             "ui-chromium-screenshot.png",
-            "ui-firefox-screenshot.png",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
             "ui-firefox-red.log",
@@ -3149,7 +3153,8 @@
           "status": "passed",
           "evidences": [
             "a11y-screenshot.png",
-            "a11y-consola.log"
+            "a11y-consola.log",
+            "a11y-red.log"
           ]
         },
         {

@@ -1,0 +1,103 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 30,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 503,
+    "durationMs": 0,
+    "response": {
+      "error": "pasarela_no_disponible",
+      "message": "El pago no está disponible en este momento. Intenta de nuevo en unos minutos."
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 503,
+    "durationMs": 0,
+    "response": {
+      "error": "pasarela_no_disponible",
+      "message": "El pago no está disponible en este momento. Intenta de nuevo en unos minutos."
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 503,
+    "durationMs": 1,
+    "response": {
+      "error": "pasarela_no_disponible",
+      "message": "El pago no está disponible en este momento. Intenta de nuevo en unos minutos."
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 201,
+    "durationMs": 1,
+    "response": {
+      "id": 4,
+      "userId": 1,
+      "status": "pagada",
+      "total": 15.99,
+      "currency": "USD",
+      "cardLast4": "4242",
+      "note": null,
+      "lines": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "unitPrice": 15.99
+        }
+      ]
+    }
+  }
+]
