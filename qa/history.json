@@ -1,5 +1,267 @@
 [
   {
+    "id": "49888318951",
+    "date": "2026-12-16T19:58:15.156Z",
+    "event": "schedule",
+    "environment": "qa",
+    "projects": "all",
+    "grep": "",
+    "sha": "82bbea9",
+    "url": "https://github.com/yatzer507/qalidai-tests/actions/runs/49888318951",
+    "totals": {
+      "passed": 234,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 1
+    },
+    "coverage": {
+      "stories": 17,
+      "errors": 0,
+      "warnings": 1,
+      "acTotal": 86,
+      "acCovered": 86,
+      "acAutomated": 85,
+      "coveragePct": 100,
+      "automationPct": 98.8,
+      "riskCoveredPct": 100,
+      "riskAutomatedPct": 99.7,
+      "happy": 70,
+      "unhappy": 49,
+      "boundary": 25,
+      "techniques": {
+        "equivalence": 27,
+        "boundary": 25,
+        "decision-table": 6,
+        "state-transition": 16,
+        "use-case": 12,
+        "error-guessing": 21,
+        "checklist": 11,
+        "exploratory": 1
+      },
+      "automatedScenarios": 118,
+      "manualScenarios": 1,
+      "automatedCases": 163
+    },
+    "jira": {
+      "cases": 119,
+      "manual": 1,
+      "manualPending": 1,
+      "bugs": 0
+    },
+    "stories": [
+      {
+        "key": "SCRUM-6",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-7",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-8",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-9",
+        "status": "passed",
+        "riskMitigatedPct": 80
+      },
+      {
+        "key": "SCRUM-10",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-11",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-40",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-58",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-68",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-69",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-70",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-71",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-72",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-73",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-74",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-75",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      },
+      {
+        "key": "SCRUM-76",
+        "status": "passed",
+        "riskMitigatedPct": 100
+      }
+    ],
+    "scenarios": {
+      "SCRUM-6::Iniciar sesión con credenciales válidas": "passed",
+      "SCRUM-6::Rechazar una contraseña incorrecta": "passed",
+      "SCRUM-6::El usuario distingue mayúsculas y minúsculas": "passed",
+      "SCRUM-6::Impedir el acceso a un usuario bloqueado": "passed",
+      "SCRUM-6::Indicar el campo obligatorio vacío: <caso>": "passed",
+      "SCRUM-6::Cerrar sesión y no volver al catálogo con el botón atrás": "passed",
+      "SCRUM-6::La página de inicio de sesión cumple WCAG 2.1 AA": "passed",
+      "SCRUM-6::La página de inicio de sesión mantiene su diseño aprobado": "passed",
+      "SCRUM-7::Agregar todos los productos del catálogo": "passed",
+      "SCRUM-7::Quitar un producto del carrito": "passed",
+      "SCRUM-7::Ver nombre, cantidad y precio de cada producto": "passed",
+      "SCRUM-7::El carrito se mantiene al navegar": "passed",
+      "SCRUM-7::Sin productos no se muestra contador": "passed",
+      "SCRUM-7::Agregar un producto al carrito desde el <origen>": "passed",
+      "SCRUM-8::Pasar al resumen con datos válidos": "passed",
+      "SCRUM-8::Exigir los datos obligatorios: <caso>": "passed",
+      "SCRUM-8::Calcular subtotal, impuesto y total": "passed",
+      "SCRUM-8::Finalizar la compra": "passed",
+      "SCRUM-8::Cancelar en el resumen conserva el carrito": "passed",
+      "SCRUM-8::El formulario de checkout cumple WCAG 2.1 AA": "passed",
+      "SCRUM-9::Ordenar por <criterio> <sentido>": "passed",
+      "SCRUM-9::Revisar la experiencia de ordenamiento en móviles": "manual",
+      "SCRUM-9::El catálogo ordenado por precio mantiene su diseño aprobado": "passed",
+      "SCRUM-9::Los extremos de precio quedan en los bordes al ordenar <sentido>": "passed",
+      "SCRUM-9::Cambiar el orden dos veces seguidas deja el último orden elegido": "passed",
+      "SCRUM-10::Listar productos con el contrato acordado": "passed",
+      "SCRUM-10::Respetar la paginación: página <pagina>": "passed",
+      "SCRUM-10::Paginación en los valores límite: <pagina>": "passed",
+      "SCRUM-10::Buscar productos por texto: <termino>": "passed",
+      "SCRUM-10::Pedir un producto inexistente": "passed",
+      "SCRUM-10::Obtener un token con credenciales válidas": "passed",
+      "SCRUM-10::Rechazar credenciales inválidas en la API": "passed",
+      "SCRUM-10::Mantener el p95 bajo carga": "passed",
+      "SCRUM-11::Ver nombre, precio y descripción del producto": "passed",
+      "SCRUM-11::Volver al catálogo conserva el carrito": "passed",
+      "SCRUM-11::Abrir un producto que no existe": "passed",
+      "SCRUM-11::Agregar un producto al carrito desde el <origen>": "passed",
+      "SCRUM-40::Listar carritos con el contrato acordado": "passed",
+      "SCRUM-40::Los totales de un carrito existente son consistentes": "passed",
+      "SCRUM-40::Pedir un carrito que no existe": "passed",
+      "SCRUM-40::Pedir un carrito con un id no numérico": "passed",
+      "SCRUM-40::Listar los carritos de un usuario que tiene carritos": "passed",
+      "SCRUM-40::Un usuario sin carritos recibe una lista vacía": "skipped",
+      "SCRUM-40::Crear un carrito con productos válidos": "passed",
+      "SCRUM-40::Rechazar un carrito sin usuario": "passed",
+      "SCRUM-40::Mantener el p95 del detalle de carrito bajo carga": "passed",
+      "SCRUM-58::Consultar el usuario actual sin token se rechaza": "passed",
+      "SCRUM-58::Un token mal formado se rechaza": "passed",
+      "SCRUM-58::El inicio de sesión fallido no revela si el usuario existe (<caso>)": "passed",
+      "SCRUM-58::Con un token válido la API devuelve al mismo usuario": "passed",
+      "SCRUM-58::Abrir el catálogo sin sesión lleva al inicio de sesión": "passed",
+      "SCRUM-68::La orden confirmada por la API queda igual en la base de datos": "passed",
+      "SCRUM-68::La base de datos rechaza un registro inválido: <caso>": "passed",
+      "SCRUM-68::La base de datos acepta una línea con la cantidad mínima de 1": "passed",
+      "SCRUM-68::Si la pasarela de pago falla durante la orden no queda nada a medias": "passed",
+      "SCRUM-68::Dos compras simultáneas de la última unidad confirman solo una": "passed",
+      "SCRUM-68::Revertir y volver a aplicar la última migración conserva las órdenes": "passed",
+      "SCRUM-68::Aplicar las migraciones dos veces no cambia nada": "passed",
+      "SCRUM-68::Restaurar un respaldo deja exactamente las órdenes del momento del respaldo": "passed",
+      "SCRUM-68::La contraseña se guarda con hash y de la tarjeta solo los últimos 4 dígitos": "passed",
+      "SCRUM-69::La respuesta de <operacion> cumple la especificación OpenAPI": "passed",
+      "SCRUM-69::Una orden con la cantidad máxima permitida cumple el contrato": "passed",
+      "SCRUM-69::El error de <operacion> también cumple la especificación": "passed",
+      "SCRUM-69::Un cambio que rompe el contrato se detecta: <cambio>": "passed",
+      "SCRUM-69::Agregar un campo opcional a la respuesta no rompe el contrato": "passed",
+      "SCRUM-69::El proveedor cumple todas las interacciones que espera la tienda web": "passed",
+      "SCRUM-69::Una interacción que el proveedor no cumple se reporta como fallida": "passed",
+      "SCRUM-70::Un cliente no puede ver la orden de otro cliente": "passed",
+      "SCRUM-70::Un cliente no puede cancelar la orden de otro cliente": "passed",
+      "SCRUM-70::El dueño sí puede ver su propia orden": "passed",
+      "SCRUM-70::Un cliente recibe 403 en la lista de usuarios de administración": "passed",
+      "SCRUM-70::Un administrador sí puede ver la lista de usuarios": "passed",
+      "SCRUM-70::La API ignora precio, estado y rol enviados por el cliente": "passed",
+      "SCRUM-70::Se rechaza una cantidad fuera de rango: <cantidad>": "passed",
+      "SCRUM-70::Se acepta la cantidad en el límite del rango: <cantidad>": "passed",
+      "SCRUM-70::Una entrada maliciosa se guarda como texto y vuelve escapada: <entrada>": "passed",
+      "SCRUM-70::Un token inválido se rechaza: <token>": "passed",
+      "SCRUM-70::Límite de intentos de inicio de sesión: intento <intento>": "passed",
+      "SCRUM-70::Las respuestas llevan las cabeceras de seguridad": "passed",
+      "SCRUM-70::Un error no expone trazas internas": "passed",
+      "SCRUM-71::Un timeout de la pasarela se reintenta y se cobra una sola vez": "passed",
+      "SCRUM-71::Tras 3 fallos seguidos el circuito se abre y responde 503 de inmediato": "passed",
+      "SCRUM-71::Con 2 fallos seguidos el circuito sigue cerrado": "passed",
+      "SCRUM-71::Pasado el enfriamiento el circuito deja pasar la compra": "passed",
+      "SCRUM-71::Si falla el correo la orden se confirma y el correo queda pendiente": "passed",
+      "SCRUM-71::Al recuperarse el correo el pendiente llega al cliente": "passed",
+      "SCRUM-71::Con la base de datos caída la API responde 503 con un mensaje amable": "passed",
+      "SCRUM-72::Confirmar una orden publica el evento order.created": "passed",
+      "SCRUM-72::Un evento entregado dos veces se procesa una sola vez": "passed",
+      "SCRUM-72::Un mensaje inválido va a la cola de mensajes muertos sin bloquear a los demás": "passed",
+      "SCRUM-72::Un evento que falla 2 veces y luego funciona no va a la cola de mensajes muertos": "passed",
+      "SCRUM-72::La orden pasa a preparando dentro del tiempo límite": "passed",
+      "SCRUM-72::Antes de procesar los eventos la orden sigue pagada": "passed",
+      "SCRUM-73::El cliente recibe la confirmación con número, total y seguimiento, sin datos de tarjeta": "passed",
+      "SCRUM-73::El código de verificación funciona justo antes de vencer": "passed",
+      "SCRUM-73::El código de verificación vencido se rechaza": "passed",
+      "SCRUM-73::El código de verificación no se puede usar dos veces": "passed",
+      "SCRUM-73::Resultado del pago con la tarjeta <tarjeta>": "passed",
+      "SCRUM-73::Pago rechazado con la tarjeta <tarjeta>": "passed",
+      "SCRUM-73::Reembolso válido: <caso>": "passed",
+      "SCRUM-73::No se puede reembolsar más de lo cobrado": "passed",
+      "SCRUM-73::Un webhook de pago con firma inválida se rechaza": "passed",
+      "SCRUM-73::Un webhook repetido no cambia la orden dos veces": "passed",
+      "SCRUM-74::Una orden deja una traza con API, base de datos, pago y cola bajo el mismo trace id": "passed",
+      "SCRUM-74::Un traceparent mal formado no se propaga y se crea una traza nueva": "passed",
+      "SCRUM-74::Los logs son JSON con nivel, trace id y evento": "passed",
+      "SCRUM-74::Los logs no contienen datos personales": "passed",
+      "SCRUM-74::Un pago fallido queda registrado con nivel error y el trace id de la orden": "passed",
+      "SCRUM-74::Alerta de tasa de errores con <errores> errores en 100 peticiones": "passed",
+      "SCRUM-75::El total del recibo usa el formato regional de <cliente>": "passed",
+      "SCRUM-75::La fecha del recibo está en la zona horaria de <cliente>": "passed",
+      "SCRUM-75::Un nombre con caracteres especiales se guarda sin alterar: <nombre>": "passed",
+      "SCRUM-75::Ordenar por nombre respeta acentos y la Ñ": "passed",
+      "SCRUM-75::El correo de confirmación llega en el idioma de <cliente>": "passed",
+      "SCRUM-75::Un cliente con un idioma sin traducción recibe el correo en español": "passed",
+      "SCRUM-76::Iniciar sesión usando solo el teclado": "passed",
+      "SCRUM-76::Con el teclado y una contraseña incorrecta se muestra el error": "passed",
+      "SCRUM-76::El foco sigue el orden usuario, contraseña y botón": "passed",
+      "SCRUM-76::La pantalla de inicio de sesión cumple WCAG 2.2 AA": "passed"
+    },
+    "perf": {
+      "SCRUM-10": 106,
+      "SCRUM-40": 108
+    }
+  },
+  {
     "id": "49719819377",
     "date": "2026-12-16T04:42:39.702Z",
     "event": "schedule",

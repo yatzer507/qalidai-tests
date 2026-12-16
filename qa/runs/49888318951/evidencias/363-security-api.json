@@ -1,0 +1,34 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 24,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "TAZ-002",
+          "quantity": 11
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 400,
+    "durationMs": 0,
+    "response": {
+      "error": "cantidad_invalida",
+      "message": "La cantidad debe estar entre 1 y 10"
+    }
+  }
+]
