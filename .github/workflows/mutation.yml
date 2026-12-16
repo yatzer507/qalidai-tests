@@ -34,7 +34,7 @@ jobs:
               | ($m | map(select(.status == "Survived" or .status == "NoCoverage")) | length) as $alive
               | "| \($k) | \($m | length) | \($alive) | \(if ($m|length) > 0 then ($killed * 100 / ($m | length) | floor) else 0 end) % |"' "$f"
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: mutation
@@ -51,7 +51,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Mutación de sistema
         run: npm run -s mutacion:sistema -- --ui | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: mutacion-sistema

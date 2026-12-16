@@ -37,7 +37,7 @@ jobs:
         run: |
           npm run -s flujo:check
           npm run -s flujo:generar
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flujo
           path: reports/flujo/

@@ -90,7 +90,7 @@ jobs:
         run: npm audit --audit-level=critical
       - name: SBOM (CycloneDX) de las dependencias
         run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom
           path: sbom.cdx.json
@@ -104,7 +104,7 @@ jobs:
           npm run -s contrato:diff -- --base /tmp/contrato-base.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Trazabilidad Jira -> Gherkin y matriz de riesgo
         run: npm run coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: coverage
@@ -186,7 +186,7 @@ jobs:
         run: |
           mkdir -p out/json/${{ matrix.project }}
           [ -f reports/json/results.json ] && mv reports/json/results.json out/json/${{ matrix.project }}/ || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: results-${{ matrix.project }}
@@ -231,7 +231,7 @@ jobs:
           npm run -s perf:compare | tee -a "$GITHUB_STEP_SUMMARY"
           # Resumen crudo para crear o revisar perf/baselines (npm run perf:compare -- --update).
           cat reports/k6/[A-Z]*-[0-9]*.json 2>/dev/null || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: results-perf
@@ -268,7 +268,7 @@ jobs:
           altas=$(jq '[.site[].alerts[] | select(.riskcode == "3")] | length' "$f")
           echo "Alertas altas: $altas"
           if [ "$altas" -gt 0 ]; then exit 1; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: results-zap
@@ -325,7 +325,7 @@ jobs:
           npm run -s release:gate | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Reporte Allure
         run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: qa-report
           path: |
@@ -355,7 +355,7 @@ jobs:
           else
             npm run jira:sync -- --fase ejecucion --solo-bugs | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: jira-sync
@@ -472,7 +472,7 @@ jobs:
           API_TOKEN_JIRA: ${{ secrets.API_TOKEN_JIRA }}
         # El job anterior ya abrió los bugs del triage inicial; aquí solo entran los que el agente confirmó como del producto.
         run: npm run jira:sync -- --fase ejecucion --solo-bugs --solo-reclasificados | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: autoreparacion

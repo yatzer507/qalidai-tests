@@ -194,7 +194,7 @@ jobs:
       - name: Reporte Allure
         if: ${{ env.PHASE == 'automatizacion' && !cancelled() }}
         run: npx allure generate allure-results -o reports/allure || echo "Sin resultados para Allure"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: agente-qa-${{ env.PHASE }}
