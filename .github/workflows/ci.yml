@@ -393,7 +393,7 @@ jobs:
         run: echo "Hay pruebas fallidas (detalle en el resumen y en Jira)" && exit 1
 
   autoreparacion:
-    name: Autorreparación (qa-failure-triager + healer)
+    name: Autorreparación (agt-dgn-failure-triage + healer)
     needs: [report]
     # Regresión programada, o ejecución manual con self_heal, y solo si el triage encontró pruebas rotas.
     if: >-
@@ -429,14 +429,14 @@ jobs:
           git checkout -b "$BRANCH"
       - name: Navegadores
         run: npx playwright install --with-deps
-      - name: Claude Code (qa-failure-triager)
+      - name: Claude Code (agt-dgn-failure-triage)
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
-            Delega en el agente qa-failure-triager. Hay pruebas que fallaron en la regresión del ambiente ${{ env.TEST_ENV }}:
+            Delega en el agente agt-dgn-failure-triage. Hay pruebas que fallaron en la regresión del ambiente ${{ env.TEST_ENV }}:
             el triage inicial está en reports/triage/triage.json y la evidencia en reports/coverage/results.json y test-results/.
-            Confirma la clase de cada fallo, repara las pruebas rotas con playwright-test-healer y deja el informe en
+            Confirma la clase de cada fallo, repara las pruebas rotas con agt-exe-ui-repair y deja el informe en
             reports/agent/triage.md. Trabajas en la rama ${{ env.BRANCH }}: no hagas commit ni push ni publiques en Jira.
             Termina con un resumen en español.
           claude_args: |
@@ -455,7 +455,7 @@ jobs:
           if git diff --cached --quiet; then echo "El agente no cambió pruebas"; echo "number=" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "test(autoreparacion): pruebas reparadas por el agente (ejecución ${GITHUB_RUN_ID})"
           git push -u origin "$BRANCH"
-          body="Regresión del $(date -u +%Y-%m-%d) en **${TEST_ENV}**: pruebas reparadas por qa-failure-triager y el healer.
+          body="Regresión del $(date -u +%Y-%m-%d) en **${TEST_ENV}**: pruebas reparadas por agt-dgn-failure-triage y el healer.
 
           $(cat reports/agent/triage.md 2>/dev/null || cat reports/triage/triage.md)
 
@@ -483,7 +483,7 @@ jobs:
           if-no-files-found: ignore
 
   revision-autoreparacion:
-    name: Revisión del PR (qa-reviewer)
+    name: Revisión del PR (agt-gov-pr-reviewer)
     needs: [autoreparacion]
     if: ${{ needs.autoreparacion.outputs.pr != '' }}
     permissions:

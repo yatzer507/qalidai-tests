@@ -45,16 +45,16 @@ desde _Actions → Agente QA desde Jira → Run workflow_ (eligiendo la fase) o 
 **Fase de diseño**: la HU entra al sprint y está en "Por hacer".
 
 1. `npm run jira:pull` baja la historia a `requirements/<CLAVE>.json`.
-2. El agente **qa-orchestrator** analiza la testabilidad y decide los tipos de prueba (web, mobile, API, a11y, visual, k6).
-3. **qa-test-designer** escribe `features/<CLAVE>-<tema>.feature` con tags, riesgo y manual/automatizado (meta: ≥ 90 %
+2. El agente **agt-ctl-orchestrator** analiza la testabilidad y decide los tipos de prueba (web, mobile, API, a11y, visual, k6).
+3. **agt-dsn-scenario-architect** escribe `features/<CLAVE>-<tema>.feature` con tags, riesgo y manual/automatizado (meta: ≥ 90 %
    automatizado), marcado `@pendiente` porque la funcionalidad aún no existe.
 4. En Jira se crea una subtarea **`[Caso]`** por escenario y se abre el PR de la rama `qa/<clave>`.
 
 **Fase de automatización**: la HU pasa a "Control de calidad".
 
-1. **playwright-test-planner / generator** verifican los selectores en el ambiente de QA.
-2. **qa-step-implementer** escribe pasos y page objects; para `@perf`, un script k6 en `perf/`. Se quita `@pendiente`.
-3. **playwright-test-healer** repara lo que falle por la prueba. `npm run check` valida todo.
+1. **agt-exe-ui-planner / generator** verifican los selectores en el ambiente de QA.
+2. **agt-exe-ui-step-engineer** escribe pasos y page objects; para `@perf`, un script k6 en `perf/`. Se quita `@pendiente`.
+3. **agt-exe-ui-repair** repara lo que falle por la prueba. `npm run check` valida todo.
 4. El workflow ejecuta las pruebas de la historia en QA y actualiza Jira: estado de cada `[Caso]`, subtarea **`[Ejecución]`**
    con la evidencia, **bugs** de lo que falló y el comentario de cobertura. El PR queda listo para revisar.
 

@@ -414,3 +414,61 @@ aside.drawer .close {
     transition: none !important;
   }
 }
+
+/* Capas de la convención de nombres */
+.squads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  align-items: start;
+  max-width: 1240px;
+  margin: 14px auto 6px;
+  padding: 0 20px;
+}
+.squad {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--c, var(--ink));
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 12px;
+}
+.squad h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.squad p {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.member {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+.member.skill {
+  border-style: dashed;
+}
+.member:hover:not(:disabled),
+.member:focus-visible {
+  border-color: var(--c, var(--ink));
+  outline: none;
+  box-shadow: 0 0 0 2px var(--c, var(--focus));
+}
+.member:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tag.skill {
+  border-style: dashed;
+}

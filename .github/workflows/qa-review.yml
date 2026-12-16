@@ -1,9 +1,9 @@
-# Revisión automática (qa-reviewer) de un PR de pruebas antes de la revisión humana.
+# Revisión automática (agt-gov-pr-reviewer) de un PR de pruebas antes de la revisión humana.
 # - La llaman el agente QA (generate-from-jira.yml) y la autorreparación (ci.yml) con el número del PR que abrieron:
 #   los PR creados con el token de Actions no disparan eventos pull_request, por eso se llama directo.
 # - En PRs de personas: agrega la etiqueta "revision-ia" o lánzala a mano con el número del PR.
 # Solo comenta: nunca aprueba, pide cambios bloqueantes ni fusiona. Secret: ANTHROPIC_API_KEY.
-name: Revisión QA (qa-reviewer)
+name: Revisión QA (agt-gov-pr-reviewer)
 
 on:
   workflow_call:
@@ -52,7 +52,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ env.PR_NUMBER }}
 
-            Delega en el agente qa-reviewer la revisión de este PR (la rama del PR ya está en el directorio de trabajo).
+            Delega en el agente agt-gov-pr-reviewer la revisión de este PR (la rama del PR ya está en el directorio de trabajo).
             Publica los hallazgos con `gh pr comment ${{ env.PR_NUMBER }} --body-file <archivo>` en un solo comentario.
             No apruebes, no pidas cambios bloqueantes, no hagas commit ni push.
           claude_args: |

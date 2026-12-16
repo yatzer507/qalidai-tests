@@ -19,7 +19,7 @@
     "test-results/**",
     "allure-results/**",
     ".features-gen/**",
-    ".claude/agents/playwright-test-*.md",
+    ".claude/agents/agt-exe-ui-{planner,synthesizer,repair}.md",
     ".claude/skills/k6-*/**",
   ],
 }

@@ -1,6 +1,6 @@
 /**
  * Compara el resumen de una corrida de k6 (reports/k6/<HISTORIA>.json, lo escribe handleSummary) con su línea base
- * versionada (perf/baselines/<HISTORIA>.json). Lo usan `npm run perf:compare` y el agente qa-perf-engineer.
+ * versionada (perf/baselines/<HISTORIA>.json). Lo usan `npm run perf:compare` y el agente agt-exe-svc-performance.
  */
 export interface PerfSummary {
   story: string;

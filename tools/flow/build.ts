@@ -7,7 +7,7 @@ import { flowHtml, flowModel } from './generate';
  * Flujo del agente de QA (config/flujo-qa.json) cruzado con el repo.
  *
  *   npm run flujo:generar   reports/flujo/flujo.html (interactivo, autocontenido) y flujo.json
- *   npm run flujo:check     falla si un agente o skill qa-* no está en el flujo o el flujo nombra algo inexistente
+ *   npm run flujo:check     falla si un agente o skill propio no cumple la convención y tiene paso, o el flujo nombra algo inexistente
  *
  * El CI publica ambos archivos en la rama dashboard-data (qa/flujo.html y qa/flujo.json): el dashboard los muestra
  * en la vista "Flujo QA" y siempre reflejan lo último que llegó a main.
@@ -19,7 +19,7 @@ if (process.argv.includes('--check')) {
   console.log(
     errors
       ? `Flujo: ${String(errors)} error(es)`
-      : `Flujo OK: ${String(model.stats.pasos)} pasos, ${String(model.stats.agentes)} agentes, ${String(model.stats.skills)} skills, ${String(model.stats.scripts)} scripts`,
+      : `Flujo OK: ${String(model.stats.pasos)} pasos, ${String(model.capas.length)} capas, ${String(model.stats.agentes)} agentes, ${String(model.stats.skills)} skills, ${String(model.stats.scripts)} scripts`,
   );
   process.exit(errors ? 1 : 0);
 }

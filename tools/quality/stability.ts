@@ -70,7 +70,7 @@ const md = [
     : 'Sin escenarios inestables.',
   '',
   newOnes.length
-    ? `Pon \`@flaky\` en ${String(newOnes.length)} escenario(s) nuevo(s) y abre su reparación (qa-failure-triager).`
+    ? `Pon \`@flaky\` en ${String(newOnes.length)} escenario(s) nuevo(s) y abre su reparación (agt-dgn-failure-triage).`
     : '',
 ].join('\n');
 writeFileSync(path.join(outDir, 'estabilidad.md'), `${md}\n`);

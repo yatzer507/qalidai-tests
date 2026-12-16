@@ -17,7 +17,7 @@ import type { Finding } from '../lib/knowledge';
 import { ROOT } from '../lib/rules';
 
 /**
- * Recorre las pantallas de la app por rol para construir la línea base (skill qa-baseline-crawl).
+ * Recorre las pantallas de la app por rol para construir la línea base (skill skl-kbs-ui-crawl).
  *
  *   npm run baseline:crawl -- --rol estandar        un rol (config/linea-base.json → crawl.roles)
  *   npm run baseline:crawl -- --rol estandar --reanudar   sigue donde quedó (reports/conocimiento/crawl-estado-<rol>.json)

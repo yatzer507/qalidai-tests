@@ -6,7 +6,7 @@ import { ROOT } from '../lib/rules';
 import { digestFile, screens } from './screens';
 
 /**
- * Lee el diseño (Figma o el mock) y lo guarda como digest de texto en tres capas (skill qa-design-ingest):
+ * Lee el diseño (Figma o el mock) y lo guarda como digest de texto en tres capas (skill skl-dsn-design-extract):
  *
  *   npm run design:ingest [-- login inventario]
  *

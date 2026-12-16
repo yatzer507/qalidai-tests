@@ -1,7 +1,7 @@
 import type { Finding } from './knowledge';
 
 /**
- * Lectura de solo lectura del backend para la línea base (qa-baseline-code-api): OpenAPI, colecciones de Postman y
+ * Lectura de solo lectura del backend para la línea base (skl-kbs-api-sourcemap): OpenAPI, colecciones de Postman y
  * rutas declaradas en el código (Express, Fastify, NestJS, Spring, FastAPI, Flask y mapas "METODO /ruta"). Sirve
  * para las reglas que la interfaz no muestra: endpoints sin documentar, documentados sin implementar, códigos de error.
  */

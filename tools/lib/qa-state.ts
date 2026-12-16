@@ -1,5 +1,5 @@
 /**
- * Estado de la sesión del agente de QA (skill qa-resume): el repo es la memoria. estado/STATE.json guarda dónde quedó
+ * Estado de la sesión del agente de QA (skill skl-ctl-session-resume): el repo es la memoria. estado/STATE.json guarda dónde quedó
  * cada historia y qué sigue; estado/HANDOFF.md lo cuenta para una persona. Al retomar nunca se confía en la sesión
  * anterior: se compara con el repo de hoy y se revalida el entorno.
  */

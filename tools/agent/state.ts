@@ -10,7 +10,7 @@ import { loadRequirements } from '../lib/requirements';
 import { ROOT } from '../lib/rules';
 
 /**
- * Estado de la sesión del agente (skill qa-resume). El repo es la memoria: estado/STATE.json y estado/HANDOFF.md.
+ * Estado de la sesión del agente (skill skl-ctl-session-resume). El repo es la memoria: estado/STATE.json y estado/HANDOFF.md.
  *
  *   npm run qa:estado -- --resumen "Diseñé SCRUM-7" --siguiente "Implementar pasos de SCRUM-7" [--nota "..."]
  *       Guarda el estado al terminar una sesión (los --siguiente reemplazan la lista; las notas se acumulan).

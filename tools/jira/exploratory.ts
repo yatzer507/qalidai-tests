@@ -9,7 +9,7 @@ import { JiraClient, jiraConfig } from './client';
  *
  *   npm run jira:exploracion -- SCRUM-11 --sesion reports/exploratorio/SCRUM-11-sesion-1.md [--dry-run]
  *
- * Los bugs no se abren aquí: el agente qa-exploratory los reproduce y los deja para jira:sync o una persona.
+ * Los bugs no se abren aquí: el agente agt-exe-ui-exploratory los reproduce y los deja para jira:sync o una persona.
  * Sin credenciales de Jira (o con --dry-run) solo escribe reports/jira/<CLAVE>-exploracion.txt.
  */
 const args = process.argv.slice(2);

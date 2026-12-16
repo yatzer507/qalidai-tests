@@ -12,7 +12,7 @@ import {
 import { ROOT } from '../lib/rules';
 
 /**
- * Lee, en solo lectura, contratos OpenAPI, colecciones de Postman y el código del backend (skill qa-baseline-code-api).
+ * Lee, en solo lectura, contratos OpenAPI, colecciones de Postman y el código del backend (skill skl-kbs-api-sourcemap).
  *
  *   npm run baseline:codigo                       carpetas de config/linea-base.json → codigo
  *   BACKEND_DIR=../mi-backend npm run baseline:codigo   suma el repo del backend (nunca se modifica)

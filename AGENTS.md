@@ -74,46 +74,46 @@ Primera vez en un tablero nuevo: `npm run qa:init` (credenciales + tablero) y `n
 
 Los playbooks son Markdown en `.claude/agents/`; en Claude Code son subagentes.
 
-- `qa-orchestrator`: lleva una historia de punta a punta (decide tipos, delega, ejecuta, repara, informa en `reports/agent/`).
-- `qa-test-designer`: historia → `.feature` con tags, técnica ISTQB, riesgo y decisión manual/automatizado.
-- `playwright-test-planner` / `playwright-test-generator` / `playwright-test-healer`: exploran la app con el navegador (MCP `playwright-test`), verifican selectores y reparan pruebas.
-- `qa-step-implementer`: convierte lo verificado por el generator en pasos y page objects reutilizables.
-- `qa-api-tester`: escenarios `@api` (contrato zod, errores 4xx, límites, autenticación); sondea con `npm run api:probe`.
-- `qa-perf-engineer`: k6 desde los criterios (modelo de carga, thresholds, `handleSummary`) y `npm run perf:compare` contra
+- `agt-ctl-orchestrator`: lleva una historia de punta a punta (decide tipos, delega, ejecuta, repara, informa en `reports/agent/`).
+- `agt-dsn-scenario-architect`: historia → `.feature` con tags, técnica ISTQB, riesgo y decisión manual/automatizado.
+- `agt-exe-ui-planner` / `agt-exe-ui-synthesizer` / `agt-exe-ui-repair`: exploran la app con el navegador (MCP `playwright-test`), verifican selectores y reparan pruebas.
+- `agt-exe-ui-step-engineer`: convierte lo verificado por el generator en pasos y page objects reutilizables.
+- `agt-exe-svc-api`: escenarios `@api` (contrato zod, errores 4xx, límites, autenticación); sondea con `npm run api:probe`.
+- `agt-exe-svc-performance`: k6 desde los criterios (modelo de carga, thresholds, `handleSummary`) y `npm run perf:compare` contra
   `perf/baselines/`. Usa el servidor MCP `k6` (`k6 x mcp`) y las skills de `k6 x agent init claude-code`.
-- `qa-security-tester`: escenarios `@security` (sin token, token inválido, credenciales, páginas protegidas, datos de más)
+- `agt-exe-svc-security`: escenarios `@security` (sin token, token inválido, credenciales, páginas protegidas, datos de más)
   y clasificación de las alertas del job ZAP baseline del CI. Solo las alertas altas rompen el CI.
-- `qa-exploratory`: sesiones exploratorias con carta y tiempo fijo usando el navegador del MCP; notas en
+- `agt-exe-ui-exploratory`: sesiones exploratorias con carta y tiempo fijo usando el navegador del MCP; notas en
   `reports/exploratorio/` y subtarea `[Exploración]` con `npm run jira:exploracion`.
-- `qa-failure-triager`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
+- `agt-dgn-failure-triage`: confirma la clase de cada fallo de `npm run triage` (producto, prueba, ambiente, inestable) y repara
   las pruebas rotas con el healer. Solo el producto abre bugs en Jira.
-- `qa-data-steward`: datos de prueba coherentes entre ambientes, alias nuevos realistas, huérfanos y secretos (`npm run data:check`).
-- `qa-release-gate`: semáforo de salida por historia y sprint (`npm run release:gate`, `npm run release:publish`); no cambia pruebas.
-- `qa-integration-tester`: BD, colas y eventos, correos, pagos, trazas y resiliencia por los conectores (`@db @events
+- `agt-dsn-data-custodian`: datos de prueba coherentes entre ambientes, alias nuevos realistas, huérfanos y secretos (`npm run data:check`).
+- `agt-gov-release-gate`: semáforo de salida por historia y sprint (`npm run release:gate`, `npm run release:publish`); no cambia pruebas.
+- `agt-exe-svc-integration`: BD, colas y eventos, correos, pagos, trazas y resiliencia por los conectores (`@db @events
 @email @payments @observability @resilience @contract`); mutación de sistema con `npm run mutacion:sistema`.
-- `qa-a11y-tester`: WCAG 2.2 AA, teclado, foco, aria snapshot, reflow y checklist manual de lector de pantalla.
-- `qa-adversary`: abogado del diablo; busca lo que no se prueba (lógica de negocio, autorización, carreras, pruebas
+- `agt-exe-ui-a11y`: WCAG 2.2 AA, teclado, foco, aria snapshot, reflow y checklist manual de lector de pantalla.
+- `agt-dsn-adversarial-analyst`: abogado del diablo; busca lo que no se prueba (lógica de negocio, autorización, carreras, pruebas
   tramposas, prompt injection) y propone escenarios. No edita el repo.
-- `qa-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven, con rúbrica de 1 a 5.
+- `agt-gov-pr-reviewer`: comenta los PR de pruebas contra estas reglas en lo que los linters no ven, con rúbrica de 1 a 5.
   Nunca aprueba ni fusiona.
 - Servidores MCP: `.mcp.json`.
 
-## Skills del flujo (`.claude/skills/qa-*`)
+## Skills del flujo (`.claude/skills/skl-*`)
 
 El flujo completo (17 pasos, qué agente, skill y script implementa cada uno) está en `config/flujo-qa.json`;
 `npm run flujo:generar` crea la vista interactiva (`reports/flujo/flujo.html`, también en el dashboard, vista "Flujo QA").
-Si agregas un agente o una skill `qa-*`, ubícalo en ese archivo: `npm run flujo:check` (en `npm run check`) lo exige.
+Si agregas un agente o una skill propia (todas menos las `k6-*`): nómbrala con la convención `<tipo>-<capa>-<función>` (`docs/CONVENCION-NOMBRES.md`), agrégala al catálogo `equipo` y ubícala en un paso de ese archivo; `npm run flujo:check` (en `npm run check`) lo exige.
 
-- `qa-resume`: al empezar, `npm run qa:retomar` (lo corre el hook de inicio de `.claude/settings.json`); al terminar,
+- `skl-ctl-session-resume`: al empezar, `npm run qa:retomar` (lo corre el hook de inicio de `.claude/settings.json`); al terminar,
   `npm run qa:estado -- --resumen "..." --siguiente "..."`. El estado vive en `estado/STATE.json` y `estado/HANDOFF.md`.
-- `qa-intake` y `qa-prd-review`: historia → `requirements/` → preguntas (`npm run prd:revisar`) antes de diseñar.
-- `qa-bug-report`: bugs como borrador con severidad, capa y evidencia (`reports/bugs/borradores.md`); se crean en Jira
+- `skl-req-intake` y `skl-req-prd-analysis`: historia → `requirements/` → preguntas (`npm run prd:revisar`) antes de diseñar.
+- `skl-dgn-defect-draft`: bugs como borrador con severidad, capa y evidencia (`reports/bugs/borradores.md`); se crean en Jira
   solo con `npm run bugs:aprobar` (o el workflow "Aprobar bugs").
-- `qa-design-ingest` y `qa-design-check`: Figma (conector `design`, mock por defecto) → `design/digests/` → comparación
+- `skl-dsn-design-extract` y `skl-dsn-design-conformance`: Figma (conector `design`, mock por defecto) → `design/digests/` → comparación
   de la pantalla real (`npm run design:ingest`, `npm run design:check`).
-- `qa-baseline-crawl`, `qa-baseline-code-api` y `qa-knowledge-update`: línea base de conocimiento
+- `skl-kbs-ui-crawl`, `skl-kbs-api-sourcemap` y `skl-kbs-baseline-update`: línea base de conocimiento
   (`conocimiento/linea-base.json`) desde recorridos por rol, contratos y código del backend en solo lectura.
-- `qa-regression-impact`, `qa-tracker` (incluye `npm run retest`) y `qa-ship`.
+- `skl-kbs-regression-impact`, `skl-gov-tracker-sync` (incluye `npm run retest`) y `skl-gov-ship`.
 
 ## Reglas duras
 

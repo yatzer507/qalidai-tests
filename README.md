@@ -8,12 +8,12 @@ El dashboard de [qe-framework](https://github.com/yatzer507/qe-framework) muestr
 Jira (historia + criterios + riesgo)
    │  npm run jira:pull
    ▼
-requirements/SCRUM-n.json ──► qa-test-designer ──► features/SCRUM-n-*.feature  (tags: AC, happy/unhappy, smoke/regression,
+requirements/SCRUM-n.json ──► agt-dsn-scenario-architect ──► features/SCRUM-n-*.feature  (tags: AC, happy/unhappy, smoke/regression,
    │                                                     │                         critical-path, automated/manual, tipo, riesgo)
    │                                                     ▼
-   │                          playwright-test-planner / generator (navegador real) ──► qa-step-implementer ──► src/steps + src/pages
+   │                          agt-exe-ui-planner / generator (navegador real) ──► agt-exe-ui-step-engineer ──► src/steps + src/pages
    │                                                     │
-   │                                     npx bddgen + playwright test / k6 run  ◄── playwright-test-healer si falla
+   │                                     npx bddgen + playwright test / k6 run  ◄── agt-exe-ui-repair si falla
    ▼                                                     ▼
 npm run coverage (trazabilidad y riesgo)     npm run results ──► Jira (comentario, subtareas de casos y ejecución, bugs) + dashboard
 ```

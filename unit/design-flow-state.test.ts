@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { componentType, figmaToDigest, toHex, type FigmaNode } from '../src/connectors/design';
 import { colorDistance, compareScreen, cssColorToHex, primaryFamily } from '../tools/lib/design-check';
-import { buildFlowModel, frontmatter, validateFlow, type FlowConfig } from '../tools/lib/flow';
+import { buildFlowModel, frontmatter, namingIssues, validateFlow, type FlowConfig } from '../tools/lib/flow';
 import { diffState, envChecks, handoffMarkdown, type QaState } from '../tools/lib/qa-state';
 import { grepFor, retestTargets } from '../tools/lib/retest';
 
@@ -182,20 +182,36 @@ describe('flujo', () => {
         fase: 'a',
         titulo: 'Uno',
         descripcion: 'd',
-        agentes: ['ag'],
-        skills: ['qa-s'],
+        agentes: ['agt-exe-ui-x'],
+        skills: ['skl-gov-y'],
         scripts: ['check'],
       },
-      { id: 'dos', fase: 'a', titulo: 'Dos', descripcion: 'd', agentes: ['opc'], tipo: 'decision' },
+      {
+        id: 'dos',
+        fase: 'a',
+        titulo: 'Dos',
+        descripcion: 'd',
+        agentes: ['agt-exe-dev-opc'],
+        tipo: 'decision',
+      },
     ],
     aristas: [{ de: 'uno', a: 'dos' }],
     reglas: [{ titulo: 'r', detalle: 'd' }],
-    opcionales: ['opc'],
+    opcionales: ['agt-exe-dev-opc'],
+    equipo: {
+      'agt-exe-ui-x': { tipo: 'agente', rol: 'r' },
+      'skl-gov-y': { tipo: 'skill', rol: 'r' },
+      'agt-exe-dev-opc': { tipo: 'agente', rol: 'r' },
+    },
+    capas: [
+      { id: 'exe', nombre: 'EXE', lema: 'l' },
+      { id: 'gov', nombre: 'GOV', lema: 'l' },
+    ],
   };
   const repo = {
-    agents: [{ name: 'ag', description: 'x', file: '.claude/agents/ag.md' }],
+    agents: [{ name: 'agt-exe-ui-x', description: 'x', file: '.claude/agents/agt-exe-ui-x.md' }],
     skills: [
-      { name: 'qa-s', description: 'y', file: 's' },
+      { name: 'skl-gov-y', description: 'y', file: 's' },
       { name: 'k6-docs', description: 'z', file: 'k' },
     ],
     scripts: { check: 'npm run lint', otro: 'x' },
@@ -203,7 +219,8 @@ describe('flujo', () => {
   test('válido: lo opcional que falta es solo aviso', () => {
     const issues = validateFlow(cfg, repo);
     assert.deepEqual(issues, [
-      { level: 'aviso', message: 'dos: el agente "opc" no existe todavía (opcional)' },
+      { level: 'aviso', message: 'dos: el agente "agt-exe-dev-opc" no existe todavía (opcional)' },
+      { level: 'aviso', message: 'el catálogo nombra a "agt-exe-dev-opc", que no existe todavía (opcional)' },
     ]);
   });
   test('errores: sin lugar, inexistentes, aristas, fases y repetidos', () => {
@@ -216,21 +233,46 @@ describe('flujo', () => {
     const msgs = validateFlow(broken, {
       ...repo,
       agents: [...repo.agents, { name: 'suelto', description: '', file: 'f' }],
-      skills: [...repo.skills, { name: 'qa-suelta', description: '', file: 'f' }],
+      skills: [...repo.skills, { name: 'suelta', description: '', file: 'f' }],
     }).map((i) => `${i.level} ${i.message}`);
     for (const t of [
       'fase desconocida',
-      '"opc" no existe',
+      '"agt-exe-dev-opc" no existe',
       '"nope" no existe',
       'fantasma',
       'suelto',
-      'qa-suelta',
+      'suelta',
+      'no está en el catálogo',
+      'debe empezar por',
       'repetido',
     ])
       assert.ok(
         msgs.some((m) => m.includes(t) && m.startsWith('error')),
         t,
       );
+  });
+  test('convención <tipo>-<capa>-<función>', () => {
+    const layers = new Set(['exe', 'gov']);
+    assert.deepEqual(namingIssues('agt-exe-ui-planner', 'agente', layers), []);
+    assert.deepEqual(namingIssues('skl-gov-ship', 'skill', layers), []);
+    assert.match(namingIssues('skl-gov-ship', 'agente', layers).join(), /debe empezar por "agt-"/);
+    assert.match(namingIssues('agt-zzz-algo', 'agente', layers).join(), /capa "zzz" no está declarada/);
+    assert.match(namingIssues('agt-exe', 'agente', layers).join(), /kebab-case/);
+    assert.match(namingIssues('agt-exe-Mayus', 'agente', layers).join(), /kebab-case/);
+  });
+  test('el catálogo no nombra fantasmas ni ids fuera de la convención', () => {
+    const bad: FlowConfig = {
+      ...cfg,
+      opcionales: [],
+      equipo: {
+        ...cfg.equipo,
+        'agt-exe-ui-fantasma': { tipo: 'agente', rol: 'r' },
+        brujo: { tipo: 'agente', rol: 'r' },
+      },
+    };
+    const msgs = validateFlow(bad, repo).map((i) => `${i.level} ${i.message}`);
+    assert.ok(msgs.includes('error el catálogo nombra a "agt-exe-ui-fantasma", que no existe'));
+    assert.ok(msgs.some((m) => m.includes('brujo: un agente debe empezar por')));
   });
   test('modelo con solo lo usado y totales', () => {
     const m = buildFlowModel(cfg, repo, { generatedAt: 'g' });

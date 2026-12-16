@@ -12,7 +12,7 @@ import { ROOT, rules } from '../lib/rules';
 import { readDigest, screens } from './screens';
 
 /**
- * Compara cada pantalla real con su digest de diseño (skill qa-design-check):
+ * Compara cada pantalla real con su digest de diseño (skill skl-dsn-design-conformance):
  *
  *   npm run design:check [-- login]          (antes: npm run design:ingest)
  *   --tolerancia 12                          distancia RGB máxima para considerar dos colores iguales

@@ -80,7 +80,7 @@ exclusivos de pruebas, y una política de IAM de mínimo privilegio. Para local 
 
 ## Agentes y servidores MCP
 
-El agente `qa-integration-tester` escribe y corre estas pruebas. Para **explorar** un sistema real (ver el esquema, buscar
+El agente `agt-exe-svc-integration` escribe y corre estas pruebas. Para **explorar** un sistema real (ver el esquema, buscar
 datos, leer logs) puede usar servidores MCP de solo lectura; hay un ejemplo en `.mcp.connectors.example.json`
 ([postgres-mcp](https://github.com/crystaldba/postgres-mcp) en modo restringido, y los servidores de AWS Labs
 [aws-api](https://awslabs.github.io/mcp/servers/aws-api-mcp-server) y

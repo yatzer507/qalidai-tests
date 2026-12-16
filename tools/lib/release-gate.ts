@@ -1,6 +1,6 @@
 /**
  * Semáforo de salida por historia y por sprint ("¿podemos salir?"). Cruza la cobertura, los resultados de la
- * última ejecución y lo sincronizado con Jira. Lo usan `npm run release:gate`, el agente qa-release-gate y el
+ * última ejecución y lo sincronizado con Jira. Lo usan `npm run release:gate`, el agente agt-gov-release-gate y el
  * dashboard (qa/release.json).
  *
  *   rojo      un criterio sin cubrir, un criterio de riesgo alto sin prueba automatizada que pase,

@@ -1,8 +1,8 @@
 {
-  "$comment": "Fuente única del flujo del agente de QA. Cada paso nombra los agentes (.claude/agents), skills (.claude/skills) y scripts (package.json) que lo implementan. npm run flujo:check falla si un agente o una skill qa-* no tiene lugar aquí o si se nombra algo que no existe. npm run flujo:generar crea reports/flujo/flujo.html (interactivo) y flujo.json; el CI los publica en el dashboard.",
-  "titulo": "Agente de QA qalidai: 17 pasos, un flujo",
-  "subtitulo": "Web (Playwright), API y backend, app móvil y rendimiento (k6) desde historias de Jira. Claude Code con agentes en .claude/agents y skills en .claude/skills.",
-  "opcionales": ["qa-mobile-tester"],
+  "$comment": "Fuente única del flujo y del equipo de QA de qalidai. Cada paso nombra los agentes (.claude/agents), skills (.claude/skills) y scripts (package.json) que lo implementan. Convención de nombres (docs/CONVENCION-NOMBRES.md): <tipo>-<capa>-<función>, con tipo agt (agente) o skl (skill) y capa una de las declaradas en `capas`; `equipo` es el catálogo con el rol y el id anterior de cada uno. npm run flujo:check falla si un agente o una skill propia (todas menos las k6-*) no cumple la convención, no está en el catálogo o no tiene lugar en un paso, o si se nombra algo que no existe. npm run flujo:generar crea reports/flujo/flujo.html (interactivo) y flujo.json; el CI los publica en el dashboard.",
+  "titulo": "Arquitectura de agentes QE qalidai: del requisito a la liberación",
+  "subtitulo": "Siete capas con convención <tipo>-<capa>-<función> cubren web (Playwright), API y backend, dispositivos móviles y rendimiento (k6) desde historias de Jira. Claude Code con agentes en .claude/agents y skills en .claude/skills.",
+  "opcionales": ["agt-exe-dev-mobile"],
   "fases": [
     {
       "id": "inicio",
@@ -37,97 +37,102 @@
   ],
   "nodos": [
     {
-      "id": "qa-resume",
+      "id": "ctl-session-resume",
       "n": 1,
       "fase": "inicio",
       "titulo": "Retomar sesión",
       "descripcion": "Restaura el estado desde el repo, muestra qué cambió y qué sigue, y revalida Node, dependencias, navegador, Jira y que la app responda. Nunca confía en la sesión anterior.",
-      "skills": ["qa-resume"],
+      "skills": ["skl-ctl-session-resume"],
       "scripts": ["qa:retomar", "qa:estado", "qa:doctor"],
       "archivos": ["estado/STATE.json", "estado/HANDOFF.md"]
     },
     {
-      "id": "qa-intake",
+      "id": "req-intake",
       "n": 2,
       "fase": "plan",
       "titulo": "Intake de la historia",
       "descripcion": "Trae la historia de Jira a requirements/<CLAVE>.json (criterios, riesgo, tipos de prueba), filtra prompt injection y suma el diseño si la pantalla tiene Figma.",
-      "agentes": ["qa-orchestrator"],
-      "skills": ["qa-intake"],
+      "agentes": ["agt-ctl-orchestrator"],
+      "skills": ["skl-req-intake"],
       "scripts": ["jira:pull", "guard:prompt"],
       "archivos": ["requirements/<CLAVE>.json", "config/qa-rules.json"]
     },
     {
-      "id": "qa-prd-review",
+      "id": "req-prd-analysis",
       "n": 3,
       "fase": "plan",
       "titulo": "Revisión del PRD",
       "descripcion": "Encuentra huecos y ambigüedades (palabras no medibles, sin caminos de error, sin roles, sin límites) y los convierte en preguntas y un borrador de comentario de Jira, no en supuestos.",
-      "skills": ["qa-prd-review"],
+      "skills": ["skl-req-prd-analysis"],
       "scripts": ["prd:revisar"],
       "archivos": ["reports/prd/<CLAVE>.md"]
     },
     {
-      "id": "qa-test-design",
+      "id": "dsn-scenarios",
       "n": 4,
       "fase": "plan",
       "titulo": "Diseño de pruebas",
       "descripcion": "Escribe el .feature en español con técnica ISTQB, riesgo y decisión manual/automatizado, para que cada criterio tenga al menos un escenario. El abogado del diablo busca lo que falta.",
-      "agentes": ["qa-test-designer", "qa-adversary", "qa-data-steward"],
+      "agentes": ["agt-dsn-scenario-architect", "agt-dsn-adversarial-analyst", "agt-dsn-data-custodian"],
       "scripts": ["coverage", "lint:gherkin", "data:check"],
       "archivos": ["features/<CLAVE>-<tema>.feature", "data/<ambiente>/*.json"]
     },
     {
-      "id": "qa-exec-mobile",
+      "id": "exe-dev",
       "n": 5,
       "fase": "ejecutar",
       "titulo": "Ejecución móvil",
       "descripcion": "Capa APP: emulación móvil con Playwright y app nativa con Appium/WebdriverIO cuando está instalada. Guarda evidencia de cada pantalla.",
-      "agentes": ["qa-mobile-tester"],
+      "agentes": ["agt-exe-dev-mobile"],
       "scripts": ["test:mobile"]
     },
     {
-      "id": "qa-exec-web",
+      "id": "exe-ui",
       "n": 6,
       "fase": "ejecutar",
       "titulo": "Ejecución web",
       "descripcion": "Capa WEB: el planner explora, el generator verifica selectores, el implementer escribe pasos y page objects y el healer repara. Accesibilidad WCAG 2.2, visual y sesiones exploratorias.",
       "agentes": [
-        "playwright-test-planner",
-        "playwright-test-generator",
-        "qa-step-implementer",
-        "playwright-test-healer",
-        "qa-a11y-tester",
-        "qa-exploratory"
+        "agt-exe-ui-planner",
+        "agt-exe-ui-synthesizer",
+        "agt-exe-ui-step-engineer",
+        "agt-exe-ui-repair",
+        "agt-exe-ui-a11y",
+        "agt-exe-ui-exploratory"
       ],
       "scripts": ["test:ui", "test:cross", "test:a11y", "test:visual", "jira:exploracion"]
     },
     {
-      "id": "qa-exec-backend",
+      "id": "exe-svc",
       "n": 7,
       "fase": "ejecutar",
       "titulo": "Ejecución backend",
       "descripcion": "Capa BACKEND: contrato zod, 4xx, autenticación, BD, colas, correos, pagos, trazas, resiliencia y rendimiento con k6, para decidir si el bug está en el backend.",
-      "agentes": ["qa-api-tester", "qa-integration-tester", "qa-security-tester", "qa-perf-engineer"],
+      "agentes": [
+        "agt-exe-svc-api",
+        "agt-exe-svc-integration",
+        "agt-exe-svc-security",
+        "agt-exe-svc-performance"
+      ],
       "scripts": ["test:api", "test:integracion", "api:probe", "contrato:diff", "perf", "perf:compare"]
     },
     {
-      "id": "qa-design-check",
+      "id": "dsn-design-conformance",
       "n": 9,
       "fase": "decidir",
       "titulo": "Chequeo de diseño",
       "descripcion": "Compara la pantalla real con el digest de Figma en tres capas (contenido, tokens, estructura) y deja las diferencias como borradores de bug de diseño.",
-      "skills": ["qa-design-check"],
+      "skills": ["skl-dsn-design-conformance"],
       "scripts": ["design:check"],
       "archivos": ["reports/diseno/<pantalla>.md"]
     },
     {
-      "id": "qa-bug-report",
+      "id": "dgn-defect-draft",
       "n": 8,
       "fase": "decidir",
       "titulo": "Reporte de bug (borrador)",
       "descripcion": "Arma el bug con severidad, capa (app, web, backend, datos, diseño, rendimiento) y evidencia, y lo deja como borrador. Una persona lo aprueba antes de que llegue a Jira.",
-      "skills": ["qa-bug-report"],
+      "skills": ["skl-dgn-defect-draft"],
       "scripts": ["bugs:aprobar"],
       "archivos": ["reports/bugs/borradores.md"]
     },
@@ -137,173 +142,173 @@
       "fase": "decidir",
       "titulo": "¿Coincide con lo esperado?",
       "descripcion": "Resultados por criterio y triage: producto, prueba rota, ambiente o inestable, y la capa que falla. Solo lo del producto sigue como bug; las pruebas rotas van al healer.",
-      "agentes": ["qa-failure-triager"],
+      "agentes": ["agt-dgn-failure-triage"],
       "scripts": ["results", "triage"]
     },
     {
-      "id": "qa-knowledge-update",
+      "id": "kbs-baseline-update",
       "n": 11,
       "fase": "decidir",
       "titulo": "Actualizar línea base",
       "descripcion": "Mezcla lo nuevo observado en la línea base con su origen. Lo que contradice lo documentado no se aprende: va a un borrador de bug.",
-      "skills": ["qa-knowledge-update"],
+      "skills": ["skl-kbs-baseline-update"],
       "scripts": ["conocimiento:actualizar"],
       "archivos": ["conocimiento/linea-base.json"]
     },
     {
-      "id": "qa-tracker",
+      "id": "gov-tracker-sync",
       "n": 15,
       "fase": "seguir",
       "titulo": "Tracker",
       "descripcion": "Reconcilia casos, ejecuciones y bugs con Jira, publica la cobertura, actualiza el dashboard y atiende los retest de bugs que el desarrollo dio por corregidos.",
-      "skills": ["qa-tracker"],
+      "skills": ["skl-gov-tracker-sync"],
       "scripts": ["jira:sync", "jira:publish", "retest", "estabilidad"]
     },
     {
-      "id": "qa-release-readiness",
+      "id": "gov-release",
       "n": 16,
       "fase": "seguir",
       "titulo": "Listo para salir",
       "descripcion": "Cobertura y bugs abiertos por capa, riesgo, inestables y preguntas abiertas: semáforo de salida publicado en la épica para que alguien firme.",
-      "agentes": ["qa-release-gate"],
+      "agentes": ["agt-gov-release-gate"],
       "scripts": ["release:gate", "release:publish"]
     },
     {
-      "id": "qa-ship",
+      "id": "gov-ship",
       "n": 17,
       "fase": "seguir",
       "titulo": "Ship",
       "descripcion": "Verifica (npm run check), hace commit, abre el PR y lo revisa contra AGENTS.md. Nunca aprueba ni fusiona: un humano firma.",
-      "agentes": ["qa-reviewer"],
-      "skills": ["qa-ship"],
+      "agentes": ["agt-gov-pr-reviewer"],
+      "skills": ["skl-gov-ship"],
       "scripts": ["check"]
     },
     {
-      "id": "qa-baseline-crawl",
+      "id": "kbs-ui-crawl",
       "n": 13,
       "fase": "base",
       "titulo": "Recorrido de pantallas",
       "descripcion": "Recorre la app un rol a la vez, de forma reanudable, y guarda lo que cada pantalla muestra (títulos, botones, enlaces, campos) con captura.",
-      "skills": ["qa-baseline-crawl"],
+      "skills": ["skl-kbs-ui-crawl"],
       "scripts": ["baseline:crawl"]
     },
     {
-      "id": "qa-baseline-code-api",
+      "id": "kbs-api-sourcemap",
       "n": 14,
       "fase": "base",
       "titulo": "Código y API",
       "descripcion": "Lee en solo lectura contratos OpenAPI, colecciones de Postman y rutas del backend: endpoints sin documentar o sin implementar, reglas que la interfaz no muestra.",
-      "skills": ["qa-baseline-code-api"],
+      "skills": ["skl-kbs-api-sourcemap"],
       "scripts": ["baseline:codigo"]
     },
     {
-      "id": "qa-design-ingest",
+      "id": "dsn-design-extract",
       "n": 10,
       "fase": "base",
       "titulo": "Ingesta de diseño",
       "descripcion": "Lee Figma (o el mock) y lo guarda como digest de texto y tokens, para que las sesiones siguientes no necesiten imágenes.",
-      "skills": ["qa-design-ingest"],
+      "skills": ["skl-dsn-design-extract"],
       "scripts": ["design:ingest"],
       "archivos": ["design/pantallas.json", "design/digests/<pantalla>.json"]
     },
     {
-      "id": "qa-regression-impact",
+      "id": "kbs-regression-impact",
       "n": 12,
       "fase": "base",
       "titulo": "Impacto en regresión",
       "descripcion": "Elige las pruebas afectadas por el cambio y consulta en la línea base cómo funcionaban antes esas pantallas y endpoints.",
-      "skills": ["qa-regression-impact"],
+      "skills": ["skl-kbs-regression-impact"],
       "scripts": ["afectadas", "conocimiento:buscar", "test:mutation"]
     }
   ],
   "aristas": [
     {
-      "de": "qa-resume",
-      "a": "qa-intake"
+      "de": "ctl-session-resume",
+      "a": "req-intake"
     },
     {
-      "de": "qa-intake",
-      "a": "qa-prd-review"
+      "de": "req-intake",
+      "a": "req-prd-analysis"
     },
     {
-      "de": "qa-prd-review",
-      "a": "qa-test-design"
+      "de": "req-prd-analysis",
+      "a": "dsn-scenarios"
     },
     {
-      "de": "qa-test-design",
-      "a": "qa-exec-mobile"
+      "de": "dsn-scenarios",
+      "a": "exe-dev"
     },
     {
-      "de": "qa-test-design",
-      "a": "qa-exec-web"
+      "de": "dsn-scenarios",
+      "a": "exe-ui"
     },
     {
-      "de": "qa-test-design",
-      "a": "qa-exec-backend"
+      "de": "dsn-scenarios",
+      "a": "exe-svc"
     },
     {
-      "de": "qa-exec-mobile",
+      "de": "exe-dev",
       "a": "decision"
     },
     {
-      "de": "qa-exec-web",
+      "de": "exe-ui",
       "a": "decision"
     },
     {
-      "de": "qa-exec-backend",
+      "de": "exe-svc",
       "a": "decision"
     },
     {
       "de": "decision",
-      "a": "qa-bug-report",
+      "a": "dgn-defect-draft",
       "etiqueta": "No"
     },
     {
       "de": "decision",
-      "a": "qa-knowledge-update",
+      "a": "kbs-baseline-update",
       "etiqueta": "Sí"
     },
     {
-      "de": "qa-design-check",
-      "a": "qa-bug-report"
+      "de": "dsn-design-conformance",
+      "a": "dgn-defect-draft"
     },
     {
-      "de": "qa-bug-report",
-      "a": "qa-tracker"
+      "de": "dgn-defect-draft",
+      "a": "gov-tracker-sync"
     },
     {
-      "de": "qa-knowledge-update",
-      "a": "qa-tracker"
+      "de": "kbs-baseline-update",
+      "a": "gov-tracker-sync"
     },
     {
-      "de": "qa-tracker",
-      "a": "qa-exec-backend",
+      "de": "gov-tracker-sync",
+      "a": "exe-svc",
       "etiqueta": "corregido: retest"
     },
     {
-      "de": "qa-tracker",
-      "a": "qa-release-readiness"
+      "de": "gov-tracker-sync",
+      "a": "gov-release"
     },
     {
-      "de": "qa-release-readiness",
-      "a": "qa-ship",
+      "de": "gov-release",
+      "a": "gov-ship",
       "etiqueta": "decide una persona"
     },
     {
-      "de": "qa-baseline-crawl",
-      "a": "qa-knowledge-update"
+      "de": "kbs-ui-crawl",
+      "a": "kbs-baseline-update"
     },
     {
-      "de": "qa-baseline-code-api",
-      "a": "qa-knowledge-update"
+      "de": "kbs-api-sourcemap",
+      "a": "kbs-baseline-update"
     },
     {
-      "de": "qa-design-ingest",
-      "a": "qa-design-check"
+      "de": "dsn-design-extract",
+      "a": "dsn-design-conformance"
     },
     {
-      "de": "qa-regression-impact",
-      "a": "qa-test-design"
+      "de": "kbs-regression-impact",
+      "a": "dsn-scenarios"
     }
   ],
   "reglas": [
@@ -330,6 +335,202 @@
     {
       "titulo": "Nunca borrar un escenario inestable",
       "detalle": "Va a cuarentena con @flaky hasta repararlo; la regresión nocturna lo sigue corriendo."
+    }
+  ],
+  "equipo": {
+    "agt-ctl-orchestrator": {
+      "tipo": "agente",
+      "rol": "Orquesta una historia de punta a punta y delega",
+      "antes": "qa-orchestrator"
+    },
+    "skl-ctl-session-resume": {
+      "tipo": "skill",
+      "rol": "Retoma la sesión donde quedó y guarda el estado al cerrar",
+      "antes": "qa-resume"
+    },
+    "skl-req-intake": {
+      "tipo": "skill",
+      "rol": "Ingesta la historia de Jira como requirements/<CLAVE>.json",
+      "antes": "qa-intake"
+    },
+    "skl-req-prd-analysis": {
+      "tipo": "skill",
+      "rol": "Analiza el PRD y formula las preguntas antes de diseñar",
+      "antes": "qa-prd-review"
+    },
+    "agt-dsn-scenario-architect": {
+      "tipo": "agente",
+      "rol": "Diseña los escenarios Gherkin con riesgo y técnica ISTQB",
+      "antes": "qa-test-designer"
+    },
+    "agt-dsn-adversarial-analyst": {
+      "tipo": "agente",
+      "rol": "Análisis adversarial: busca lo que nadie está probando",
+      "antes": "qa-adversary"
+    },
+    "agt-dsn-data-custodian": {
+      "tipo": "agente",
+      "rol": "Custodia los datos de prueba de cada ambiente",
+      "antes": "qa-data-steward"
+    },
+    "skl-dsn-design-extract": {
+      "tipo": "skill",
+      "rol": "Extrae el diseño de Figma a un digest de texto en tres capas",
+      "antes": "qa-design-ingest"
+    },
+    "skl-dsn-design-conformance": {
+      "tipo": "skill",
+      "rol": "Verifica la conformidad de la pantalla real con su diseño",
+      "antes": "qa-design-check"
+    },
+    "agt-exe-ui-planner": {
+      "tipo": "agente",
+      "rol": "Explora la app y planifica qué probar en la UI",
+      "antes": "playwright-test-planner"
+    },
+    "agt-exe-ui-synthesizer": {
+      "tipo": "agente",
+      "rol": "Sintetiza la prueba de navegador verificando cada selector",
+      "antes": "playwright-test-generator"
+    },
+    "agt-exe-ui-step-engineer": {
+      "tipo": "agente",
+      "rol": "Implementa pasos y page objects reutilizables",
+      "antes": "qa-step-implementer"
+    },
+    "agt-exe-ui-repair": {
+      "tipo": "agente",
+      "rol": "Repara pruebas de UI rotas sin esconder bugs",
+      "antes": "playwright-test-healer"
+    },
+    "agt-exe-ui-a11y": {
+      "tipo": "agente",
+      "rol": "Accesibilidad WCAG 2.2: teclado, foco y lector de pantalla",
+      "antes": "qa-a11y-tester"
+    },
+    "agt-exe-ui-exploratory": {
+      "tipo": "agente",
+      "rol": "Sesiones exploratorias con carta y tiempo fijo",
+      "antes": "qa-exploratory"
+    },
+    "agt-exe-dev-mobile": {
+      "tipo": "agente",
+      "rol": "Pruebas en dispositivos móviles reales (opcional)",
+      "antes": "qa-mobile-tester"
+    },
+    "agt-exe-svc-api": {
+      "tipo": "agente",
+      "rol": "Prueba la API: contrato, errores y límites",
+      "antes": "qa-api-tester"
+    },
+    "agt-exe-svc-integration": {
+      "tipo": "agente",
+      "rol": "Integraciones: base de datos, colas, correo y pagos",
+      "antes": "qa-integration-tester"
+    },
+    "agt-exe-svc-security": {
+      "tipo": "agente",
+      "rol": "Seguridad: acceso, sesión y alertas de ZAP",
+      "antes": "qa-security-tester"
+    },
+    "agt-exe-svc-performance": {
+      "tipo": "agente",
+      "rol": "Rendimiento con k6 contra su línea base",
+      "antes": "qa-perf-engineer"
+    },
+    "agt-dgn-failure-triage": {
+      "tipo": "agente",
+      "rol": "Clasifica fallos: producto, prueba rota, ambiente o inestable",
+      "antes": "qa-failure-triager"
+    },
+    "skl-dgn-defect-draft": {
+      "tipo": "skill",
+      "rol": "Redacta defectos como borrador con capa y evidencia",
+      "antes": "qa-bug-report"
+    },
+    "skl-kbs-baseline-update": {
+      "tipo": "skill",
+      "rol": "Mantiene la línea base de conocimiento",
+      "antes": "qa-knowledge-update"
+    },
+    "skl-kbs-ui-crawl": {
+      "tipo": "skill",
+      "rol": "Recorre las pantallas por rol de forma reanudable",
+      "antes": "qa-baseline-crawl"
+    },
+    "skl-kbs-api-sourcemap": {
+      "tipo": "skill",
+      "rol": "Mapea contratos y código del backend en solo lectura",
+      "antes": "qa-baseline-code-api"
+    },
+    "skl-kbs-regression-impact": {
+      "tipo": "skill",
+      "rol": "Calcula la regresión que hace falta para un cambio",
+      "antes": "qa-regression-impact"
+    },
+    "skl-gov-tracker-sync": {
+      "tipo": "skill",
+      "rol": "Reconcilia casos, ejecuciones y bugs con Jira",
+      "antes": "qa-tracker"
+    },
+    "agt-gov-release-gate": {
+      "tipo": "agente",
+      "rol": "Semáforo de liberación por historia y sprint",
+      "antes": "qa-release-gate"
+    },
+    "agt-gov-pr-reviewer": {
+      "tipo": "agente",
+      "rol": "Revisa los PR de pruebas contra las reglas del repo",
+      "antes": "qa-reviewer"
+    },
+    "skl-gov-ship": {
+      "tipo": "skill",
+      "rol": "Cierra el trabajo: check, commit y PR para revisión",
+      "antes": "qa-ship"
+    }
+  },
+  "capas": [
+    {
+      "id": "ctl",
+      "nombre": "CTL · Control",
+      "lema": "Plano de control: orquestación y estado de sesión",
+      "color": "inicio"
+    },
+    {
+      "id": "req",
+      "nombre": "REQ · Requisitos",
+      "lema": "Ingeniería de requisitos: de la historia a criterios verificables",
+      "color": "plan"
+    },
+    {
+      "id": "dsn",
+      "nombre": "DSN · Diseño",
+      "lema": "Diseño de pruebas y conformidad con el diseño de interfaz",
+      "color": "plan"
+    },
+    {
+      "id": "exe",
+      "nombre": "EXE · Ejecución",
+      "lema": "Verificación por superficie: ui, dev (dispositivos) y svc (servicios)",
+      "color": "ejecutar"
+    },
+    {
+      "id": "dgn",
+      "nombre": "DGN · Diagnóstico",
+      "lema": "Clasificación de fallos y defectos con evidencia",
+      "color": "decidir"
+    },
+    {
+      "id": "kbs",
+      "nombre": "KBS · Conocimiento",
+      "lema": "Línea base de conocimiento e impacto de cambios",
+      "color": "base"
+    },
+    {
+      "id": "gov",
+      "nombre": "GOV · Gobierno",
+      "lema": "Trazabilidad, liberación y cierre con firma humana",
+      "color": "seguir"
     }
   ]
 }
