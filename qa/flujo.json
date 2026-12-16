@@ -1,9 +1,9 @@
 {
-  "$comment": "Fuente única del flujo del agente de QA. Cada paso nombra los agentes (.claude/agents), skills (.claude/skills) y scripts (package.json) que lo implementan. npm run flujo:check falla si un agente o una skill qa-* no tiene lugar aquí o si se nombra algo que no existe. npm run flujo:generar crea reports/flujo/flujo.html (interactivo) y flujo.json; el CI los publica en el dashboard.",
-  "titulo": "Agente de QA qalidai: 17 pasos, un flujo",
-  "subtitulo": "Web (Playwright), API y backend, app móvil y rendimiento (k6) desde historias de Jira. Claude Code con agentes en .claude/agents y skills en .claude/skills.",
+  "$comment": "Fuente única del flujo y del equipo de QA de qalidai. Cada paso nombra los agentes (.claude/agents), skills (.claude/skills) y scripts (package.json) que lo implementan. Convención de nombres (docs/CONVENCION-NOMBRES.md): <tipo>-<capa>-<función>, con tipo agt (agente) o skl (skill) y capa una de las declaradas en `capas`; `equipo` es el catálogo con el rol y el id anterior de cada uno. npm run flujo:check falla si un agente o una skill propia (todas menos las k6-*) no cumple la convención, no está en el catálogo o no tiene lugar en un paso, o si se nombra algo que no existe. npm run flujo:generar crea reports/flujo/flujo.html (interactivo) y flujo.json; el CI los publica en el dashboard.",
+  "titulo": "Arquitectura de agentes QE qalidai: del requisito a la liberación",
+  "subtitulo": "Siete capas con convención <tipo>-<capa>-<función> cubren web (Playwright), API y backend, dispositivos móviles y rendimiento (k6) desde historias de Jira. Claude Code con agentes en .claude/agents y skills en .claude/skills.",
   "opcionales": [
-    "qa-mobile-tester"
+    "agt-exe-dev-mobile"
   ],
   "fases": [
     {
@@ -39,13 +39,13 @@
   ],
   "nodos": [
     {
-      "id": "qa-resume",
+      "id": "ctl-session-resume",
       "n": 1,
       "fase": "inicio",
       "titulo": "Retomar sesión",
       "descripcion": "Restaura el estado desde el repo, muestra qué cambió y qué sigue, y revalida Node, dependencias, navegador, Jira y que la app responda. Nunca confía en la sesión anterior.",
       "skills": [
-        "qa-resume"
+        "skl-ctl-session-resume"
       ],
       "scripts": [
         "qa:retomar",
@@ -58,16 +58,16 @@
       ]
     },
     {
-      "id": "qa-intake",
+      "id": "req-intake",
       "n": 2,
       "fase": "plan",
       "titulo": "Intake de la historia",
       "descripcion": "Trae la historia de Jira a requirements/<CLAVE>.json (criterios, riesgo, tipos de prueba), filtra prompt injection y suma el diseño si la pantalla tiene Figma.",
       "agentes": [
-        "qa-orchestrator"
+        "agt-ctl-orchestrator"
       ],
       "skills": [
-        "qa-intake"
+        "skl-req-intake"
       ],
       "scripts": [
         "jira:pull",
@@ -79,13 +79,13 @@
       ]
     },
     {
-      "id": "qa-prd-review",
+      "id": "req-prd-analysis",
       "n": 3,
       "fase": "plan",
       "titulo": "Revisión del PRD",
       "descripcion": "Encuentra huecos y ambigüedades (palabras no medibles, sin caminos de error, sin roles, sin límites) y los convierte en preguntas y un borrador de comentario de Jira, no en supuestos.",
       "skills": [
-        "qa-prd-review"
+        "skl-req-prd-analysis"
       ],
       "scripts": [
         "prd:revisar"
@@ -95,15 +95,15 @@
       ]
     },
     {
-      "id": "qa-test-design",
+      "id": "dsn-scenarios",
       "n": 4,
       "fase": "plan",
       "titulo": "Diseño de pruebas",
       "descripcion": "Escribe el .feature en español con técnica ISTQB, riesgo y decisión manual/automatizado, para que cada criterio tenga al menos un escenario. El abogado del diablo busca lo que falta.",
       "agentes": [
-        "qa-test-designer",
-        "qa-adversary",
-        "qa-data-steward"
+        "agt-dsn-scenario-architect",
+        "agt-dsn-adversarial-analyst",
+        "agt-dsn-data-custodian"
       ],
       "scripts": [
         "coverage",
@@ -116,31 +116,31 @@
       ]
     },
     {
-      "id": "qa-exec-mobile",
+      "id": "exe-dev",
       "n": 5,
       "fase": "ejecutar",
       "titulo": "Ejecución móvil",
       "descripcion": "Capa APP: emulación móvil con Playwright y app nativa con Appium/WebdriverIO cuando está instalada. Guarda evidencia de cada pantalla.",
       "agentes": [
-        "qa-mobile-tester"
+        "agt-exe-dev-mobile"
       ],
       "scripts": [
         "test:mobile"
       ]
     },
     {
-      "id": "qa-exec-web",
+      "id": "exe-ui",
       "n": 6,
       "fase": "ejecutar",
       "titulo": "Ejecución web",
       "descripcion": "Capa WEB: el planner explora, el generator verifica selectores, el implementer escribe pasos y page objects y el healer repara. Accesibilidad WCAG 2.2, visual y sesiones exploratorias.",
       "agentes": [
-        "playwright-test-planner",
-        "playwright-test-generator",
-        "qa-step-implementer",
-        "playwright-test-healer",
-        "qa-a11y-tester",
-        "qa-exploratory"
+        "agt-exe-ui-planner",
+        "agt-exe-ui-synthesizer",
+        "agt-exe-ui-step-engineer",
+        "agt-exe-ui-repair",
+        "agt-exe-ui-a11y",
+        "agt-exe-ui-exploratory"
       ],
       "scripts": [
         "test:ui",
@@ -151,16 +151,16 @@
       ]
     },
     {
-      "id": "qa-exec-backend",
+      "id": "exe-svc",
       "n": 7,
       "fase": "ejecutar",
       "titulo": "Ejecución backend",
       "descripcion": "Capa BACKEND: contrato zod, 4xx, autenticación, BD, colas, correos, pagos, trazas, resiliencia y rendimiento con k6, para decidir si el bug está en el backend.",
       "agentes": [
-        "qa-api-tester",
-        "qa-integration-tester",
-        "qa-security-tester",
-        "qa-perf-engineer"
+        "agt-exe-svc-api",
+        "agt-exe-svc-integration",
+        "agt-exe-svc-security",
+        "agt-exe-svc-performance"
       ],
       "scripts": [
         "test:api",
@@ -172,13 +172,13 @@
       ]
     },
     {
-      "id": "qa-design-check",
+      "id": "dsn-design-conformance",
       "n": 9,
       "fase": "decidir",
       "titulo": "Chequeo de diseño",
       "descripcion": "Compara la pantalla real con el digest de Figma en tres capas (contenido, tokens, estructura) y deja las diferencias como borradores de bug de diseño.",
       "skills": [
-        "qa-design-check"
+        "skl-dsn-design-conformance"
       ],
       "scripts": [
         "design:check"
@@ -188,13 +188,13 @@
       ]
     },
     {
-      "id": "qa-bug-report",
+      "id": "dgn-defect-draft",
       "n": 8,
       "fase": "decidir",
       "titulo": "Reporte de bug (borrador)",
       "descripcion": "Arma el bug con severidad, capa (app, web, backend, datos, diseño, rendimiento) y evidencia, y lo deja como borrador. Una persona lo aprueba antes de que llegue a Jira.",
       "skills": [
-        "qa-bug-report"
+        "skl-dgn-defect-draft"
       ],
       "scripts": [
         "bugs:aprobar"
@@ -210,7 +210,7 @@
       "titulo": "¿Coincide con lo esperado?",
       "descripcion": "Resultados por criterio y triage: producto, prueba rota, ambiente o inestable, y la capa que falla. Solo lo del producto sigue como bug; las pruebas rotas van al healer.",
       "agentes": [
-        "qa-failure-triager"
+        "agt-dgn-failure-triage"
       ],
       "scripts": [
         "results",
@@ -218,13 +218,13 @@
       ]
     },
     {
-      "id": "qa-knowledge-update",
+      "id": "kbs-baseline-update",
       "n": 11,
       "fase": "decidir",
       "titulo": "Actualizar línea base",
       "descripcion": "Mezcla lo nuevo observado en la línea base con su origen. Lo que contradice lo documentado no se aprende: va a un borrador de bug.",
       "skills": [
-        "qa-knowledge-update"
+        "skl-kbs-baseline-update"
       ],
       "scripts": [
         "conocimiento:actualizar"
@@ -234,13 +234,13 @@
       ]
     },
     {
-      "id": "qa-tracker",
+      "id": "gov-tracker-sync",
       "n": 15,
       "fase": "seguir",
       "titulo": "Tracker",
       "descripcion": "Reconcilia casos, ejecuciones y bugs con Jira, publica la cobertura, actualiza el dashboard y atiende los retest de bugs que el desarrollo dio por corregidos.",
       "skills": [
-        "qa-tracker"
+        "skl-gov-tracker-sync"
       ],
       "scripts": [
         "jira:sync",
@@ -250,13 +250,13 @@
       ]
     },
     {
-      "id": "qa-release-readiness",
+      "id": "gov-release",
       "n": 16,
       "fase": "seguir",
       "titulo": "Listo para salir",
       "descripcion": "Cobertura y bugs abiertos por capa, riesgo, inestables y preguntas abiertas: semáforo de salida publicado en la épica para que alguien firme.",
       "agentes": [
-        "qa-release-gate"
+        "agt-gov-release-gate"
       ],
       "scripts": [
         "release:gate",
@@ -264,55 +264,55 @@
       ]
     },
     {
-      "id": "qa-ship",
+      "id": "gov-ship",
       "n": 17,
       "fase": "seguir",
       "titulo": "Ship",
       "descripcion": "Verifica (npm run check), hace commit, abre el PR y lo revisa contra AGENTS.md. Nunca aprueba ni fusiona: un humano firma.",
       "agentes": [
-        "qa-reviewer"
+        "agt-gov-pr-reviewer"
       ],
       "skills": [
-        "qa-ship"
+        "skl-gov-ship"
       ],
       "scripts": [
         "check"
       ]
     },
     {
-      "id": "qa-baseline-crawl",
+      "id": "kbs-ui-crawl",
       "n": 13,
       "fase": "base",
       "titulo": "Recorrido de pantallas",
       "descripcion": "Recorre la app un rol a la vez, de forma reanudable, y guarda lo que cada pantalla muestra (títulos, botones, enlaces, campos) con captura.",
       "skills": [
-        "qa-baseline-crawl"
+        "skl-kbs-ui-crawl"
       ],
       "scripts": [
         "baseline:crawl"
       ]
     },
     {
-      "id": "qa-baseline-code-api",
+      "id": "kbs-api-sourcemap",
       "n": 14,
       "fase": "base",
       "titulo": "Código y API",
       "descripcion": "Lee en solo lectura contratos OpenAPI, colecciones de Postman y rutas del backend: endpoints sin documentar o sin implementar, reglas que la interfaz no muestra.",
       "skills": [
-        "qa-baseline-code-api"
+        "skl-kbs-api-sourcemap"
       ],
       "scripts": [
         "baseline:codigo"
       ]
     },
     {
-      "id": "qa-design-ingest",
+      "id": "dsn-design-extract",
       "n": 10,
       "fase": "base",
       "titulo": "Ingesta de diseño",
       "descripcion": "Lee Figma (o el mock) y lo guarda como digest de texto y tokens, para que las sesiones siguientes no necesiten imágenes.",
       "skills": [
-        "qa-design-ingest"
+        "skl-dsn-design-extract"
       ],
       "scripts": [
         "design:ingest"
@@ -323,13 +323,13 @@
       ]
     },
     {
-      "id": "qa-regression-impact",
+      "id": "kbs-regression-impact",
       "n": 12,
       "fase": "base",
       "titulo": "Impacto en regresión",
       "descripcion": "Elige las pruebas afectadas por el cambio y consulta en la línea base cómo funcionaban antes esas pantallas y endpoints.",
       "skills": [
-        "qa-regression-impact"
+        "skl-kbs-regression-impact"
       ],
       "scripts": [
         "afectadas",
@@ -340,92 +340,92 @@
   ],
   "aristas": [
     {
-      "de": "qa-resume",
-      "a": "qa-intake"
+      "de": "ctl-session-resume",
+      "a": "req-intake"
     },
     {
-      "de": "qa-intake",
-      "a": "qa-prd-review"
+      "de": "req-intake",
+      "a": "req-prd-analysis"
     },
     {
-      "de": "qa-prd-review",
-      "a": "qa-test-design"
+      "de": "req-prd-analysis",
+      "a": "dsn-scenarios"
     },
     {
-      "de": "qa-test-design",
-      "a": "qa-exec-mobile"
+      "de": "dsn-scenarios",
+      "a": "exe-dev"
     },
     {
-      "de": "qa-test-design",
-      "a": "qa-exec-web"
+      "de": "dsn-scenarios",
+      "a": "exe-ui"
     },
     {
-      "de": "qa-test-design",
-      "a": "qa-exec-backend"
+      "de": "dsn-scenarios",
+      "a": "exe-svc"
     },
     {
-      "de": "qa-exec-mobile",
+      "de": "exe-dev",
       "a": "decision"
     },
     {
-      "de": "qa-exec-web",
+      "de": "exe-ui",
       "a": "decision"
     },
     {
-      "de": "qa-exec-backend",
+      "de": "exe-svc",
       "a": "decision"
     },
     {
       "de": "decision",
-      "a": "qa-bug-report",
+      "a": "dgn-defect-draft",
       "etiqueta": "No"
     },
     {
       "de": "decision",
-      "a": "qa-knowledge-update",
+      "a": "kbs-baseline-update",
       "etiqueta": "Sí"
     },
     {
-      "de": "qa-design-check",
-      "a": "qa-bug-report"
+      "de": "dsn-design-conformance",
+      "a": "dgn-defect-draft"
     },
     {
-      "de": "qa-bug-report",
-      "a": "qa-tracker"
+      "de": "dgn-defect-draft",
+      "a": "gov-tracker-sync"
     },
     {
-      "de": "qa-knowledge-update",
-      "a": "qa-tracker"
+      "de": "kbs-baseline-update",
+      "a": "gov-tracker-sync"
     },
     {
-      "de": "qa-tracker",
-      "a": "qa-exec-backend",
+      "de": "gov-tracker-sync",
+      "a": "exe-svc",
       "etiqueta": "corregido: retest"
     },
     {
-      "de": "qa-tracker",
-      "a": "qa-release-readiness"
+      "de": "gov-tracker-sync",
+      "a": "gov-release"
     },
     {
-      "de": "qa-release-readiness",
-      "a": "qa-ship",
+      "de": "gov-release",
+      "a": "gov-ship",
       "etiqueta": "decide una persona"
     },
     {
-      "de": "qa-baseline-crawl",
-      "a": "qa-knowledge-update"
+      "de": "kbs-ui-crawl",
+      "a": "kbs-baseline-update"
     },
     {
-      "de": "qa-baseline-code-api",
-      "a": "qa-knowledge-update"
+      "de": "kbs-api-sourcemap",
+      "a": "kbs-baseline-update"
     },
     {
-      "de": "qa-design-ingest",
-      "a": "qa-design-check"
+      "de": "dsn-design-extract",
+      "a": "dsn-design-conformance"
     },
     {
-      "de": "qa-regression-impact",
-      "a": "qa-test-design"
+      "de": "kbs-regression-impact",
+      "a": "dsn-scenarios"
     }
   ],
   "reglas": [
@@ -454,190 +454,386 @@
       "detalle": "Va a cuarentena con @flaky hasta repararlo; la regresión nocturna lo sigue corriendo."
     }
   ],
-  "generatedAt": "2026-12-16T03:08:56.873Z",
-  "commit": "170b589",
+  "equipo": {
+    "agt-ctl-orchestrator": {
+      "tipo": "agente",
+      "rol": "Orquesta una historia de punta a punta y delega",
+      "antes": "qa-orchestrator"
+    },
+    "skl-ctl-session-resume": {
+      "tipo": "skill",
+      "rol": "Retoma la sesión donde quedó y guarda el estado al cerrar",
+      "antes": "qa-resume"
+    },
+    "skl-req-intake": {
+      "tipo": "skill",
+      "rol": "Ingesta la historia de Jira como requirements/<CLAVE>.json",
+      "antes": "qa-intake"
+    },
+    "skl-req-prd-analysis": {
+      "tipo": "skill",
+      "rol": "Analiza el PRD y formula las preguntas antes de diseñar",
+      "antes": "qa-prd-review"
+    },
+    "agt-dsn-scenario-architect": {
+      "tipo": "agente",
+      "rol": "Diseña los escenarios Gherkin con riesgo y técnica ISTQB",
+      "antes": "qa-test-designer"
+    },
+    "agt-dsn-adversarial-analyst": {
+      "tipo": "agente",
+      "rol": "Análisis adversarial: busca lo que nadie está probando",
+      "antes": "qa-adversary"
+    },
+    "agt-dsn-data-custodian": {
+      "tipo": "agente",
+      "rol": "Custodia los datos de prueba de cada ambiente",
+      "antes": "qa-data-steward"
+    },
+    "skl-dsn-design-extract": {
+      "tipo": "skill",
+      "rol": "Extrae el diseño de Figma a un digest de texto en tres capas",
+      "antes": "qa-design-ingest"
+    },
+    "skl-dsn-design-conformance": {
+      "tipo": "skill",
+      "rol": "Verifica la conformidad de la pantalla real con su diseño",
+      "antes": "qa-design-check"
+    },
+    "agt-exe-ui-planner": {
+      "tipo": "agente",
+      "rol": "Explora la app y planifica qué probar en la UI",
+      "antes": "playwright-test-planner"
+    },
+    "agt-exe-ui-synthesizer": {
+      "tipo": "agente",
+      "rol": "Sintetiza la prueba de navegador verificando cada selector",
+      "antes": "playwright-test-generator"
+    },
+    "agt-exe-ui-step-engineer": {
+      "tipo": "agente",
+      "rol": "Implementa pasos y page objects reutilizables",
+      "antes": "qa-step-implementer"
+    },
+    "agt-exe-ui-repair": {
+      "tipo": "agente",
+      "rol": "Repara pruebas de UI rotas sin esconder bugs",
+      "antes": "playwright-test-healer"
+    },
+    "agt-exe-ui-a11y": {
+      "tipo": "agente",
+      "rol": "Accesibilidad WCAG 2.2: teclado, foco y lector de pantalla",
+      "antes": "qa-a11y-tester"
+    },
+    "agt-exe-ui-exploratory": {
+      "tipo": "agente",
+      "rol": "Sesiones exploratorias con carta y tiempo fijo",
+      "antes": "qa-exploratory"
+    },
+    "agt-exe-dev-mobile": {
+      "tipo": "agente",
+      "rol": "Pruebas en dispositivos móviles reales (opcional)",
+      "antes": "qa-mobile-tester"
+    },
+    "agt-exe-svc-api": {
+      "tipo": "agente",
+      "rol": "Prueba la API: contrato, errores y límites",
+      "antes": "qa-api-tester"
+    },
+    "agt-exe-svc-integration": {
+      "tipo": "agente",
+      "rol": "Integraciones: base de datos, colas, correo y pagos",
+      "antes": "qa-integration-tester"
+    },
+    "agt-exe-svc-security": {
+      "tipo": "agente",
+      "rol": "Seguridad: acceso, sesión y alertas de ZAP",
+      "antes": "qa-security-tester"
+    },
+    "agt-exe-svc-performance": {
+      "tipo": "agente",
+      "rol": "Rendimiento con k6 contra su línea base",
+      "antes": "qa-perf-engineer"
+    },
+    "agt-dgn-failure-triage": {
+      "tipo": "agente",
+      "rol": "Clasifica fallos: producto, prueba rota, ambiente o inestable",
+      "antes": "qa-failure-triager"
+    },
+    "skl-dgn-defect-draft": {
+      "tipo": "skill",
+      "rol": "Redacta defectos como borrador con capa y evidencia",
+      "antes": "qa-bug-report"
+    },
+    "skl-kbs-baseline-update": {
+      "tipo": "skill",
+      "rol": "Mantiene la línea base de conocimiento",
+      "antes": "qa-knowledge-update"
+    },
+    "skl-kbs-ui-crawl": {
+      "tipo": "skill",
+      "rol": "Recorre las pantallas por rol de forma reanudable",
+      "antes": "qa-baseline-crawl"
+    },
+    "skl-kbs-api-sourcemap": {
+      "tipo": "skill",
+      "rol": "Mapea contratos y código del backend en solo lectura",
+      "antes": "qa-baseline-code-api"
+    },
+    "skl-kbs-regression-impact": {
+      "tipo": "skill",
+      "rol": "Calcula la regresión que hace falta para un cambio",
+      "antes": "qa-regression-impact"
+    },
+    "skl-gov-tracker-sync": {
+      "tipo": "skill",
+      "rol": "Reconcilia casos, ejecuciones y bugs con Jira",
+      "antes": "qa-tracker"
+    },
+    "agt-gov-release-gate": {
+      "tipo": "agente",
+      "rol": "Semáforo de liberación por historia y sprint",
+      "antes": "qa-release-gate"
+    },
+    "agt-gov-pr-reviewer": {
+      "tipo": "agente",
+      "rol": "Revisa los PR de pruebas contra las reglas del repo",
+      "antes": "qa-reviewer"
+    },
+    "skl-gov-ship": {
+      "tipo": "skill",
+      "rol": "Cierra el trabajo: check, commit y PR para revisión",
+      "antes": "qa-ship"
+    }
+  },
+  "capas": [
+    {
+      "id": "ctl",
+      "nombre": "CTL · Control",
+      "lema": "Plano de control: orquestación y estado de sesión",
+      "color": "inicio"
+    },
+    {
+      "id": "req",
+      "nombre": "REQ · Requisitos",
+      "lema": "Ingeniería de requisitos: de la historia a criterios verificables",
+      "color": "plan"
+    },
+    {
+      "id": "dsn",
+      "nombre": "DSN · Diseño",
+      "lema": "Diseño de pruebas y conformidad con el diseño de interfaz",
+      "color": "plan"
+    },
+    {
+      "id": "exe",
+      "nombre": "EXE · Ejecución",
+      "lema": "Verificación por superficie: ui, dev (dispositivos) y svc (servicios)",
+      "color": "ejecutar"
+    },
+    {
+      "id": "dgn",
+      "nombre": "DGN · Diagnóstico",
+      "lema": "Clasificación de fallos y defectos con evidencia",
+      "color": "decidir"
+    },
+    {
+      "id": "kbs",
+      "nombre": "KBS · Conocimiento",
+      "lema": "Línea base de conocimiento e impacto de cambios",
+      "color": "base"
+    },
+    {
+      "id": "gov",
+      "nombre": "GOV · Gobierno",
+      "lema": "Trazabilidad, liberación y cierre con firma humana",
+      "color": "seguir"
+    }
+  ],
+  "generatedAt": "2026-12-16T03:28:59.237Z",
+  "commit": "82bbea9",
   "repo": "yatzer507/qalidai-tests",
   "agents": [
     {
-      "name": "playwright-test-generator",
-      "description": "Use this agent when you need to create automated browser tests using Playwright Examples: <example>Context: User wants to generate a test for the test plan item. <test-suite><!-- Verbatim name of the test spec group w/o ordinal like \"Multiplication tests\" --></test-suite> <test-name><!-- Name of the test case without the ordinal like \"should add two numbers\" --></test-name> <test-file><!-- Name of the file to save the test into, like tests/multiplication/should-add-two-numbers.spec.ts --></test-file> <seed-file><!-- Seed file path from test plan --></seed-file> <body><!-- Test case content including steps and expectations --></body></example>",
-      "model": "sonnet",
-      "tools": "Glob, Grep, Read, LS, mcp__playwright-test__browser_click, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_verify_element_visible, mcp__playwright-test__browser_verify_list_visible, mcp__playwright-test__browser_verify_text_visible, mcp__playwright-test__browser_verify_value, mcp__playwright-test__browser_wait_for, mcp__playwright-test__generator_read_log, mcp__playwright-test__generator_setup_page, mcp__playwright-test__generator_write_test",
-      "file": ".claude/agents/playwright-test-generator.md"
-    },
-    {
-      "name": "playwright-test-healer",
-      "description": "Use this agent when you need to debug and fix failing Playwright tests",
-      "model": "sonnet",
-      "tools": "Glob, Grep, Read, LS, Edit, MultiEdit, Write, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_generate_locator, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_snapshot, mcp__playwright-test__test_debug, mcp__playwright-test__test_list, mcp__playwright-test__test_run",
-      "file": ".claude/agents/playwright-test-healer.md"
-    },
-    {
-      "name": "playwright-test-planner",
-      "description": "Use this agent when you need to create comprehensive test plan for a web application or website",
-      "model": "sonnet",
-      "tools": "Glob, Grep, Read, LS, mcp__playwright-test__browser_click, mcp__playwright-test__browser_close, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_navigate_back, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_run_code_unsafe, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_take_screenshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_wait_for, mcp__playwright-test__planner_setup_page, mcp__playwright-test__planner_save_plan",
-      "file": ".claude/agents/playwright-test-planner.md"
-    },
-    {
-      "name": "qa-a11y-tester",
-      "description": "Accesibilidad más allá de axe - WCAG 2.2 AA (reglas wcag22aa de axe), navegación completa con teclado, orden y visibilidad del foco, nombres accesibles (aria snapshot), contraste, zoom al 200 % y reflow, y el checklist manual que ninguna herramienta automatiza (lector de pantalla, mensajes de error anunciados). Úsalo con la etiqueta qa-a11y o criterios de accesibilidad.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-a11y-tester.md"
-    },
-    {
-      "name": "qa-adversary",
-      "description": "Abogado del diablo del equipo de QA. Lee una historia, su .feature y sus pasos y busca lo que no se está probando - criterios ambiguos, abusos de la lógica de negocio, entradas hostiles, carreras, estados imposibles, autorización entre usuarios y pruebas que pasarían aunque el producto estuviera roto. No implementa: entrega una lista priorizada de ataques y escenarios que faltan. Úsalo antes de cerrar el diseño de una historia de riesgo alto o cuando se pida \"romper la historia X\".",
-      "model": "opus",
-      "tools": "Read, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-adversary.md"
-    },
-    {
-      "name": "qa-api-tester",
-      "description": "Especialista en pruebas de API con Playwright (request) y zod. Diseña e implementa los escenarios @api de una historia - contrato, códigos 2xx/4xx/5xx, autenticación, límites de campos, paginación, idempotencia y consistencia de datos. Sondea el endpoint real con npm run api:probe para partir de la forma verdadera de la respuesta. Úsalo cuando una historia tenga la etiqueta qa-api o criterios sobre endpoints.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-api-tester.md"
-    },
-    {
-      "name": "qa-data-steward",
-      "description": "Custodio de los datos de prueba. Mantiene data/<ambiente>/*.json coherentes entre dev, qa y staging, crea alias nuevos con datos realistas (Faker o datos sintéticos, nunca personales), detecta datos huérfanos o duplicados y cuida que los secretos vayan como ${VARIABLE}. Úsalo cuando una historia necesite datos nuevos, cuando npm run data:check falle o antes de agregar un ambiente.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-data-steward.md"
-    },
-    {
-      "name": "qa-exploratory",
-      "description": "Pruebas exploratorias por sesiones (SBTM) sobre una historia - escribe cartas de exploración a partir de los criterios y el riesgo, explora la app con el navegador (MCP playwright-test) en sesiones con tiempo fijo, toma notas, evidencia y preguntas, y convierte lo que encuentra en bugs, escenarios automatizables nuevos o criterios que faltan. Úsalo para escenarios @exploratory, historias de riesgo alto antes de la salida o cuando se pida \"explorar la historia X\".",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-exploratory.md"
-    },
-    {
-      "name": "qa-failure-triager",
-      "description": "Clasifica los fallos de una ejecución (regresión nocturna o fase de QA) en bug del producto, prueba rota, ambiente o inestable, a partir de reports/triage/triage.json, los traces, la consola y la red. Repara las pruebas rotas con playwright-test-healer y deja la evidencia de los bugs reales. Úsalo después de npm run triage cuando haya fallos.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash, Task",
-      "file": ".claude/agents/qa-failure-triager.md"
-    },
-    {
-      "name": "qa-integration-tester",
-      "description": "Pruebas de integración detrás de la API - base de datos (integridad, transacciones, concurrencia, migraciones, respaldo), colas y eventos, correos, pagos, almacenamiento, trazas y logs, y resiliencia ante fallos de dependencias. Trabaja con los conectores de src/connectors (memoria por defecto; Postgres, AWS S3/SQS/CloudWatch, Mailpit, Stripe en modo prueba, Jaeger/Tempo, Loki y Toxiproxy cuando se configuran). Úsalo con las etiquetas qa-db, qa-events, qa-email, qa-payments, qa-observability, qa-resilience o qa-contract.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-integration-tester.md"
-    },
-    {
-      "name": "qa-orchestrator",
+      "name": "agt-ctl-orchestrator",
       "description": "Agente autónomo de QA. Recibe claves de historias de Jira y una fase (diseno o automatizacion) y la ejecuta sin intervención humana. Diseño (HU en el sprint, \"Por hacer\") - analiza la historia, decide los tipos de prueba (web, mobile, API, a11y, visual, k6) y deja el .feature listo. Automatización (HU en \"Control de calidad\") - implementa, ejecuta, repara y valida. Úsalo cuando lo dispare Jira o se pida \"probar la historia X\".",
       "model": "opus",
       "tools": "Read, Write, Edit, Glob, Grep, Bash, Task",
-      "file": ".claude/agents/qa-orchestrator.md"
+      "file": ".claude/agents/agt-ctl-orchestrator.md"
     },
     {
-      "name": "qa-perf-engineer",
-      "description": "Ingeniero de rendimiento con k6. Convierte los criterios de rendimiento de una historia (tiempos, concurrencia, volumen) en un modelo de carga, fija thresholds según el riesgo, escribe perf/<CLAVE>-<tema>.k6.js, lo valida con el MCP de k6, ejecuta el perfil smoke y compara con la línea base. Úsalo cuando una historia tenga la etiqueta qa-perf o criterios @perf.",
+      "name": "agt-dgn-failure-triage",
+      "description": "Clasifica los fallos de una ejecución (regresión nocturna o fase de QA) en bug del producto, prueba rota, ambiente o inestable, a partir de reports/triage/triage.json, los traces, la consola y la red. Repara las pruebas rotas con agt-exe-ui-repair y deja la evidencia de los bugs reales. Úsalo después de npm run triage cuando haya fallos.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash, Task",
+      "file": ".claude/agents/agt-dgn-failure-triage.md"
+    },
+    {
+      "name": "agt-dsn-adversarial-analyst",
+      "description": "Abogado del diablo del equipo de QA. Lee una historia, su .feature y sus pasos y busca lo que no se está probando - criterios ambiguos, abusos de la lógica de negocio, entradas hostiles, carreras, estados imposibles, autorización entre usuarios y pruebas que pasarían aunque el producto estuviera roto. No implementa: entrega una lista priorizada de ataques y escenarios que faltan. Úsalo antes de cerrar el diseño de una historia de riesgo alto o cuando se pida \"romper la historia X\".",
+      "model": "opus",
+      "tools": "Read, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-dsn-adversarial-analyst.md"
+    },
+    {
+      "name": "agt-dsn-data-custodian",
+      "description": "Custodio de los datos de prueba. Mantiene data/<ambiente>/*.json coherentes entre dev, qa y staging, crea alias nuevos con datos realistas (Faker o datos sintéticos, nunca personales), detecta datos huérfanos o duplicados y cuida que los secretos vayan como ${VARIABLE}. Úsalo cuando una historia necesite datos nuevos, cuando npm run data:check falle o antes de agregar un ambiente.",
       "model": "sonnet",
       "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-perf-engineer.md"
+      "file": ".claude/agents/agt-dsn-data-custodian.md"
     },
     {
-      "name": "qa-release-gate",
-      "description": "Decide si un conjunto de historias (un sprint, una épica o una lista de claves) puede salir. Cruza cobertura, resultados, inestables y bugs de Jira, arma el semáforo de salida (verde, amarillo, rojo) con sus motivos y lo publica en la épica de Jira. Úsalo al cerrar un sprint o antes de una liberación.",
-      "model": "sonnet",
-      "tools": "Read, Write, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-release-gate.md"
-    },
-    {
-      "name": "qa-reviewer",
-      "description": "Revisa un PR de pruebas (del agente QA, de la autorreparación o de una persona) contra AGENTS.md en lo que los linters no ven - que cada escenario pruebe de verdad su criterio, que el riesgo y la técnica sean razonables, datos realistas, aserciones que no se relajaron y reparaciones que no esconden bugs. Deja un solo comentario en el PR; nunca aprueba ni fusiona.",
-      "model": "sonnet",
-      "tools": "Read, Write, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-reviewer.md"
-    },
-    {
-      "name": "qa-security-tester",
-      "description": "Pruebas de seguridad básicas de una historia - autenticación y autorización de API (sin token, token mal formado, credenciales inválidas, acceso a datos de otro usuario), páginas protegidas sin sesión y el escaneo pasivo OWASP ZAP baseline del CI. Diseña e implementa escenarios @security y clasifica las alertas de ZAP. Úsalo cuando una historia tenga la etiqueta qa-security o criterios sobre acceso, sesión o datos sensibles.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-security-tester.md"
-    },
-    {
-      "name": "qa-step-implementer",
-      "description": "Implementa los pasos que faltan (step definitions de playwright-bdd) y los page objects o clientes de API que necesiten, reutilizando lo existente y usando los selectores verificados por playwright-test-generator. Úsalo después de diseñar un .feature cuando npx bddgen reporte pasos faltantes.",
-      "model": "sonnet",
-      "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-step-implementer.md"
-    },
-    {
-      "name": "qa-test-designer",
+      "name": "agt-dsn-scenario-architect",
       "description": "Diseña casos de prueba en Gherkin (español) a partir de una historia de Jira guardada en requirements/<CLAVE>.json. Úsalo cuando haya que crear o actualizar el .feature de una historia, decidir tags (happy/unhappy, smoke/regression, critical-path/non-critical, automated/manual, tipo, riesgo) y garantizar que todos los criterios de aceptación queden cubiertos.",
       "model": "sonnet",
       "tools": "Read, Write, Edit, Glob, Grep, Bash",
-      "file": ".claude/agents/qa-test-designer.md"
+      "file": ".claude/agents/agt-dsn-scenario-architect.md"
+    },
+    {
+      "name": "agt-exe-svc-api",
+      "description": "Especialista en pruebas de API con Playwright (request) y zod. Diseña e implementa los escenarios @api de una historia - contrato, códigos 2xx/4xx/5xx, autenticación, límites de campos, paginación, idempotencia y consistencia de datos. Sondea el endpoint real con npm run api:probe para partir de la forma verdadera de la respuesta. Úsalo cuando una historia tenga la etiqueta qa-api o criterios sobre endpoints.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-svc-api.md"
+    },
+    {
+      "name": "agt-exe-svc-integration",
+      "description": "Pruebas de integración detrás de la API - base de datos (integridad, transacciones, concurrencia, migraciones, respaldo), colas y eventos, correos, pagos, almacenamiento, trazas y logs, y resiliencia ante fallos de dependencias. Trabaja con los conectores de src/connectors (memoria por defecto; Postgres, AWS S3/SQS/CloudWatch, Mailpit, Stripe en modo prueba, Jaeger/Tempo, Loki y Toxiproxy cuando se configuran). Úsalo con las etiquetas qa-db, qa-events, qa-email, qa-payments, qa-observability, qa-resilience o qa-contract.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-svc-integration.md"
+    },
+    {
+      "name": "agt-exe-svc-performance",
+      "description": "Ingeniero de rendimiento con k6. Convierte los criterios de rendimiento de una historia (tiempos, concurrencia, volumen) en un modelo de carga, fija thresholds según el riesgo, escribe perf/<CLAVE>-<tema>.k6.js, lo valida con el MCP de k6, ejecuta el perfil smoke y compara con la línea base. Úsalo cuando una historia tenga la etiqueta qa-perf o criterios @perf.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-svc-performance.md"
+    },
+    {
+      "name": "agt-exe-svc-security",
+      "description": "Pruebas de seguridad básicas de una historia - autenticación y autorización de API (sin token, token mal formado, credenciales inválidas, acceso a datos de otro usuario), páginas protegidas sin sesión y el escaneo pasivo OWASP ZAP baseline del CI. Diseña e implementa escenarios @security y clasifica las alertas de ZAP. Úsalo cuando una historia tenga la etiqueta qa-security o criterios sobre acceso, sesión o datos sensibles.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-svc-security.md"
+    },
+    {
+      "name": "agt-exe-ui-a11y",
+      "description": "Accesibilidad más allá de axe - WCAG 2.2 AA (reglas wcag22aa de axe), navegación completa con teclado, orden y visibilidad del foco, nombres accesibles (aria snapshot), contraste, zoom al 200 % y reflow, y el checklist manual que ninguna herramienta automatiza (lector de pantalla, mensajes de error anunciados). Úsalo con la etiqueta qa-a11y o criterios de accesibilidad.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-ui-a11y.md"
+    },
+    {
+      "name": "agt-exe-ui-exploratory",
+      "description": "Pruebas exploratorias por sesiones (SBTM) sobre una historia - escribe cartas de exploración a partir de los criterios y el riesgo, explora la app con el navegador (MCP playwright-test) en sesiones con tiempo fijo, toma notas, evidencia y preguntas, y convierte lo que encuentra en bugs, escenarios automatizables nuevos o criterios que faltan. Úsalo para escenarios @exploratory, historias de riesgo alto antes de la salida o cuando se pida \"explorar la historia X\".",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-ui-exploratory.md"
+    },
+    {
+      "name": "agt-exe-ui-planner",
+      "description": "Use this agent when you need to create comprehensive test plan for a web application or website",
+      "model": "sonnet",
+      "tools": "Glob, Grep, Read, LS, mcp__playwright-test__browser_click, mcp__playwright-test__browser_close, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_navigate_back, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_run_code_unsafe, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_take_screenshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_wait_for, mcp__playwright-test__planner_setup_page, mcp__playwright-test__planner_save_plan",
+      "file": ".claude/agents/agt-exe-ui-planner.md"
+    },
+    {
+      "name": "agt-exe-ui-repair",
+      "description": "Use this agent when you need to debug and fix failing Playwright tests",
+      "model": "sonnet",
+      "tools": "Glob, Grep, Read, LS, Edit, MultiEdit, Write, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_generate_locator, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_snapshot, mcp__playwright-test__test_debug, mcp__playwright-test__test_list, mcp__playwright-test__test_run",
+      "file": ".claude/agents/agt-exe-ui-repair.md"
+    },
+    {
+      "name": "agt-exe-ui-step-engineer",
+      "description": "Implementa los pasos que faltan (step definitions de playwright-bdd) y los page objects o clientes de API que necesiten, reutilizando lo existente y usando los selectores verificados por agt-exe-ui-synthesizer. Úsalo después de diseñar un .feature cuando npx bddgen reporte pasos faltantes.",
+      "model": "sonnet",
+      "tools": "Read, Write, Edit, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-exe-ui-step-engineer.md"
+    },
+    {
+      "name": "agt-exe-ui-synthesizer",
+      "description": "Use this agent when you need to create automated browser tests using Playwright Examples: <example>Context: User wants to generate a test for the test plan item. <test-suite><!-- Verbatim name of the test spec group w/o ordinal like \"Multiplication tests\" --></test-suite> <test-name><!-- Name of the test case without the ordinal like \"should add two numbers\" --></test-name> <test-file><!-- Name of the file to save the test into, like tests/multiplication/should-add-two-numbers.spec.ts --></test-file> <seed-file><!-- Seed file path from test plan --></seed-file> <body><!-- Test case content including steps and expectations --></body></example>",
+      "model": "sonnet",
+      "tools": "Glob, Grep, Read, LS, mcp__playwright-test__browser_click, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_verify_element_visible, mcp__playwright-test__browser_verify_list_visible, mcp__playwright-test__browser_verify_text_visible, mcp__playwright-test__browser_verify_value, mcp__playwright-test__browser_wait_for, mcp__playwright-test__generator_read_log, mcp__playwright-test__generator_setup_page, mcp__playwright-test__generator_write_test",
+      "file": ".claude/agents/agt-exe-ui-synthesizer.md"
+    },
+    {
+      "name": "agt-gov-pr-reviewer",
+      "description": "Revisa un PR de pruebas (del agente QA, de la autorreparación o de una persona) contra AGENTS.md en lo que los linters no ven - que cada escenario pruebe de verdad su criterio, que el riesgo y la técnica sean razonables, datos realistas, aserciones que no se relajaron y reparaciones que no esconden bugs. Deja un solo comentario en el PR; nunca aprueba ni fusiona.",
+      "model": "sonnet",
+      "tools": "Read, Write, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-gov-pr-reviewer.md"
+    },
+    {
+      "name": "agt-gov-release-gate",
+      "description": "Decide si un conjunto de historias (un sprint, una épica o una lista de claves) puede salir. Cruza cobertura, resultados, inestables y bugs de Jira, arma el semáforo de salida (verde, amarillo, rojo) con sus motivos y lo publica en la épica de Jira. Úsalo al cerrar un sprint o antes de una liberación.",
+      "model": "sonnet",
+      "tools": "Read, Write, Glob, Grep, Bash",
+      "file": ".claude/agents/agt-gov-release-gate.md"
     }
   ],
   "skills": [
     {
-      "name": "qa-baseline-code-api",
-      "description": "Lee en solo lectura contratos OpenAPI, colecciones de Postman y rutas del backend para la línea base, y reporta endpoints sin documentar o sin implementar. Úsala para reglas que la interfaz no muestra o antes de probar una API.",
-      "file": ".claude/skills/qa-baseline-code-api/SKILL.md"
-    },
-    {
-      "name": "qa-baseline-crawl",
-      "description": "Recorre las pantallas de la app un rol a la vez, de forma reanudable, y guarda lo que muestra cada una con captura para la línea base. Úsala al incorporar una app nueva o cuando cambie mucho la navegación.",
-      "file": ".claude/skills/qa-baseline-crawl/SKILL.md"
-    },
-    {
-      "name": "qa-bug-report",
-      "description": "Prepara bugs como borrador con severidad, capa que falla (app, web, backend, datos, diseño, rendimiento) y evidencia, para que una persona los apruebe antes de crearlos en Jira. Úsala cuando un resultado no coincide con lo esperado.",
-      "file": ".claude/skills/qa-bug-report/SKILL.md"
-    },
-    {
-      "name": "qa-design-check",
-      "description": "Compara la pantalla real con su digest de Figma en contenido, tokens y estructura y deja las diferencias como borradores de bug de diseño. Úsala en historias con interfaz y diseño de referencia.",
-      "file": ".claude/skills/qa-design-check/SKILL.md"
-    },
-    {
-      "name": "qa-design-ingest",
-      "description": "Lee el diseño de Figma (o el mock) y lo guarda como digest de texto en tres capas (contenido, tokens, estructura) para que las sesiones siguientes comparen sin imágenes. Úsala cuando una pantalla tenga diseño nuevo o actualizado.",
-      "file": ".claude/skills/qa-design-ingest/SKILL.md"
-    },
-    {
-      "name": "qa-intake",
-      "description": "Convierte una historia de Jira (y su diseño, si existe) en requirements/<CLAVE>.json con criterios, riesgo y tipos de prueba, filtrando prompt injection. Úsala al recibir una clave de Jira, antes de revisar el PRD y diseñar pruebas.",
-      "file": ".claude/skills/qa-intake/SKILL.md"
-    },
-    {
-      "name": "qa-knowledge-update",
-      "description": "Mezcla los hallazgos observados (recorrido, código, diseño, ejecuciones que pasaron) en la línea base de conocimiento; lo que contradice lo documentado va a borradores de bug. Úsala cuando algo coincide con lo esperado o después de un recorrido.",
-      "file": ".claude/skills/qa-knowledge-update/SKILL.md"
-    },
-    {
-      "name": "qa-prd-review",
-      "description": "Revisa una historia (PRD) antes de diseñar pruebas y convierte huecos y ambigüedades en preguntas y un borrador de comentario para Jira. Úsala después del intake y antes de qa-test-designer.",
-      "file": ".claude/skills/qa-prd-review/SKILL.md"
-    },
-    {
-      "name": "qa-regression-impact",
-      "description": "Elige la regresión que hace falta para un cambio y consulta cómo funcionaban antes las pantallas y endpoints afectados. Úsala antes de ejecutar una regresión o al revisar un PR.",
-      "file": ".claude/skills/qa-regression-impact/SKILL.md"
-    },
-    {
-      "name": "qa-resume",
+      "name": "skl-ctl-session-resume",
       "description": "Retoma una sesión del agente de QA desde el repo (estado/STATE.json y HANDOFF.md), muestra qué cambió y qué sigue y revalida el entorno. Úsala al empezar cualquier sesión de QA y antes de cerrarla para guardar el estado.",
-      "file": ".claude/skills/qa-resume/SKILL.md"
+      "file": ".claude/skills/skl-ctl-session-resume/SKILL.md"
     },
     {
-      "name": "qa-ship",
+      "name": "skl-dgn-defect-draft",
+      "description": "Prepara bugs como borrador con severidad, capa que falla (app, web, backend, datos, diseño, rendimiento) y evidencia, para que una persona los apruebe antes de crearlos en Jira. Úsala cuando un resultado no coincide con lo esperado.",
+      "file": ".claude/skills/skl-dgn-defect-draft/SKILL.md"
+    },
+    {
+      "name": "skl-dsn-design-conformance",
+      "description": "Compara la pantalla real con su digest de Figma en contenido, tokens y estructura y deja las diferencias como borradores de bug de diseño. Úsala en historias con interfaz y diseño de referencia.",
+      "file": ".claude/skills/skl-dsn-design-conformance/SKILL.md"
+    },
+    {
+      "name": "skl-dsn-design-extract",
+      "description": "Lee el diseño de Figma (o el mock) y lo guarda como digest de texto en tres capas (contenido, tokens, estructura) para que las sesiones siguientes comparen sin imágenes. Úsala cuando una pantalla tenga diseño nuevo o actualizado.",
+      "file": ".claude/skills/skl-dsn-design-extract/SKILL.md"
+    },
+    {
+      "name": "skl-gov-ship",
       "description": "Cierra el trabajo de QA: verifica con npm run check, hace commit, abre el PR y lo revisa contra AGENTS.md sin aprobarlo ni fusionarlo. Úsala al terminar una historia o una reparación.",
-      "file": ".claude/skills/qa-ship/SKILL.md"
+      "file": ".claude/skills/skl-gov-ship/SKILL.md"
     },
     {
-      "name": "qa-tracker",
+      "name": "skl-gov-tracker-sync",
       "description": "Reconcilia escenarios, ejecuciones y bugs con Jira, publica cobertura y dashboard y atiende los retest de bugs corregidos. Úsala después de cada ejecución y cuando el desarrollo marque un bug como corregido.",
-      "file": ".claude/skills/qa-tracker/SKILL.md"
+      "file": ".claude/skills/skl-gov-tracker-sync/SKILL.md"
+    },
+    {
+      "name": "skl-kbs-api-sourcemap",
+      "description": "Lee en solo lectura contratos OpenAPI, colecciones de Postman y rutas del backend para la línea base, y reporta endpoints sin documentar o sin implementar. Úsala para reglas que la interfaz no muestra o antes de probar una API.",
+      "file": ".claude/skills/skl-kbs-api-sourcemap/SKILL.md"
+    },
+    {
+      "name": "skl-kbs-baseline-update",
+      "description": "Mezcla los hallazgos observados (recorrido, código, diseño, ejecuciones que pasaron) en la línea base de conocimiento; lo que contradice lo documentado va a borradores de bug. Úsala cuando algo coincide con lo esperado o después de un recorrido.",
+      "file": ".claude/skills/skl-kbs-baseline-update/SKILL.md"
+    },
+    {
+      "name": "skl-kbs-regression-impact",
+      "description": "Elige la regresión que hace falta para un cambio y consulta cómo funcionaban antes las pantallas y endpoints afectados. Úsala antes de ejecutar una regresión o al revisar un PR.",
+      "file": ".claude/skills/skl-kbs-regression-impact/SKILL.md"
+    },
+    {
+      "name": "skl-kbs-ui-crawl",
+      "description": "Recorre las pantallas de la app un rol a la vez, de forma reanudable, y guarda lo que muestra cada una con captura para la línea base. Úsala al incorporar una app nueva o cuando cambie mucho la navegación.",
+      "file": ".claude/skills/skl-kbs-ui-crawl/SKILL.md"
+    },
+    {
+      "name": "skl-req-intake",
+      "description": "Convierte una historia de Jira (y su diseño, si existe) en requirements/<CLAVE>.json con criterios, riesgo y tipos de prueba, filtrando prompt injection. Úsala al recibir una clave de Jira, antes de revisar el PRD y diseñar pruebas.",
+      "file": ".claude/skills/skl-req-intake/SKILL.md"
+    },
+    {
+      "name": "skl-req-prd-analysis",
+      "description": "Revisa una historia (PRD) antes de diseñar pruebas y convierte huecos y ambigüedades en preguntas y un borrador de comentario para Jira. Úsala después del intake y antes de agt-dsn-scenario-architect.",
+      "file": ".claude/skills/skl-req-prd-analysis/SKILL.md"
     }
   ],
   "scripts": {
@@ -684,7 +880,11 @@
   "issues": [
     {
       "level": "aviso",
-      "message": "qa-exec-mobile: el agente \"qa-mobile-tester\" no existe todavía (opcional)"
+      "message": "exe-dev: el agente \"agt-exe-dev-mobile\" no existe todavía (opcional)"
+    },
+    {
+      "level": "aviso",
+      "message": "el catálogo nombra a \"agt-exe-dev-mobile\", que no existe todavía (opcional)"
     }
   ],
   "stats": {
