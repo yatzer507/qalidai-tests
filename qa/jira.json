@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:58:11.329Z",
+  "generatedAt": "2026-12-17T16:22:09.479Z",
   "stories": [
     {
       "story": "SCRUM-6",
@@ -90,6 +90,7 @@
             "ui-webkit-screenshot.png",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
+            "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log"
           ]
@@ -152,6 +153,7 @@
             "ui-chromium-red.log",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
+            "ui-firefox-red.log",
             "ui-firefox-red.log",
             "ui-webkit-consola.log",
             "ui-webkit-red.log",
@@ -3123,7 +3125,6 @@
             "ui-firefox-screenshot.png",
             "ui-webkit-screenshot.png",
             "a11y-consola.log",
-            "a11y-red.log",
             "ui-chromium-consola.log",
             "ui-chromium-red.log",
             "ui-firefox-red.log",

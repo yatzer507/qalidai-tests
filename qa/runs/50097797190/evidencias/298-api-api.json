@@ -1,0 +1,51 @@
+[
+  {
+    "method": "POST",
+    "url": "https://dummyjson.com/carts/add",
+    "request": {
+      "userId": 1,
+      "products": [
+        {
+          "id": 144,
+          "quantity": 4
+        },
+        {
+          "id": 98,
+          "quantity": 1
+        }
+      ]
+    },
+    "status": 201,
+    "durationMs": 231,
+    "response": {
+      "id": 209,
+      "products": [
+        {
+          "id": 144,
+          "title": "Cricket Helmet",
+          "price": 44.99,
+          "quantity": 4,
+          "total": 179.96,
+          "discountPercentage": 9.64,
+          "discountedPrice": 163,
+          "thumbnail": "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/thumbnail.webp"
+        },
+        {
+          "id": 98,
+          "title": "Rolex Submariner Watch",
+          "price": 13999.99,
+          "quantity": 1,
+          "total": 13999.99,
+          "discountPercentage": 5.05,
+          "discountedPrice": 13293,
+          "thumbnail": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-submariner-watch/thumbnail.webp"
+        }
+      ],
+      "total": 14179.949999999999,
+      "discountedTotal": 13456,
+      "userId": 1,
+      "totalProducts": 2,
+      "totalQuantity": 5
+    }
+  }
+]

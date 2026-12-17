@@ -1,0 +1,43 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/users",
+    "request": {
+      "email": "i18n-75d5e5de-dcad-4e94-a39b-de457d1703fa@tienda.test",
+      "name": "Lucía 🌟 Peña",
+      "password": "***"
+    },
+    "status": 201,
+    "durationMs": 38,
+    "response": {
+      "id": 6,
+      "name": "Lucía 🌟 Peña",
+      "email": "i18n-75d5e5de-dcad-4e94-a39b-de457d1703fa@tienda.test"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "i18n-75d5e5de-dcad-4e94-a39b-de457d1703fa@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 38,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/users/me",
+    "status": 200,
+    "durationMs": 0,
+    "response": {
+      "id": 6,
+      "name": "Lucía 🌟 Peña",
+      "email": "i18n-75d5e5de-dcad-4e94-a39b-de457d1703fa@tienda.test",
+      "role": "customer"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "method": "POST",
+    "url": "https://dummyjson.com/auth/login",
+    "request": {
+      "username": "emilys",
+      "password": "***",
+      "expiresInMins": 30
+    },
+    "status": 200,
+    "durationMs": 368,
+    "response": {
+      "accessToken": "***",
+      "refreshToken": "***",
+      "id": 1,
+      "username": "emilys",
+      "email": "emily.johnson@x.dummyjson.com",
+      "firstName": "Emily",
+      "lastName": "Johnson",
+      "gender": "female",
+      "image": "https://dummyjson.com/icon/emilys/128"
+    }
+  }
+]

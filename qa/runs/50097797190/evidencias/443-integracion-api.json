@@ -1,0 +1,72 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 37,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 2
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 201,
+    "durationMs": 0,
+    "response": {
+      "id": 1,
+      "userId": 1,
+      "status": "pagada",
+      "total": 31.98,
+      "currency": "USD",
+      "cardLast4": "4242",
+      "note": null,
+      "lines": [
+        {
+          "productId": 1,
+          "quantity": 2,
+          "unitPrice": 15.99
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "admin@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 37,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders/1/refunds",
+    "request": {
+      "amount": 31.99
+    },
+    "status": 400,
+    "durationMs": 0,
+    "response": {
+      "error": "reembolso_invalido",
+      "message": "El reembolso supera lo disponible (31.98)"
+    }
+  }
+]
