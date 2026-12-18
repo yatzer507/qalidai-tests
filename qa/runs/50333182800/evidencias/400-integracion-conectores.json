@@ -1,0 +1,178 @@
+{
+  "drivers": {
+    "sut": "memory",
+    "db": "memory",
+    "queue": "memory",
+    "mail": "memory",
+    "payments": "memory",
+    "storage": "memory",
+    "telemetry": "memory",
+    "faults": "memory",
+    "design": "memory"
+  },
+  "bd": {
+    "users": [
+      {
+        "email": "ana@tienda.test",
+        "name": "Ana Pérez",
+        "role": "customer",
+        "locale": "es-PA",
+        "timezone": "America/Panama",
+        "password_hash": "scrypt$a306d78ebf5a9e11de2f15f38f8ebd63$80dd885f339c3b50621c6125e82cf7b6c1b849d598406437ef8e4bb1fd0284f8",
+        "id": 1
+      },
+      {
+        "email": "bob@tienda.test",
+        "name": "Bob Smith",
+        "role": "customer",
+        "locale": "en-US",
+        "timezone": "America/New_York",
+        "password_hash": "scrypt$85d23a8c4c70a83fa88e7512642ee326$c6819435e3c7c0030e74ea00e2f94fcdc5554b6c31182e6c6b37c427de83e590",
+        "id": 2
+      },
+      {
+        "email": "lucia@tienda.test",
+        "name": "Lucía Gómez",
+        "role": "customer",
+        "locale": "es-ES",
+        "timezone": "Europe/Madrid",
+        "password_hash": "scrypt$a24b792c827622aaa8c61ccd2e7a908e$ea62ba2634c2a2bfb7459156ee1def50fc0b73f14c288a97a4c9ffcab026cb76",
+        "id": 3
+      },
+      {
+        "email": "admin@tienda.test",
+        "name": "Administración",
+        "role": "admin",
+        "locale": "es-PA",
+        "timezone": "America/Panama",
+        "password_hash": "scrypt$d348c78cf4644f946b6117dbb48b3eb9$c1d375578c7895e5f9c1d33b547d3843c9ed2ec07718a427810ac0b6326feda9",
+        "id": 4
+      },
+      {
+        "email": "joao@tienda.test",
+        "name": "João Silva",
+        "role": "customer",
+        "locale": "pt-BR",
+        "timezone": "America/Sao_Paulo",
+        "password_hash": "scrypt$d26d19a4210ee9176553fea0ab828e63$77b190fb47f4faf9a0288532eb6ebe102997e843798c17e86753bfcba91d60b3",
+        "id": 5
+      }
+    ],
+    "products": [
+      {
+        "sku": "CAM-001",
+        "name": "Camiseta básica",
+        "price": 15.99,
+        "stock": 49,
+        "version": 2,
+        "id": 1
+      },
+      {
+        "sku": "TAZ-002",
+        "name": "Taza térmica",
+        "price": 9.5,
+        "stock": 30,
+        "version": 1,
+        "id": 2
+      },
+      {
+        "sku": "GOR-003",
+        "name": "Gorra edición limitada",
+        "price": 25,
+        "stock": 1,
+        "version": 1,
+        "id": 3
+      },
+      {
+        "sku": "ZAP-004",
+        "name": "Zapato",
+        "price": 40,
+        "stock": 5,
+        "version": 1,
+        "id": 4
+      },
+      {
+        "sku": "ANG-005",
+        "name": "Ángulo",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 5
+      },
+      {
+        "sku": "ARB-006",
+        "name": "Árbol",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 6
+      },
+      {
+        "sku": "NAR-007",
+        "name": "Naranja",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 7
+      },
+      {
+        "sku": "NUB-008",
+        "name": "Nube",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 8
+      },
+      {
+        "sku": "NAN-009",
+        "name": "Ñandú",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 9
+      },
+      {
+        "sku": "REL-010",
+        "name": "Reloj",
+        "price": 123.45,
+        "stock": 20,
+        "version": 1,
+        "id": 10
+      }
+    ],
+    "orders": [
+      {
+        "user_id": 1,
+        "status": "pagada",
+        "total": 15.99,
+        "currency": "USD",
+        "note": null,
+        "idempotency_key": "eb42e912-a77d-42ce-b01d-d27102684b55",
+        "created_at": 1797609831204,
+        "id": 4,
+        "card_last4": "4242",
+        "charge_id": "ch_e2972d87bd2d47e5"
+      }
+    ],
+    "order_lines": [
+      {
+        "order_id": 4,
+        "product_id": 1,
+        "quantity": 1,
+        "unit_price": 15.99,
+        "id": 4
+      }
+    ],
+    "processed_events": []
+  },
+  "logs": [
+    "{\"ts\":\"2026-12-18T16:03:21.197Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"e3b86b5dcb5da02e7c0e6b090258c3c5\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":200}",
+    "{\"ts\":\"2026-12-18T16:03:21.200Z\",\"level\":\"error\",\"event\":\"payment.failed\",\"traceId\":\"555b55453cc90362f6a5ee40a13f9e55\",\"reason\":\"PaymentUnavailableError\",\"customer\":\"a***@tienda.test\"}",
+    "{\"ts\":\"2026-12-18T16:03:21.200Z\",\"level\":\"error\",\"event\":\"http.request\",\"traceId\":\"555b55453cc90362f6a5ee40a13f9e55\",\"method\":\"POST\",\"path\":\"/orders\",\"status\":503}",
+    "{\"ts\":\"2026-12-18T16:03:21.201Z\",\"level\":\"error\",\"event\":\"payment.failed\",\"traceId\":\"6be6ce2bc4f32fd2993bd0560f410cee\",\"reason\":\"PaymentUnavailableError\",\"customer\":\"a***@tienda.test\"}",
+    "{\"ts\":\"2026-12-18T16:03:21.201Z\",\"level\":\"error\",\"event\":\"http.request\",\"traceId\":\"6be6ce2bc4f32fd2993bd0560f410cee\",\"method\":\"POST\",\"path\":\"/orders\",\"status\":503}",
+    "{\"ts\":\"2026-12-18T16:03:21.202Z\",\"level\":\"error\",\"event\":\"payment.failed\",\"traceId\":\"5ddeaea4c8418f75524edb1c7943449f\",\"reason\":\"PaymentUnavailableError\",\"customer\":\"a***@tienda.test\"}",
+    "{\"ts\":\"2026-12-18T16:03:21.202Z\",\"level\":\"error\",\"event\":\"http.request\",\"traceId\":\"5ddeaea4c8418f75524edb1c7943449f\",\"method\":\"POST\",\"path\":\"/orders\",\"status\":503}",
+    "{\"ts\":\"2026-12-18T16:03:21.205Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"d69584977ef45269f9f48bca952079a3\",\"method\":\"POST\",\"path\":\"/orders\",\"status\":201}"
+  ]
+}

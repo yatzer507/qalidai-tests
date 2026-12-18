@@ -1,0 +1,40 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 38,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/otp",
+    "request": {
+      "email": "ana@tienda.test"
+    },
+    "status": 202,
+    "durationMs": 0,
+    "response": {
+      "enviado": true
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/otp/verify",
+    "request": {
+      "email": "ana@tienda.test",
+      "code": "673935"
+    },
+    "status": 200,
+    "durationMs": 0,
+    "response": {
+      "verificado": true
+    }
+  }
+]

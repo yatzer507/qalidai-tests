@@ -1,0 +1,25 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 38,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/products",
+    "status": 503,
+    "durationMs": 0,
+    "response": {
+      "error": "servicio_no_disponible",
+      "message": "Estamos teniendo problemas. Intenta de nuevo en unos minutos."
+    }
+  }
+]

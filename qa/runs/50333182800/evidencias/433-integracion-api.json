@@ -1,0 +1,34 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 39,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4000000000000002"
+    },
+    "status": 402,
+    "durationMs": 1,
+    "response": {
+      "error": "tarjeta_rechazada",
+      "message": "La tarjeta fue rechazada. Usa otro medio de pago."
+    }
+  }
+]

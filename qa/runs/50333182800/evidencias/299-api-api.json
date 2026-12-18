@@ -1,0 +1,19 @@
+[
+  {
+    "method": "POST",
+    "url": "https://dummyjson.com/carts/add",
+    "request": {
+      "products": [
+        {
+          "id": 144,
+          "quantity": 1
+        }
+      ]
+    },
+    "status": 400,
+    "durationMs": 195,
+    "response": {
+      "message": "User id is required"
+    }
+  }
+]
