@@ -84,13 +84,16 @@ pipeline {
         sh '''
           echo "$KEYS_SAFE" | grep -qE '^[A-Z][A-Z0-9]+-[0-9]+( +[A-Z][A-Z0-9]+-[0-9]+)*$' || { echo "Claves inválidas"; exit 1; }
           name="qa/$(echo "$KEYS_SAFE" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')"
-          git fetch --quiet origin main
+          # Rama base de las historias (kiro.config.json → ramaBase): la línea Kiro mientras no se fusione a main
+          base="$(node -p "require('./kiro.config.json').ramaBase")"
+          git fetch --quiet origin "$base"
           if git ls-remote --exit-code --heads origin "$name" > /dev/null; then
             git fetch --quiet origin "$name" && git checkout -B "$name" FETCH_HEAD
           else
-            git checkout -B "$name" origin/main
+            git checkout -B "$name" "origin/$base"
           fi
           echo "$name" > .rama-qa
+          echo "$base" > .rama-base
         '''
       }
     }
@@ -174,6 +177,7 @@ pipeline {
           sh '''
             set -e
             rama="$(cat .rama-qa)"
+            base="$(cat .rama-base)"
             repo="$(git remote get-url origin | sed -E 's#(git@github.com:|https://github.com/)##; s#\\.git$##')"
             auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
             git config user.name "jenkins-qa-kiro"
@@ -183,7 +187,7 @@ pipeline {
               git commit -m "test(${FASE}): ${KEYS}"
               git -c "http.extraheader=$auth" push -u origin "$rama"
             fi
-            if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then echo "Sin cambios respecto a main"; exit 0; fi
+            if [ "$(git rev-list --count origin/$base..HEAD)" = 0 ]; then echo "Sin cambios respecto a $base"; exit 0; fi
             npm run coverage || true
             title="test: pruebas para ${KEYS}"
             [ "$FASE" = diseno ] && title="test: casos de prueba para ${KEYS} (diseño, falta automatizar)"
@@ -201,7 +205,7 @@ Ejecución: ${BUILD_URL}"
             if [ -n "$number" ]; then
               gh api -X PATCH "repos/${repo}/pulls/${number}" -f title="$title" -f body="$body" --jq .html_url | tee .pr-url
             else
-              gh api "repos/${repo}/pulls" -f title="$title" -f head="$rama" -f base=main -f body="$body" --jq .html_url | tee .pr-url \
+              gh api "repos/${repo}/pulls" -f title="$title" -f head="$rama" -f base="$base" -f body="$body" --jq .html_url | tee .pr-url \
                 || echo "No se pudo abrir el PR (¿el token tiene permiso pull_requests: write?). Rama: $rama"
             fi
           '''
