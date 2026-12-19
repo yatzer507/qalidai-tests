@@ -70,7 +70,11 @@
     "design:ingest": "tsx tools/design/ingest.ts",
     "design:check": "tsx tools/design/check.ts",
     "flujo:generar": "tsx tools/flow/build.ts",
-    "flujo:check": "tsx tools/flow/build.ts --check"
+    "flujo:check": "tsx tools/flow/build.ts --check",
+    "kiro:instalar": "tsx tools/kiro/instalar.ts",
+    "kiro:ejecutar": "tsx tools/kiro/ejecutar.ts",
+    "kiro:fase": "tsx tools/kiro/fase.ts",
+    "kiro:doctor": "tsx tools/kiro/doctor.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
