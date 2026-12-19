@@ -21,5 +21,8 @@
     ".features-gen/**",
     ".claude/agents/agt-exe-ui-{planner,synthesizer,repair}.md",
     ".claude/skills/k6-*/**",
+    ".kiro/agents/**",
+    ".kiro/prompts/**",
+    ".kiro/skills/**",
   ],
 }

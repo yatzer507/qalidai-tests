@@ -34,6 +34,10 @@ export default tseslint.config(
       'snapshots',
       // Skills oficiales de k6 (k6 x agent init): plantillas de terceros, se regeneran con el workflow Actualizar agentes
       '.claude/skills',
+      // Generado por npm run kiro:instalar desde el repo de agentes
+      '.kiro/agents',
+      '.kiro/prompts',
+      '.kiro/skills',
     ],
   },
   js.configs.recommended,

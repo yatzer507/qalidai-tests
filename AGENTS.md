@@ -115,6 +115,13 @@ Si agregas un agente o una skill propia (todas menos las `k6-*`): nómbrala con 
   (`conocimiento/linea-base.json`) desde recorridos por rol, contratos y código del backend en solo lectura.
 - `skl-kbs-regression-impact`, `skl-gov-tracker-sync` (incluye `npm run retest`) y `skl-gov-ship`.
 
+## Línea Kiro + Jenkins (rama `claude/project-thread-dmas0c`)
+
+Aquí Kiro CLI también es agente soportado y Jenkins lo dispara cuando la historia cambia de estado en Jira. Los agentes y skills
+viven en el repo `qalidai-agents` (no los edites en `.kiro/agents` ni `.kiro/skills`: se generan con `npm run kiro:instalar`).
+Comandos: `kiro:instalar`, `kiro:ejecutar`, `kiro:fase`, `kiro:doctor`. Detalle en `docs/JENKINS-KIRO.md`. Las reglas de este archivo
+valen igual para Claude Code y Kiro.
+
 ## Reglas duras
 
 1. **Evidencia antes de pasar.** Nada se da por probado sin ejecución con captura (trace y video si falla).
