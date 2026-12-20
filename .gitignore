@@ -14,3 +14,13 @@ playwright/.cache/
 
 # k6 x agent init y Claude Code escriben aquí la configuración personal
 .claude/settings.local.json
+
+# Instalado por npm run kiro:instalar desde el repo de agentes (no se versiona aquí)
+.kiro/agents/
+.kiro/prompts/
+.kiro/skills/
+.kiro/agents-version.json
+.kiro/agents-bundle.json
+.rama-qa
+.pr-url
+.rama-base

@@ -1,13 +1,11 @@
-# Kiro (informativo)
+# Kiro (línea Kiro)
 
-Esta carpeta es **solo de referencia**. El agente soportado del proyecto, en local y en GitHub Actions, es Claude Code.
-Nada del CI ni de `npm run qa:init` / `qa:doctor` depende de Kiro.
+En la rama `claude/project-thread-dmas0c` Kiro CLI es un agente **soportado** (local y en Jenkins), no solo informativo.
+Los agentes y skills se instalan con `npm run kiro:instalar` desde el repo `qalidai-agents`; ver
+[docs/JENKINS-KIRO.md](../docs/JENKINS-KIRO.md).
 
-Sirve para quien quiera evaluar Kiro en su máquina con las mismas reglas:
+- `settings/mcp.json`: servidores MCP (Playwright y k6) que Kiro arranca.
+- `steering/` y `hooks/`: ayudas para usar Kiro en el IDE con las mismas reglas de `AGENTS.md`.
+- `agents/`, `prompts/`, `skills/` y `agents-version.json`: generados por `npm run kiro:instalar` (no se versionan).
 
-- `steering/`: carga `AGENTS.md` y los playbooks de `.claude/agents/` (`#qa-orquestador`, `#qa-disenador`, `#jira-a-pruebas`...).
-- `settings/mcp.json`: los mismos servidores MCP que `.mcp.json` (Playwright y k6).
-- `hooks/calidad.json`: lint al guardar y `npm run check` al terminar.
-
-Si el chapter decide adoptarlo, el paso pendiente es agregar al workflow `generate-from-jira.yml` un paso con
-`kiro-cli chat --no-interactive` y el secret `KIRO_API_KEY` (no probado todavía).
+Kiro exige `bubblewrap` en Linux para arrancar los servidores MCP en modo headless.
