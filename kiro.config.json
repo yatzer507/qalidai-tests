@@ -3,7 +3,11 @@
   "agentes": {
     "repo": "https://github.com/yatzer507/qalidai-agents",
     "ref": "claude/project-thread-dmas0c",
-    "objetivo": "kiro"
+    "objetivo": "kiro",
+    "bundle": {
+      "url": "https://api.bitbucket.org/2.0/repositories/<workspace>/qalidai-agents/downloads/qalidai-agents-{version}.tar.gz",
+      "version": ""
+    }
   },
   "agente": "agt-ctl-orchestrator",
   "herramientasConfiables": ["read", "write", "shell", "subagent", "@playwright-test", "@k6"]

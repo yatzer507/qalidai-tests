@@ -106,3 +106,48 @@ describe('kiro: interpretar la salida', () => {
     assert.equal(nombreCorrida('diseno', 'SCRUM-11  SCRUM-12'), 'diseno-scrum-11-scrum-12');
   });
 });
+
+import {
+  carpetasDelBundle,
+  coincideSha,
+  generadasAntesDeExtraer,
+  leerSha256,
+  urlBundle,
+  validarVersion,
+} from '../tools/lib/kiro-bundle';
+
+describe('kiro: bundle versionado de agentes', () => {
+  test('versiones válidas con o sin v, e inválidas', () => {
+    assert.equal(validarVersion('v1.2.3'), '1.2.3');
+    assert.equal(validarVersion('2.0.0-rc.1'), '2.0.0-rc.1');
+    assert.throws(() => validarVersion('latest'), /inválida/);
+    assert.throws(() => validarVersion('1.2'), /inválida/);
+    assert.throws(() => validarVersion('1.2.3; rm -rf /'), /inválida/);
+  });
+  test('la URL se arma con la versión y exige https', () => {
+    const t = 'https://api.bitbucket.org/2.0/repositories/o/r/downloads/qalidai-agents-{version}.tar.gz';
+    assert.equal(
+      urlBundle(t, 'v1.0.0'),
+      'https://api.bitbucket.org/2.0/repositories/o/r/downloads/qalidai-agents-1.0.0.tar.gz',
+    );
+    // eslint-disable-next-line sonarjs/no-clear-text-protocols -- se prueba justamente que se rechace http
+    assert.throws(() => urlBundle('http://x/{version}.tgz', '1.0.0'), /https/);
+    assert.throws(() => urlBundle(t, ''), /inválida/);
+  });
+  test('lee y compara el sha256', () => {
+    const h = 'a'.repeat(64);
+    assert.equal(leerSha256(`${h.toUpperCase()}  qalidai-agents-1.0.0.tar.gz\n`), h);
+    assert.throws(() => leerSha256('no es un hash'), /hash válido/);
+    assert.throws(() => leerSha256(''), /hash válido/);
+    assert.ok(coincideSha(h, h.toUpperCase()));
+    assert.ok(!coincideSha(h, 'b'.repeat(64)));
+  });
+  test('carpetas por objetivo', () => {
+    assert.deepEqual(carpetasDelBundle('kiro'), ['.kiro']);
+    assert.deepEqual(carpetasDelBundle('claude'), ['.claude']);
+    assert.deepEqual(carpetasDelBundle('ambos'), ['.kiro', '.claude']);
+    assert.throws(() => carpetasDelBundle('otro'), /inválido/);
+    assert.ok(generadasAntesDeExtraer('kiro').every((c) => c.startsWith('.kiro')));
+    assert.equal(generadasAntesDeExtraer('ambos').length, 5);
+  });
+});
