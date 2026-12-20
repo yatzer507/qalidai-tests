@@ -15,3 +15,11 @@ Aquí, lo que vive en este repo.
 
 Los agentes y skills **no se editan aquí**: viven en [qalidai-agents](https://github.com/yatzer507/qalidai-agents); lo generado en
 `.kiro/agents`, `.kiro/prompts` y `.kiro/skills` no se versiona. Las reglas siguen siendo las de [AGENTS.md](../AGENTS.md).
+
+## Versión de los agentes (bundle)
+
+`npm run kiro:instalar` elige el origen por prioridad: `AGENTS_DIR` (copia local), bundle versionado y, si no hay, clonar el repo.
+El bundle es `qalidai-agents-<versión>.tar.gz` (+ `.sha256`) que el pipeline del repo de agentes publica en Downloads al subir una
+etiqueta `v*`. Se configura con `agentes.bundle.url` (con `{version}`) en `kiro.config.json` y la versión en `AGENTS_BUNDLE_VERSION`
+o `agentes.bundle.version`; `AGENTS_TOKEN` es el Bearer si el repo es privado y `AGENTS_BUNDLE_FILE` instala desde un archivo local.
+Si el sha256 no coincide, la instalación falla. La versión instalada queda en `.kiro/agents-version.json`.
