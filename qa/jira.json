@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:06:45.136Z",
+  "generatedAt": "2026-12-21T19:44:22.939Z",
   "stories": [
     {
       "story": "SCRUM-6",
@@ -3153,7 +3153,8 @@
           "status": "passed",
           "evidences": [
             "a11y-screenshot.png",
-            "a11y-consola.log"
+            "a11y-consola.log",
+            "a11y-red.log"
           ]
         },
         {

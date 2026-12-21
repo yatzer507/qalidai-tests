@@ -1,0 +1,85 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 38,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 401,
+    "durationMs": 39,
+    "response": {
+      "error": "credenciales_invalidas",
+      "message": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 401,
+    "durationMs": 38,
+    "response": {
+      "error": "credenciales_invalidas",
+      "message": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 401,
+    "durationMs": 38,
+    "response": {
+      "error": "credenciales_invalidas",
+      "message": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 401,
+    "durationMs": 38,
+    "response": {
+      "error": "credenciales_invalidas",
+      "message": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 401,
+    "durationMs": 38,
+    "response": {
+      "error": "credenciales_invalidas",
+      "message": "Credenciales inválidas"
+    }
+  }
+]
