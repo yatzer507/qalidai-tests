@@ -1,0 +1,4 @@
+[2026-12-22T17:23:09.691Z] ERROR Failed to load resource: the server responded with a status of 404 ()
+[2026-12-22T17:23:09.849Z] ERROR Permissions policy violation: unload is not allowed in this document.
+[2026-12-22T17:23:10.004Z] ERROR Access to fetch at 'https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN' from origin 'https://www.saucedemo.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+[2026-12-22T17:23:10.006Z] ERROR Failed to load resource: net::ERR_FAILED

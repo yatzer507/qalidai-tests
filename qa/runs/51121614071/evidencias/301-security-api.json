@@ -1,0 +1,16 @@
+[
+  {
+    "method": "POST",
+    "url": "https://dummyjson.com/auth/login",
+    "request": {
+      "username": "emilys",
+      "password": "***",
+      "expiresInMins": 30
+    },
+    "status": 400,
+    "durationMs": 244,
+    "response": {
+      "message": "Invalid credentials"
+    }
+  }
+]

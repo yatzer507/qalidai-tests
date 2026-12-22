@@ -1,0 +1,3 @@
+[2026-12-22T17:23:27.961Z] 401 POST https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN
+[2026-12-22T17:23:27.968Z] FALLÓ POST https://events.backtrace.io/api/summed-events/submit?universe=UNIVERSE&token=TOKEN Load request cancelled
+[2026-12-22T17:23:27.977Z] 404 GET https://www.saucedemo.com/inventory-item.html?id=9999
