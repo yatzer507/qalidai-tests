@@ -1,4 +1,0 @@
-[2026-12-14T02:52:51.597Z] ERROR Preflight response is not successful. Status code: 502
-[2026-12-14T02:52:51.597Z] ERROR Fetch API cannot load https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN due to access control checks.
-[2026-12-14T02:52:51.601Z] ERROR Failed to load resource: Preflight response is not successful. Status code: 502
-[2026-12-14T02:52:51.958Z] ERROR Failed to load resource: the server responded with a status of 401 (Unauthorized)
