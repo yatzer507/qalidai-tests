@@ -1,0 +1,76 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 34,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4000002500003155"
+    },
+    "status": 201,
+    "durationMs": 0,
+    "response": {
+      "id": 1,
+      "userId": 1,
+      "status": "pendiente_autenticacion",
+      "total": 15.99,
+      "currency": "USD",
+      "cardLast4": "3155",
+      "note": null,
+      "lines": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "unitPrice": 15.99
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/webhooks/payments",
+    "request": {
+      "eventId": "evt_6c041984-1253-4913-a9b5-a6fc3574586f",
+      "type": "payment.succeeded",
+      "chargeId": "ch_33c3d6cb1bc74db3"
+    },
+    "status": 200,
+    "durationMs": 1,
+    "response": {
+      "recibido": true,
+      "duplicado": false
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/webhooks/payments",
+    "request": {
+      "eventId": "evt_6c041984-1253-4913-a9b5-a6fc3574586f",
+      "type": "payment.succeeded",
+      "chargeId": "ch_33c3d6cb1bc74db3"
+    },
+    "status": 200,
+    "durationMs": 0,
+    "response": {
+      "recibido": true,
+      "duplicado": true
+    }
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 26,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/admin/users",
+    "status": 403,
+    "durationMs": 0,
+    "response": {
+      "error": "prohibido",
+      "message": "No tienes permiso para esta acción"
+    }
+  }
+]
