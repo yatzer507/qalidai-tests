@@ -1,3 +1,0 @@
-[2026-12-16T03:05:20.110Z] 404 GET https://www.saucedemo.com/inventory-item.html?id=9999
-[2026-12-16T03:05:20.120Z] FALLÓ POST https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN net::ERR_ABORTED
-[2026-12-16T03:05:20.120Z] FALLÓ POST https://events.backtrace.io/api/summed-events/submit?universe=UNIVERSE&token=TOKEN net::ERR_ABORTED

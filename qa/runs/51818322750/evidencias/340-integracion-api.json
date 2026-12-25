@@ -1,0 +1,25 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 39,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/orders/999999",
+    "status": 404,
+    "durationMs": 1,
+    "response": {
+      "error": "no_encontrado",
+      "message": "Recurso no encontrado"
+    }
+  }
+]

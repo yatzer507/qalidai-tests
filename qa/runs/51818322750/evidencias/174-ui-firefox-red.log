@@ -1,0 +1,5 @@
+[2026-12-25T17:01:06.346Z] 401 POST https://events.backtrace.io/api/summed-events/submit?universe=UNIVERSE&token=TOKEN
+[2026-12-25T17:01:06.349Z] 401 POST https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN
+[2026-12-25T17:01:06.381Z] FALLÓ GET https://www.saucedemo.com/assets/bolt-shirt-1200x1500-mR0ldpVS.jpg NS_BINDING_ABORTED
+[2026-12-25T17:01:06.381Z] FALLÓ GET https://www.saucedemo.com/assets/red-onesie-1200x1500-BrSuq0ic.jpg NS_BINDING_ABORTED
+[2026-12-25T17:01:06.385Z] FALLÓ GET https://www.saucedemo.com/assets/red-tatt-1200x1500-E-qp6aYf.jpg NS_BINDING_ABORTED

@@ -1,0 +1,57 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 44,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "REL-010",
+          "quantity": 10
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 201,
+    "durationMs": 1,
+    "response": {
+      "id": 1,
+      "userId": 1,
+      "status": "pagada",
+      "total": 1234.5,
+      "currency": "USD",
+      "cardLast4": "4242",
+      "note": null,
+      "lines": [
+        {
+          "productId": 10,
+          "quantity": 10,
+          "unitPrice": 123.45
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/orders/1/receipt",
+    "status": 200,
+    "durationMs": 6,
+    "response": {
+      "orderId": 1,
+      "total": "USD 1,234.50",
+      "createdAt": "12/25/2026, 12:00 p. m."
+    }
+  }
+]

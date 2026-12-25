@@ -1,0 +1,151 @@
+[
+  {
+    "method": "GET",
+    "url": "memoria:/products",
+    "status": 200,
+    "durationMs": 1,
+    "response": {
+      "products": [
+        {
+          "id": 1,
+          "sku": "CAM-001",
+          "name": "Camiseta básica",
+          "price": 15.99,
+          "stock": 50
+        },
+        {
+          "id": 2,
+          "sku": "TAZ-002",
+          "name": "Taza térmica",
+          "price": 9.5,
+          "stock": 30
+        },
+        {
+          "id": 3,
+          "sku": "GOR-003",
+          "name": "Gorra edición limitada",
+          "price": 25,
+          "stock": 1
+        },
+        {
+          "id": 4,
+          "sku": "ZAP-004",
+          "name": "Zapato",
+          "price": 40,
+          "stock": 5
+        },
+        {
+          "id": 5,
+          "sku": "ANG-005",
+          "name": "Ángulo",
+          "price": 3,
+          "stock": 5
+        },
+        {
+          "id": 6,
+          "sku": "ARB-006",
+          "name": "Árbol",
+          "price": 3,
+          "stock": 5
+        },
+        {
+          "id": 7,
+          "sku": "NAR-007",
+          "name": "Naranja",
+          "price": 3,
+          "stock": 5
+        },
+        {
+          "id": 8,
+          "sku": "NUB-008",
+          "name": "Nube",
+          "price": 3,
+          "stock": 5
+        },
+        {
+          "id": 9,
+          "sku": "NAN-009",
+          "name": "Ñandú",
+          "price": 3,
+          "stock": 5
+        },
+        {
+          "id": 10,
+          "sku": "REL-010",
+          "name": "Reloj",
+          "price": 123.45,
+          "stock": 20
+        }
+      ],
+      "total": 10
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 39,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "CAM-001",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 201,
+    "durationMs": 1,
+    "response": {
+      "id": 1,
+      "userId": 1,
+      "status": "pagada",
+      "total": 15.99,
+      "currency": "USD",
+      "cardLast4": "4242",
+      "note": null,
+      "lines": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "unitPrice": 15.99
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "memoria:/orders/999999",
+    "status": 404,
+    "durationMs": 1,
+    "response": {
+      "error": "no_encontrado",
+      "message": "Recurso no encontrado"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 401,
+    "durationMs": 39,
+    "response": {
+      "error": "credenciales_invalidas",
+      "message": "Credenciales inválidas"
+    }
+  }
+]

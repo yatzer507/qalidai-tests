@@ -1,0 +1,78 @@
+[
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "ana@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 41,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/auth/login",
+    "request": {
+      "email": "bob@tienda.test",
+      "password": "***"
+    },
+    "status": 200,
+    "durationMs": 47,
+    "response": {
+      "token": "***"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "GOR-003",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 409,
+    "durationMs": 1,
+    "response": {
+      "error": "sin_stock",
+      "message": "No hay stock suficiente"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "memoria:/orders",
+    "request": {
+      "lines": [
+        {
+          "sku": "GOR-003",
+          "quantity": 1
+        }
+      ],
+      "card": "4242424242424242"
+    },
+    "status": 201,
+    "durationMs": 8,
+    "response": {
+      "id": 1,
+      "userId": 1,
+      "status": "pagada",
+      "total": 25,
+      "currency": "USD",
+      "cardLast4": "4242",
+      "note": null,
+      "lines": [
+        {
+          "productId": 3,
+          "quantity": 1,
+          "unitPrice": 25
+        }
+      ]
+    }
+  }
+]
