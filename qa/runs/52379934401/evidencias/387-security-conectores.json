@@ -1,0 +1,156 @@
+{
+  "drivers": {
+    "sut": "memory",
+    "db": "memory",
+    "queue": "memory",
+    "mail": "memory",
+    "payments": "memory",
+    "storage": "memory",
+    "telemetry": "memory",
+    "faults": "memory",
+    "design": "memory"
+  },
+  "bd": {
+    "users": [
+      {
+        "email": "ana@tienda.test",
+        "name": "Ana Pérez",
+        "role": "customer",
+        "locale": "es-PA",
+        "timezone": "America/Panama",
+        "password_hash": "scrypt$75ecd34750b60490380473570d8604b1$b9c39d1924b63f15dfc3d125775bfbac50821265cf3ae7c3516e1b49be87fcb3",
+        "id": 1
+      },
+      {
+        "email": "bob@tienda.test",
+        "name": "Bob Smith",
+        "role": "customer",
+        "locale": "en-US",
+        "timezone": "America/New_York",
+        "password_hash": "scrypt$2761bbe5c5a5d6d0c263501bf47b8c46$6eb15179c2c7d8e600a09b5efe772f009be9e336f3aa07e0c924ff92dea84ba6",
+        "id": 2
+      },
+      {
+        "email": "lucia@tienda.test",
+        "name": "Lucía Gómez",
+        "role": "customer",
+        "locale": "es-ES",
+        "timezone": "Europe/Madrid",
+        "password_hash": "scrypt$a488d28015e3d3365bef4f1b8dcc5e85$96536bdf4f355fee70f8bc5c27f94d392c29467cf136507e474758073dfeb586",
+        "id": 3
+      },
+      {
+        "email": "admin@tienda.test",
+        "name": "Administración",
+        "role": "admin",
+        "locale": "es-PA",
+        "timezone": "America/Panama",
+        "password_hash": "scrypt$18463095773c5d2828a429b4e820a383$0545e3d315d975329a9ebc1ff37d23262a2061d420c0451121f4bc1ddce23bf7",
+        "id": 4
+      },
+      {
+        "email": "joao@tienda.test",
+        "name": "João Silva",
+        "role": "customer",
+        "locale": "pt-BR",
+        "timezone": "America/Sao_Paulo",
+        "password_hash": "scrypt$97fe5c352dd25458eab61b6d1b356c7c$33a39b094d1878e654e8579c1b5bd1589506c330833621d9edec07d0ac5f448d",
+        "id": 5
+      }
+    ],
+    "products": [
+      {
+        "sku": "CAM-001",
+        "name": "Camiseta básica",
+        "price": 15.99,
+        "stock": 50,
+        "version": 1,
+        "id": 1
+      },
+      {
+        "sku": "TAZ-002",
+        "name": "Taza térmica",
+        "price": 9.5,
+        "stock": 30,
+        "version": 1,
+        "id": 2
+      },
+      {
+        "sku": "GOR-003",
+        "name": "Gorra edición limitada",
+        "price": 25,
+        "stock": 1,
+        "version": 1,
+        "id": 3
+      },
+      {
+        "sku": "ZAP-004",
+        "name": "Zapato",
+        "price": 40,
+        "stock": 5,
+        "version": 1,
+        "id": 4
+      },
+      {
+        "sku": "ANG-005",
+        "name": "Ángulo",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 5
+      },
+      {
+        "sku": "ARB-006",
+        "name": "Árbol",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 6
+      },
+      {
+        "sku": "NAR-007",
+        "name": "Naranja",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 7
+      },
+      {
+        "sku": "NUB-008",
+        "name": "Nube",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 8
+      },
+      {
+        "sku": "NAN-009",
+        "name": "Ñandú",
+        "price": 3,
+        "stock": 5,
+        "version": 1,
+        "id": 9
+      },
+      {
+        "sku": "REL-010",
+        "name": "Reloj",
+        "price": 123.45,
+        "stock": 20,
+        "version": 1,
+        "id": 10
+      }
+    ],
+    "orders": [],
+    "order_lines": [],
+    "processed_events": []
+  },
+  "logs": [
+    "{\"ts\":\"2026-12-28T20:34:26.144Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"f09f1b789bb110c260cbc01bdd62dbac\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":200}",
+    "{\"ts\":\"2026-12-28T20:34:26.189Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"09a5bdbf86026336245fddce3c4af66d\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":401}",
+    "{\"ts\":\"2026-12-28T20:34:26.232Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"9905656f690cd9149b340b44da814d02\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":401}",
+    "{\"ts\":\"2026-12-28T20:34:26.275Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"612ea48222e709545e65e3d94ed43740\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":401}",
+    "{\"ts\":\"2026-12-28T20:34:26.320Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"7abcbc7a87c429fc0b39ae8674981515\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":401}",
+    "{\"ts\":\"2026-12-28T20:34:26.363Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"0422163731afed0554a256478d667a90\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":401}",
+    "{\"ts\":\"2026-12-28T20:34:26.365Z\",\"level\":\"info\",\"event\":\"http.request\",\"traceId\":\"7debdb7e0b8384dadef764b38896481a\",\"method\":\"POST\",\"path\":\"/auth/login\",\"status\":429}"
+  ]
+}
