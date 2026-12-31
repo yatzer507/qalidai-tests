@@ -1,0 +1,6 @@
+[2026-12-31T17:42:05.133Z] FALLÓ GET https://www.saucedemo.com/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg NS_BINDING_ABORTED
+[2026-12-31T17:42:05.134Z] FALLÓ GET https://www.saucedemo.com/assets/bike-light-1200x1500-DxcZRFOA.jpg NS_BINDING_ABORTED
+[2026-12-31T17:42:05.134Z] FALLÓ GET https://www.saucedemo.com/assets/bolt-shirt-1200x1500-mR0ldpVS.jpg NS_BINDING_ABORTED
+[2026-12-31T17:42:05.226Z] FALLÓ POST https://events.backtrace.io/api/summed-events/submit?universe=UNIVERSE&token=TOKEN NS_BINDING_ABORTED
+[2026-12-31T17:42:05.227Z] FALLÓ POST https://events.backtrace.io/api/unique-events/submit?universe=UNIVERSE&token=TOKEN NS_BINDING_ABORTED
+[2026-12-31T17:42:05.256Z] 404 GET https://www.saucedemo.com/inventory-item.html?id=9999
