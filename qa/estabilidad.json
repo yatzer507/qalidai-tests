@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:42:48.183Z",
+  "generatedAt": "2027-01-01T17:56:00.038Z",
   "runs": 10,
   "rules": {
     "$comment": "npm run estabilidad: un escenario es inestable si en las últimas <window> ejecuciones tuvo <minFlaky> resultados flaky o <minFlips> cambios pasa/falla. Los inestables van a cuarentena con @flaky (fuera de los PR, dentro de la regresión nocturna).",
